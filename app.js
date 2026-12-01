@@ -565,15 +565,21 @@ function initCapabilities3D() {
       }
 
       if (isOpen && previewVideo) {
-        const targetTime = Number(item.dataset.time || 0);
+        const videoSrc = item.dataset.video || './assets/preview-commercial.mp4';
+        const isVertical = item.dataset.vertical === 'true';
         const label = item.dataset.label || 'PREVIEW';
         if (previewBadge) previewBadge.textContent = label;
 
         previewVideo.classList.add('opacity-40');
         setTimeout(() => {
-          try {
-            previewVideo.currentTime = targetTime;
-          } catch (e) {}
+          previewVideo.classList.toggle('object-contain', isVertical);
+          previewVideo.classList.toggle('bg-black', isVertical);
+          previewVideo.classList.toggle('object-cover', !isVertical);
+
+          if (!previewVideo.getAttribute('src')?.endsWith(videoSrc.replace('./', ''))) {
+            previewVideo.src = videoSrc;
+            previewVideo.load();
+          }
           previewVideo.play().catch(() => {});
           previewVideo.classList.remove('opacity-40');
         }, 150);
