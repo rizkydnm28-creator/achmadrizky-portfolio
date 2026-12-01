@@ -784,16 +784,16 @@ function initGSAPAnimations() {
     });
   }
 
-  // 3) Subtle entrance on capability cards
+  // 3) Subtle entrance on capability cards (keep opacity: 1 so cards never get stuck hidden)
   gsap.from('.cap-card', {
-    y: 36,
-    opacity: 0,
-    duration: 0.7,
-    stagger: 0.1,
+    y: 28,
+    duration: 0.65,
+    stagger: 0.08,
     ease: 'power3.out',
+    clearProps: 'transform',
     scrollTrigger: {
       trigger: '#capabilities',
-      start: 'top 72%',
+      start: 'top 90%',
       once: true,
     },
   });
@@ -815,7 +815,9 @@ function decodeHtmlEntities(str) {
     if (decoded === result) break;
     result = decoded;
   }
-  return result;
+  return result
+    .replace(/\s+\?\s+/g, ' — ')
+    .replace(/\uFFFD/g, ' — ');
 }
 
 function escapeHtml(str) {
