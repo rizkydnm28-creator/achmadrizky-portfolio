@@ -176,59 +176,98 @@ function observeVisibility(el, onState) {
   obs.observe(el);
 }
 
-// 1) HERO 3D STAGE (Arch, Sphere, Cylinder, Torus, Cone reacting to cursor)
+// 1) HERO 3D STAGE (Cinematography & Motion Graphics: Camera Lens, Rounded Play, Keyframe Timeline, Glass Prism)
 function initHero3D() {
   const canvas = document.getElementById('hero-3d-canvas');
   const renderer = createStudioRenderer(canvas);
   if (!renderer) return;
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
-  camera.position.set(0, 0.3, 8.2);
+  const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+  camera.position.set(0, 0.1, 8.6);
   addStudioLights(scene);
+
+  const limeLight = new THREE.PointLight(0xccff00, 1.1, 14);
+  limeLight.position.set(3, 3, 4);
+  scene.add(limeLight);
 
   const group = new THREE.Group();
   scene.add(group);
 
-  const matYellow = new THREE.MeshStandardMaterial({ color: 0xf5e642, roughness: 0.28, metalness: 0.08 });
-  const matCoral = new THREE.MeshStandardMaterial({ color: 0xf45d3d, roughness: 0.32, metalness: 0.05 });
-  const matCream = new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: 0.25, metalness: 0.05 });
-  const matNavy = new THREE.MeshStandardMaterial({ color: 0x0a1128, roughness: 0.35, metalness: 0.15 });
+  const matLime = new THREE.MeshStandardMaterial({ color: 0xccff00, roughness: 0.22, metalness: 0.12 });
+  const matNavy = new THREE.MeshStandardMaterial({ color: 0x0a1128, roughness: 0.35, metalness: 0.35 });
+  const matCoral = new THREE.MeshStandardMaterial({ color: 0xf45d3d, roughness: 0.28, metalness: 0.1 });
+  const matCream = new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: 0.25, metalness: 0.1 });
+  const matGlass = new THREE.MeshPhysicalMaterial({
+    color: 0xffffff,
+    transparent: true,
+    opacity: 0.38,
+    roughness: 0.06,
+    metalness: 0.08,
+    clearcoat: 1.0,
+    clearcoatRoughness: 0.05,
+    side: THREE.DoubleSide,
+  });
 
-  // Arch (half torus)
-  const arch = new THREE.Mesh(new THREE.TorusGeometry(1.45, 0.38, 24, 48, Math.PI), matYellow);
-  arch.position.set(-0.2, 0.4, 0);
-  arch.rotation.z = 0.25;
-  group.add(arch);
+  // A) Camera Lens / Aperture Ring Assembly
+  const lensGroup = new THREE.Group();
+  const barrel = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.25, 1.15, 40), matNavy);
+  barrel.rotation.x = Math.PI / 2;
+  const apertureRing = new THREE.Mesh(new THREE.TorusGeometry(1.18, 0.11, 20, 48), matLime);
+  apertureRing.position.z = 0.56;
+  const glassElement = new THREE.Mesh(new THREE.SphereGeometry(0.95, 32, 24, 0, Math.PI * 2, 0, Math.PI * 0.42), matGlass);
+  glassElement.rotation.x = Math.PI / 2;
+  glassElement.position.z = 0.28;
+  lensGroup.add(barrel, apertureRing, glassElement);
+  lensGroup.position.set(-0.55, 0.55, 0.2);
+  lensGroup.rotation.set(0.25, 0.45, 0);
+  group.add(lensGroup);
 
-  // Sphere
-  const sphere = new THREE.Mesh(new THREE.SphereGeometry(0.82, 32, 32), matCoral);
-  sphere.position.set(1.55, 0.95, 0.6);
-  group.add(sphere);
+  // B) 3D Rounded Play Button (Extruded Beveled Triangle)
+  const playShape = new THREE.Shape();
+  playShape.moveTo(-0.55, -0.7);
+  playShape.lineTo(0.75, 0);
+  playShape.lineTo(-0.55, 0.7);
+  playShape.closePath();
 
-  // Cylinder
-  const cylinder = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 1.85, 32), matCream);
-  cylinder.position.set(-1.55, -0.75, 0.4);
-  cylinder.rotation.set(0.4, 0.2, 0.55);
-  group.add(cylinder);
+  const playGeo = new THREE.ExtrudeGeometry(playShape, {
+    depth: 0.28,
+    bevelEnabled: true,
+    bevelThickness: 0.12,
+    bevelSize: 0.1,
+    bevelSegments: 5,
+  });
+  playGeo.center();
+  const playButton = new THREE.Mesh(playGeo, matLime);
+  playButton.position.set(1.45, 0.75, 0.85);
+  playButton.rotation.set(-0.15, -0.35, 0.1);
+  group.add(playButton);
 
-  // Torus
-  const torus = new THREE.Mesh(new THREE.TorusGeometry(0.75, 0.26, 20, 40), matNavy);
-  torus.position.set(1.35, -1.1, 0.2);
-  torus.rotation.set(0.8, 0.4, 0);
-  group.add(torus);
+  // C) Timeline Bar & Keyframe Diamonds
+  const timelineGroup = new THREE.Group();
+  const track1 = new THREE.Mesh(new THREE.BoxGeometry(2.7, 0.16, 0.16), matCream);
+  const track2 = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.16, 0.16), matCoral);
+  track2.position.set(0.25, -0.32, 0.12);
+  const kf1 = new THREE.Mesh(new THREE.OctahedronGeometry(0.22), matLime);
+  kf1.position.set(-0.65, 0, 0.16);
+  const kf2 = new THREE.Mesh(new THREE.OctahedronGeometry(0.22), matLime);
+  kf2.position.set(0.75, -0.32, 0.24);
+  timelineGroup.add(track1, track2, kf1, kf2);
+  timelineGroup.position.set(-0.2, -1.25, 0.75);
+  timelineGroup.rotation.set(0.15, 0.2, -0.06);
+  group.add(timelineGroup);
 
-  // Cone
-  const cone = new THREE.Mesh(new THREE.ConeGeometry(0.68, 1.45, 32), matCoral);
-  cone.position.set(0.05, -0.85, 1.1);
-  cone.rotation.z = -0.35;
-  group.add(cone);
+  // D) Transparent Glassmorphism Prism
+  const glassPrism = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.85, 1.45, 3), matGlass);
+  glassPrism.position.set(1.3, -0.7, -0.35);
+  glassPrism.rotation.set(0.5, 0.3, 0.6);
+  group.add(glassPrism);
 
   let targetX = 0;
   let targetY = 0;
   window.addEventListener('mousemove', (e) => {
-    targetX = (e.clientX / window.innerWidth - 0.5) * 0.9;
-    targetY = (e.clientY / window.innerHeight - 0.5) * 0.7;
+    targetX = (e.clientX / window.innerWidth - 0.5) * 0.95;
+    targetY = (e.clientY / window.innerHeight - 0.5) * 0.75;
   });
 
   let isVisible = true;
@@ -244,11 +283,13 @@ function initHero3D() {
     group.rotation.y += (targetX - group.rotation.y) * 0.06;
     group.rotation.x += (targetY - group.rotation.x) * 0.06;
 
-    arch.position.y = 0.4 + Math.sin(t * 1.2) * 0.12;
-    sphere.position.y = 0.95 + Math.cos(t * 1.4) * 0.15;
-    cylinder.rotation.y += 0.008;
-    torus.rotation.x += 0.01;
-    cone.position.y = -0.85 + Math.sin(t * 1.6 + 1) * 0.1;
+    lensGroup.position.y = 0.55 + Math.sin(t * 1.1) * 0.1;
+    playButton.position.y = 0.75 + Math.cos(t * 1.4) * 0.14;
+    playButton.rotation.y = -0.35 + Math.sin(t * 0.9) * 0.18;
+    kf1.rotation.y += 0.03;
+    kf2.rotation.y -= 0.03;
+    glassPrism.rotation.y += 0.008;
+    glassPrism.rotation.x += 0.005;
 
     renderer.render(scene, camera);
   }

@@ -55,6 +55,25 @@ html {
   }
 }
 
+/* Subtle Infinite Marquee Ticker */
+.marquee-track {
+  animation: heroMarquee 22s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes heroMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
 /* Vertical 9:16 modal sizing */
 .modal-vertical {
   max-width: 390px !important;
