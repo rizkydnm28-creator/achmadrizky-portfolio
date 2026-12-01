@@ -163,62 +163,61 @@
       </div>
     </section>
 
-    <!-- 03 / 07 CAPABILITIES / SERVICES (Deep Midnight Navy #0A1128 + Electric Lime #CCFF00) -->
-    <section id="capabilities" class="relative min-h-screen w-full bg-[#0A1128] text-white py-24 px-5 sm:px-8 flex flex-col justify-center overflow-hidden border-t border-white/10">
+    <!-- 03 / 07 CAPABILITIES / SERVICES (Coral Orange #F45D3D + Midnight Navy #0A1128) -->
+    <section id="capabilities" class="relative min-h-screen w-full bg-[#F45D3D] text-[#0A1128] py-24 px-5 sm:px-8 flex flex-col justify-center overflow-hidden">
       <div class="max-w-7xl mx-auto w-full">
         <!-- Top Meta Row -->
         <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-          <span class="page-indicator bg-[#CCFF00]/15 text-[#CCFF00] border border-[#CCFF00]/35">03 / 07 • CAPABILITIES</span>
-          <span class="font-grotesk text-xs font-bold uppercase tracking-[0.2em] text-white/60">CLICK OR HOVER TO EXPLORE</span>
+          <span class="page-indicator bg-[#0A1128]/10 text-[#0A1128] border border-[#0A1128]/25">03 / 07 • CAPABILITIES</span>
+          <span class="font-grotesk text-xs font-bold uppercase tracking-[0.18em] text-[#0A1128]/80">SELECT A SERVICE TO PREVIEW</span>
         </div>
 
-        <!-- Giant Headline with Subtle Lime Outer Glow -->
-        <h2 class="cap-lime-glow font-display text-5xl sm:text-7xl lg:text-[92px] leading-[0.94] uppercase text-white">
-          WHAT I SHAPE
-        </h2>
-
-        <!-- Thin Sub-Bar -->
-        <div class="mt-6 pb-6 border-b border-white/15 flex flex-wrap items-center justify-between gap-4">
-          <p class="font-grotesk text-xs sm:text-sm uppercase tracking-[0.18em] text-white/65 font-semibold">
-            Interactive Capabilities
+        <!-- Headline & Short Sub-description -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#0A1128]/20">
+          <h2 class="font-display text-5xl sm:text-7xl lg:text-[86px] leading-[0.94] uppercase text-[#0A1128]">
+            WHAT I SHAPE
+          </h2>
+          <p class="max-w-md font-grotesk text-sm sm:text-base font-medium text-[#0A1128]/85 leading-relaxed">
+            High-conversion editorial craft, live event energy, generative AI, and code-driven motion built to perform.
           </p>
-          <button
-            id="cap-play-showreel"
-            type="button"
-            class="inline-flex items-center gap-2 rounded-full bg-[#CCFF00] hover:bg-white text-black font-grotesk text-xs font-bold uppercase tracking-wider px-5 py-2 transition-all active:scale-95"
-          >
-            <span>PLAY SHOWREEL</span>
-            <span aria-hidden="true">▶</span>
-          </button>
         </div>
 
-        <!-- 2-Column Editorial Interactive Accordion + 3D Stage -->
-        <div class="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          <!-- Left Column: 4 Interactive Accordion Rows -->
-          <div id="cap-accordion" class="lg:col-span-7 divide-y divide-white/15 border-b border-white/15">
+        <!-- 2-Column Layout: Left Interactive Accordion + Right Live Video Preview -->
+        <div class="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          <!-- Left Column: 4 Interactive Service Items -->
+          <div id="cap-accordion" class="lg:col-span-6 space-y-3">
             <!-- 01 COMMERCIAL EDITING (Default Active) -->
-            <div class="cap-acc-item active py-5 sm:py-6" data-cap="0">
-              <button type="button" class="cap-acc-trigger w-full flex items-center justify-between gap-4 text-left group cursor-pointer" aria-expanded="true">
-                <div class="flex items-baseline gap-4 sm:gap-6">
-                  <span class="cap-acc-num font-grotesk text-sm font-bold text-[#CCFF00] transition-colors">01</span>
-                  <h3 class="cap-acc-title font-display text-3xl sm:text-5xl uppercase tracking-tight text-[#CCFF00] transition-colors duration-200">
+            <div class="cap-acc-item active rounded-3xl bg-[#0A1128] text-white p-6 transition-all duration-300 shadow-[8px_8px_0px_rgba(10,17,40,0.2)]" data-cap="0" data-time="0" data-label="PREVIEW • COMMERCIAL EDITING" data-filter="Commercial">
+              <button type="button" class="cap-acc-trigger w-full flex items-center justify-between gap-4 text-left cursor-pointer" aria-expanded="true">
+                <div class="flex items-baseline gap-4">
+                  <span class="cap-acc-num font-grotesk text-xs font-bold text-[#CCFF00]">01</span>
+                  <h3 class="cap-acc-title font-display text-2xl sm:text-4xl uppercase tracking-tight text-[#CCFF00]">
                     COMMERCIAL EDITING
                   </h3>
                 </div>
-                <svg class="cap-acc-chevron w-6 h-6 text-[#CCFF00] shrink-0 rotate-180 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <svg class="cap-acc-chevron w-5 h-5 text-[#CCFF00] shrink-0 rotate-180 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                 </svg>
               </button>
               <div class="cap-acc-panel grid grid-rows-[1fr] transition-all duration-300 ease-out">
                 <div class="overflow-hidden">
-                  <div class="pt-4 pl-8 sm:pl-11 space-y-2.5 text-sm text-white/80 font-grotesk">
-                    <p><strong class="text-white">Camera Craft:</strong> Sony a7 IV cinema rig &amp; dynamic framing</p>
-                    <p><strong class="text-white">Narrative Editing:</strong> High-retention pacing &amp; sound design</p>
-                    <p><strong class="text-white">S-Log3 Coloring:</strong> Broadcast-ready grading in DaVinci Resolve</p>
-                    <div class="pt-2 flex flex-wrap gap-2">
-                      <span class="rounded-full bg-white/10 border border-white/15 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#CCFF00]">16:9</span>
-                      <span class="rounded-full bg-white/10 border border-white/15 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-white/85">Commercial</span>
-                      <span class="rounded-full bg-white/10 border border-white/15 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-white/85">4K</span>
+                  <div class="pt-4 mt-4 border-t border-white/15 space-y-2 text-xs sm:text-sm font-grotesk">
+                    <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                      <span class="text-white/55 uppercase tracking-wider text-[11px] font-bold">Deliverables</span>
+                      <span class="text-white font-medium sm:text-right">16:9 Master + 9:16 Social Cutdowns</span>
+                    </div>
+                    <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                      <span class="text-white/55 uppercase tracking-wider text-[11px] font-bold">Turnaround</span>
+                      <span class="text-white font-medium sm:text-right">3–5 Working Days</span>
+                    </div>
+                    <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                      <span class="text-white/55 uppercase tracking-wider text-[11px] font-bold">Tools &amp; Workflow</span>
+                      <span class="text-white font-medium sm:text-right">Sony a7 IV S-Log3 • DaVinci Resolve</span>
+                    </div>
+                    <div class="pt-3">
+                      <button type="button" data-related-filter="Commercial" class="cap-related-btn inline-flex items-center gap-1.5 font-grotesk text-xs font-bold uppercase tracking-wider text-[#CCFF00] hover:underline">
+                        SEE RELATED CASES ↓
+                      </button>
                     </div>
                   </div>
                 </div>
@@ -226,28 +225,37 @@
             </div>
 
             <!-- 02 EVENT & AFTER-MOVIE -->
-            <div class="cap-acc-item py-5 sm:py-6" data-cap="1">
-              <button type="button" class="cap-acc-trigger w-full flex items-center justify-between gap-4 text-left group cursor-pointer" aria-expanded="false">
-                <div class="flex items-baseline gap-4 sm:gap-6">
-                  <span class="cap-acc-num font-grotesk text-sm font-bold text-white/30 group-hover:text-white/80 transition-colors">02</span>
-                  <h3 class="cap-acc-title font-display text-3xl sm:text-5xl uppercase tracking-tight text-white/30 group-hover:text-white/85 transition-colors duration-200">
+            <div class="cap-acc-item rounded-3xl bg-transparent border-2 border-[#0A1128]/25 hover:border-[#0A1128] text-[#0A1128] p-5 sm:p-6 transition-all duration-300" data-cap="1" data-time="6" data-label="PREVIEW • EVENT & AFTER-MOVIE" data-filter="Event Recap">
+              <button type="button" class="cap-acc-trigger w-full flex items-center justify-between gap-4 text-left cursor-pointer" aria-expanded="false">
+                <div class="flex items-baseline gap-4">
+                  <span class="cap-acc-num font-grotesk text-xs font-bold text-[#0A1128]/65">02</span>
+                  <h3 class="cap-acc-title font-display text-2xl sm:text-4xl uppercase tracking-tight text-[#0A1128]">
                     EVENT &amp; AFTER-MOVIE
                   </h3>
                 </div>
-                <svg class="cap-acc-chevron w-6 h-6 text-white/30 group-hover:text-white/80 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <svg class="cap-acc-chevron w-5 h-5 text-[#0A1128]/70 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                 </svg>
               </button>
               <div class="cap-acc-panel grid grid-rows-[0fr] transition-all duration-300 ease-out">
                 <div class="overflow-hidden">
-                  <div class="pt-4 pl-8 sm:pl-11 space-y-2.5 text-sm text-white/80 font-grotesk">
-                    <p><strong class="text-white">Multi-Cam Coverage:</strong> Live concert, brand activation &amp; festival</p>
-                    <p><strong class="text-white">Crowd Energy Pacing:</strong> Beat-synced cuts &amp; atmospheric SFX</p>
-                    <p><strong class="text-white">Fast Turnaround:</strong> Same-day edits &amp; vertical social cutdowns</p>
-                    <div class="pt-2 flex flex-wrap gap-2">
-                      <span class="rounded-full bg-white/10 border border-white/15 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#CCFF00]">Event</span>
-                      <span class="rounded-full bg-white/10 border border-white/15 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-white/85">After-Movie</span>
-                      <span class="rounded-full bg-white/10 border border-white/15 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-white/85">9:16</span>
+                  <div class="pt-4 mt-4 border-t border-white/15 space-y-2 text-xs sm:text-sm font-grotesk">
+                    <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                      <span class="text-white/55 uppercase tracking-wider text-[11px] font-bold">Deliverables</span>
+                      <span class="text-white font-medium sm:text-right">High-Energy Aftermovie + Same-Day Reels</span>
+                    </div>
+                    <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                      <span class="text-white/55 uppercase tracking-wider text-[11px] font-bold">Turnaround</span>
+                      <span class="text-white font-medium sm:text-right">2–4 Working Days</span>
+                    </div>
+                    <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                      <span class="text-white/55 uppercase tracking-wider text-[11px] font-bold">Tools &amp; Workflow</span>
+                      <span class="text-white font-medium sm:text-right">Multi-Cam Sony a7 IV • Premiere Pro</span>
+                    </div>
+                    <div class="pt-3">
+                      <button type="button" data-related-filter="Event Recap" class="cap-related-btn inline-flex items-center gap-1.5 font-grotesk text-xs font-bold uppercase tracking-wider text-[#CCFF00] hover:underline">
+                        SEE RELATED CASES ↓
+                      </button>
                     </div>
                   </div>
                 </div>
@@ -255,28 +263,37 @@
             </div>
 
             <!-- 03 AI VIDEO & AVATAR -->
-            <div class="cap-acc-item py-5 sm:py-6" data-cap="2">
-              <button type="button" class="cap-acc-trigger w-full flex items-center justify-between gap-4 text-left group cursor-pointer" aria-expanded="false">
-                <div class="flex items-baseline gap-4 sm:gap-6">
-                  <span class="cap-acc-num font-grotesk text-sm font-bold text-white/30 group-hover:text-white/80 transition-colors">03</span>
-                  <h3 class="cap-acc-title font-display text-3xl sm:text-5xl uppercase tracking-tight text-white/30 group-hover:text-white/85 transition-colors duration-200">
+            <div class="cap-acc-item rounded-3xl bg-transparent border-2 border-[#0A1128]/25 hover:border-[#0A1128] text-[#0A1128] p-5 sm:p-6 transition-all duration-300" data-cap="2" data-time="13" data-label="PREVIEW • AI VIDEO & AVATAR" data-filter="AI Video">
+              <button type="button" class="cap-acc-trigger w-full flex items-center justify-between gap-4 text-left cursor-pointer" aria-expanded="false">
+                <div class="flex items-baseline gap-4">
+                  <span class="cap-acc-num font-grotesk text-xs font-bold text-[#0A1128]/65">03</span>
+                  <h3 class="cap-acc-title font-display text-2xl sm:text-4xl uppercase tracking-tight text-[#0A1128]">
                     AI VIDEO &amp; AVATAR
                   </h3>
                 </div>
-                <svg class="cap-acc-chevron w-6 h-6 text-white/30 group-hover:text-white/80 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <svg class="cap-acc-chevron w-5 h-5 text-[#0A1128]/70 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                 </svg>
               </button>
               <div class="cap-acc-panel grid grid-rows-[0fr] transition-all duration-300 ease-out">
                 <div class="overflow-hidden">
-                  <div class="pt-4 pl-8 sm:pl-11 space-y-2.5 text-sm text-white/80 font-grotesk">
-                    <p><strong class="text-white">Generative Visuals:</strong> Veo, Runway &amp; Google AI Studio workflows</p>
-                    <p><strong class="text-white">AI Spokesperson &amp; Lip-Sync:</strong> Natural digital avatars &amp; voice cloning</p>
-                    <p><strong class="text-white">Hybrid VFX Compositing:</strong> Seamless blend of live footage &amp; AI scenes</p>
-                    <div class="pt-2 flex flex-wrap gap-2">
-                      <span class="rounded-full bg-white/10 border border-white/15 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#CCFF00]">AI Studio</span>
-                      <span class="rounded-full bg-white/10 border border-white/15 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-white/85">Veo</span>
-                      <span class="rounded-full bg-white/10 border border-white/15 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-white/85">Hybrid</span>
+                  <div class="pt-4 mt-4 border-t border-white/15 space-y-2 text-xs sm:text-sm font-grotesk">
+                    <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                      <span class="text-white/55 uppercase tracking-wider text-[11px] font-bold">Deliverables</span>
+                      <span class="text-white font-medium sm:text-right">AI Commercial Spot + Lip-Sync Avatar</span>
+                    </div>
+                    <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                      <span class="text-white/55 uppercase tracking-wider text-[11px] font-bold">Turnaround</span>
+                      <span class="text-white font-medium sm:text-right">5–7 Working Days</span>
+                    </div>
+                    <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                      <span class="text-white/55 uppercase tracking-wider text-[11px] font-bold">Tools &amp; Workflow</span>
+                      <span class="text-white font-medium sm:text-right">Google AI Studio • Veo • Runway</span>
+                    </div>
+                    <div class="pt-3">
+                      <button type="button" data-related-filter="AI Video" class="cap-related-btn inline-flex items-center gap-1.5 font-grotesk text-xs font-bold uppercase tracking-wider text-[#CCFF00] hover:underline">
+                        SEE RELATED CASES ↓
+                      </button>
                     </div>
                   </div>
                 </div>
@@ -284,28 +301,37 @@
             </div>
 
             <!-- 04 PROGRAMMATIC MOTION -->
-            <div class="cap-acc-item py-5 sm:py-6" data-cap="3">
-              <button type="button" class="cap-acc-trigger w-full flex items-center justify-between gap-4 text-left group cursor-pointer" aria-expanded="false">
-                <div class="flex items-baseline gap-4 sm:gap-6">
-                  <span class="cap-acc-num font-grotesk text-sm font-bold text-white/30 group-hover:text-white/80 transition-colors">04</span>
-                  <h3 class="cap-acc-title font-display text-3xl sm:text-5xl uppercase tracking-tight text-white/30 group-hover:text-white/85 transition-colors duration-200">
+            <div class="cap-acc-item rounded-3xl bg-transparent border-2 border-[#0A1128]/25 hover:border-[#0A1128] text-[#0A1128] p-5 sm:p-6 transition-all duration-300" data-cap="3" data-time="19" data-label="PREVIEW • PROGRAMMATIC MOTION" data-filter="Reels/TikTok">
+              <button type="button" class="cap-acc-trigger w-full flex items-center justify-between gap-4 text-left cursor-pointer" aria-expanded="false">
+                <div class="flex items-baseline gap-4">
+                  <span class="cap-acc-num font-grotesk text-xs font-bold text-[#0A1128]/65">04</span>
+                  <h3 class="cap-acc-title font-display text-2xl sm:text-4xl uppercase tracking-tight text-[#0A1128]">
                     PROGRAMMATIC MOTION
                   </h3>
                 </div>
-                <svg class="cap-acc-chevron w-6 h-6 text-white/30 group-hover:text-white/80 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <svg class="cap-acc-chevron w-5 h-5 text-[#0A1128]/70 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                 </svg>
               </button>
               <div class="cap-acc-panel grid grid-rows-[0fr] transition-all duration-300 ease-out">
                 <div class="overflow-hidden">
-                  <div class="pt-4 pl-8 sm:pl-11 space-y-2.5 text-sm text-white/80 font-grotesk">
-                    <p><strong class="text-white">Code-Driven Animation:</strong> React/Remotion &amp; GSAP motion systems</p>
-                    <p><strong class="text-white">Kinetic UI &amp; Typography:</strong> Liquid glass cards, HUD &amp; data callouts</p>
-                    <p><strong class="text-white">Scalable Video Templates:</strong> Automated batch rendering for campaigns</p>
-                    <div class="pt-2 flex flex-wrap gap-2">
-                      <span class="rounded-full bg-white/10 border border-white/15 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#CCFF00]">Remotion</span>
-                      <span class="rounded-full bg-white/10 border border-white/15 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-white/85">GSAP</span>
-                      <span class="rounded-full bg-white/10 border border-white/15 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-white/85">60fps</span>
+                  <div class="pt-4 mt-4 border-t border-white/15 space-y-2 text-xs sm:text-sm font-grotesk">
+                    <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                      <span class="text-white/55 uppercase tracking-wider text-[11px] font-bold">Deliverables</span>
+                      <span class="text-white font-medium sm:text-right">Batch Kinetic Templates + 60fps Renders</span>
+                    </div>
+                    <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                      <span class="text-white/55 uppercase tracking-wider text-[11px] font-bold">Turnaround</span>
+                      <span class="text-white font-medium sm:text-right">3–6 Working Days</span>
+                    </div>
+                    <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                      <span class="text-white/55 uppercase tracking-wider text-[11px] font-bold">Tools &amp; Workflow</span>
+                      <span class="text-white font-medium sm:text-right">Remotion • GSAP • After Effects</span>
+                    </div>
+                    <div class="pt-3">
+                      <button type="button" data-related-filter="Reels/TikTok" class="cap-related-btn inline-flex items-center gap-1.5 font-grotesk text-xs font-bold uppercase tracking-wider text-[#CCFF00] hover:underline">
+                        SEE RELATED CASES ↓
+                      </button>
                     </div>
                   </div>
                 </div>
@@ -313,18 +339,38 @@
             </div>
           </div>
 
-          <!-- Right Column: Interactive Three.js 3D Stage -->
-          <div class="lg:col-span-5">
-            <div class="relative h-[320px] sm:h-[400px] lg:h-[480px] w-full rounded-3xl bg-[#0F172A]/80 border border-white/10 overflow-hidden shadow-2xl">
-              <canvas id="cap-3d-canvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
-              <div id="cap-stage-badge" class="pointer-events-none absolute bottom-4 left-4 right-4 flex items-center justify-between">
-                <span class="rounded-full bg-[#0A1128]/80 backdrop-blur-md border border-white/15 px-4 py-1.5 font-grotesk text-[11px] font-bold uppercase tracking-widest text-[#CCFF00]">
-                  01 · Commercial Editing
-                </span>
-                <span class="hidden sm:inline-block rounded-full bg-white/10 px-3 py-1 font-grotesk text-[10px] uppercase tracking-widest text-white/70">
-                  Interactive 3D
+          <!-- Right Column: Live Video Preview Frame -->
+          <div class="lg:col-span-6">
+            <div class="relative aspect-video w-full rounded-3xl bg-[#0A1128] border-4 border-[#0A1128] shadow-2xl overflow-hidden">
+              <video
+                id="cap-preview-video"
+                class="w-full h-full object-cover transition-opacity duration-300"
+                src="./assets/showreel.mp4"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="auto"
+              ></video>
+
+              <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A1128]/70 via-transparent to-[#0A1128]/35"></div>
+
+              <!-- Top-Left Preview Badge -->
+              <div class="pointer-events-none absolute top-4 left-4">
+                <span id="cap-preview-badge" class="inline-flex items-center gap-2 rounded-full bg-[#0A1128]/85 backdrop-blur-md border border-white/15 px-3.5 py-1.5 font-grotesk text-[11px] font-bold uppercase tracking-widest text-[#CCFF00]">
+                  PREVIEW • COMMERCIAL EDITING
                 </span>
               </div>
+
+              <!-- Bottom-Right Watch Full With Sound Pill -->
+              <button
+                id="cap-play-showreel"
+                type="button"
+                class="absolute bottom-4 right-4 z-10 inline-flex items-center gap-2 rounded-full bg-[#CCFF00] hover:bg-white text-[#0A1128] font-grotesk text-xs font-bold uppercase tracking-wider px-5 py-2.5 shadow-lg transition-all active:scale-95"
+              >
+                <span>WATCH FULL WITH SOUND</span>
+                <span aria-hidden="true">▶</span>
+              </button>
             </div>
           </div>
         </div>
