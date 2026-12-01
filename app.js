@@ -563,27 +563,56 @@ function setCurrency(currency) {
 btnIDR.addEventListener('click', () => setCurrency('IDR'));
 btnUSD.addEventListener('click', () => setCurrency('USD'));
 
-// Hero Showreel Triggers
-const showreelWork = {
-  id: 'showreel-2026',
-  title: 'Achmad Rizky — 2026 Showreel',
-  category: 'Showreel',
-  roleTag: 'Director’s Cut • Commercial, Event & AI Motion',
-  tools: ['Sony a7 IV', 'DaVinci Resolve', 'Veo', 'Remotion'],
-  ratio: '16:9',
-  thumbnail: 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1600&q=85',
-  videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
-};
-
-document.getElementById('hero-watch-showreel').addEventListener('click', () => openVideoModal(showreelWork));
+// Hero Showreel Apple-style Interactive Player
+const heroVideo = document.getElementById('hero-video');
 const showreelFrame = document.getElementById('showreel-frame');
-showreelFrame.addEventListener('click', () => openVideoModal(showreelWork));
-showreelFrame.addEventListener('keydown', (e) => {
-  if (e.key === 'Enter' || e.key === ' ') {
-    e.preventDefault();
-    openVideoModal(showreelWork);
+const showreelPlayOverlay = document.getElementById('showreel-play-overlay');
+const showreelGradient = document.getElementById('showreel-gradient');
+const showreelCaption = document.getElementById('showreel-caption');
+const heroWatchBtn = document.getElementById('hero-watch-showreel');
+const heroMuteToggle = document.getElementById('hero-mute-toggle');
+const muteIconMuted = document.getElementById('mute-icon-muted');
+const muteIconUnmuted = document.getElementById('mute-icon-unmuted');
+const heroMuteLabel = document.getElementById('hero-mute-label');
+
+function updateMuteUI() {
+  const isMuted = heroVideo.muted;
+  muteIconMuted.classList.toggle('hidden', !isMuted);
+  muteIconUnmuted.classList.toggle('hidden', isMuted);
+  heroMuteLabel.textContent = isMuted ? 'Muted' : 'Sound On';
+}
+
+function startShowreelWithSound(scrollIntoView = false) {
+  if (scrollIntoView) {
+    showreelFrame.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  heroVideo.muted = false;
+  heroVideo.currentTime = 0;
+  heroVideo.controls = true;
+  showreelPlayOverlay.classList.add('hidden');
+  showreelGradient.classList.add('opacity-0');
+  showreelCaption.classList.add('opacity-0');
+  // Lift floating mute pill slightly above native controls
+  heroMuteToggle.classList.remove('bottom-4', 'sm:bottom-5');
+  heroMuteToggle.classList.add('bottom-14', 'sm:bottom-16');
+  updateMuteUI();
+  heroVideo.play().catch(() => {});
+}
+
+heroWatchBtn.addEventListener('click', () => startShowreelWithSound(true));
+showreelPlayOverlay.addEventListener('click', () => startShowreelWithSound(false));
+
+heroMuteToggle.addEventListener('click', (e) => {
+  e.stopPropagation();
+  heroVideo.muted = !heroVideo.muted;
+  updateMuteUI();
+  if (heroVideo.paused) {
+    heroVideo.play().catch(() => {});
   }
 });
+
+heroVideo.addEventListener('volumechange', updateMuteUI);
+updateMuteUI();
 
 // Modal Close Events
 modalClose.addEventListener('click', closeVideoModal);
