@@ -1,5 +1,10 @@
-// Selected Works Data (Exact 6 projects with role/tools tags & 16:9 / 9:16 support)
-const WORKS = [
+// Behance RSS Feed via rss2json
+const BEHANCE_RSS_ENDPOINT =
+  'https://api.rss2json.com/v1/api.json?rss_url=' +
+  encodeURIComponent('https://www.behance.net/feeds/user?username=rizkydnm');
+
+// Fallback Works Data (used automatically if Behance RSS fails to load)
+const FALLBACK_WORKS = [
   {
     id: 'gens-djarum-2026',
     title: 'Gens Djarum 2026 Multi-City Recap',
@@ -124,11 +129,16 @@ const PACKAGES = [
 ];
 
 const WHATSAPP_NUMBER = '6281234567890';
+const WORKS_PAGE_SIZE = 6;
+
+let activeWorks = [...FALLBACK_WORKS];
 let currentFilter = 'All';
+let visibleCount = WORKS_PAGE_SIZE;
 let currentCurrency = 'IDR';
 
 // DOM References
 const worksGrid = document.getElementById('works-grid');
+const loadMoreBtn = document.getElementById('load-more-btn');
 const filterButtons = document.querySelectorAll('.filter-pill');
 const rateCardsGrid = document.getElementById('rate-cards-grid');
 const btnIDR = document.getElementById('currency-idr');
@@ -146,85 +156,228 @@ const modalRole = document.getElementById('modal-role');
 const modalRatioBadge = document.getElementById('modal-ratio-badge');
 const modalClose = document.getElementById('modal-close');
 
-// Render Selected Works Bento Grid
-function renderWorks(filter) {
-  const filtered = filter === 'All' ? WORKS : WORKS.filter((w) => w.category === filter);
+// Helpers for Behance RSS parsing
+function decodeHtmlEntities(str) {
+  let result = str || '';
+  const textarea = document.createElement('textarea');
+  for (let i = 0; i < 3; i++) {
+    textarea.innerHTML = result;
+    const decoded = textarea.value;
+    if (decoded === result) break;
+    result = decoded;
+  }
+  return result;
+}
 
-  worksGrid.innerHTML = filtered
+function escapeHtml(str) {
+  const div = document.createElement('div');
+  div.textContent = str || '';
+  return div.innerHTML;
+}
+
+function extractThumbnail(item) {
+  if (item.thumbnail && item.thumbnail.startsWith('http')) {
+    return item.thumbnail;
+  }
+  if (item.enclosure && item.enclosure.link && item.enclosure.link.startsWith('http')) {
+    return item.enclosure.link;
+  }
+  const html = item.description || item.content || '';
+  const match = html.match(/<img[^>]+src=["']([^"']+)["']/i);
+  if (match && match[1]) {
+    return match[1];
+  }
+  return 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1200&q=85';
+}
+
+function inferCategory(item) {
+  const text = `${item.title || ''} ${(item.categories || []).join(' ')} ${item.description || ''}`.toLowerCase();
+  if (text.includes('reel') || text.includes('tiktok') || text.includes('vertical') || text.includes('9:16')) {
+    return 'Reels/TikTok';
+  }
+  if (text.includes('ai ') || text.includes('veo') || text.includes('avatar') || text.includes('generative')) {
+    return 'AI Video';
+  }
+  if (text.includes('event') || text.includes('recap') || text.includes('fest') || text.includes('aftermovie')) {
+    return 'Event Recap';
+  }
+  return 'Commercial';
+}
+
+function formatPubDate(dateStr) {
+  if (!dateStr) return 'Behance Project';
+  const date = new Date(dateStr.replace(' ', 'T'));
+  if (Number.isNaN(date.getTime())) return 'Behance Project';
+  return date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+}
+
+function mapBehanceItem(item, index) {
+  const category = inferCategory(item);
+  const dateLabel = formatPubDate(item.pubDate);
+  const tools = Array.isArray(item.categories) && item.categories.length > 0
+    ? item.categories.slice(0, 3)
+    : ['Behance', dateLabel];
+
+  return {
+    id: item.guid || `behance-${index}`,
+    title: decodeHtmlEntities(item.title) || 'Untitled Project',
+    category,
+    roleTag: `${category} • ${dateLabel}`,
+    tools,
+    ratio: category === 'Reels/TikTok' ? '9:16' : '16:9',
+    duration: 'Behance',
+    thumbnail: extractThumbnail(item),
+    externalUrl: item.link || 'https://www.behance.net/rizkydnm',
+  };
+}
+
+// Render Loading Skeleton while fetching Behance RSS
+function renderWorksSkeleton() {
+  worksGrid.innerHTML = Array.from({ length: 6 })
+    .map(
+      () => `
+      <div class="rounded-3xl bg-white overflow-hidden border border-black/[0.05] shadow-[0_8px_30px_rgba(0,0,0,0.04)] animate-pulse">
+        <div class="aspect-[16/10] w-full bg-black/10"></div>
+        <div class="p-6 sm:p-7 space-y-3">
+          <div class="h-3 w-28 rounded-full bg-black/10"></div>
+          <div class="h-5 w-3/4 rounded-full bg-black/10"></div>
+          <div class="flex gap-2 pt-1">
+            <div class="h-5 w-16 rounded-full bg-black/5"></div>
+            <div class="h-5 w-20 rounded-full bg-black/5"></div>
+          </div>
+        </div>
+      </div>
+    `
+    )
+    .join('');
+}
+
+// Render Selected Works Bento Grid (6 by default + Load More)
+function renderWorks() {
+  const filtered =
+    currentFilter === 'All'
+      ? activeWorks
+      : activeWorks.filter((w) => w.category === currentFilter);
+
+  const visibleItems = filtered.slice(0, visibleCount);
+
+  if (visibleItems.length === 0) {
+    worksGrid.innerHTML = `
+      <div class="col-span-full text-center py-14 rounded-3xl bg-white border border-black/[0.05]">
+        <p class="text-base font-medium text-[#1D1D1F]">Belum ada karya di kategori "${escapeHtml(currentFilter)}".</p>
+        <p class="mt-1 text-sm text-[#6E6E73]">Pilih kategori lain atau lihat seluruh arsip di Behance.</p>
+      </div>
+    `;
+    loadMoreBtn.classList.add('hidden');
+    return;
+  }
+
+  worksGrid.innerHTML = visibleItems
     .map((work) => {
+      const isExternal = Boolean(work.externalUrl);
       const isVertical = work.ratio === '9:16';
-      const toolBadges = work.tools
+      const toolBadges = (work.tools || [])
         .map(
           (tool) =>
-            `<span class="rounded-full bg-[#F5F5F7] text-[#6E6E73] text-[11px] font-medium px-2.5 py-0.5">${tool}</span>`
+            `<span class="rounded-full bg-[#F5F5F7] text-[#6E6E73] text-[11px] font-medium px-2.5 py-0.5">${escapeHtml(tool)}</span>`
         )
         .join('');
+
+      const cardInner = `
+        <div class="relative aspect-[16/10] w-full overflow-hidden bg-black">
+          <img
+            src="${escapeHtml(work.thumbnail)}"
+            alt="${escapeHtml(work.title)}"
+            class="w-full h-full object-cover opacity-95 group-hover:scale-105 transition-transform duration-700 ease-out"
+            loading="lazy"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent"></div>
+
+          <!-- Badge -->
+          <div class="absolute top-4 right-4 flex items-center gap-2">
+            <span class="rounded-full bg-black/55 backdrop-blur-md text-white text-[11px] font-medium px-2.5 py-1">
+              ${isExternal ? 'Behance ↗' : isVertical ? '9:16 Vertical' : '16:9'}
+            </span>
+            ${
+              !isExternal && work.duration
+                ? `<span class="rounded-full bg-black/55 backdrop-blur-md text-white text-[11px] font-medium px-2.5 py-1">${escapeHtml(work.duration)}</span>`
+                : ''
+            }
+          </div>
+
+          <!-- Hover Action Indicator -->
+          <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <div class="w-14 h-14 rounded-full bg-white/90 backdrop-blur-md flex items-center justify-center shadow-lg">
+              ${
+                isExternal
+                  ? `<svg class="w-5 h-5 text-[#1D1D1F]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5h5v5m0-5L10 14m-4-4H5a2 2 0 00-2 2v7a2 2 0 002 2h7a2 2 0 002-2v-1" /></svg>`
+                  : `<svg class="w-5 h-5 text-[#1D1D1F] translate-x-0.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>`
+              }
+            </div>
+          </div>
+        </div>
+
+        <!-- Card Body -->
+        <div class="p-6 sm:p-7">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0071E3]">${escapeHtml(work.roleTag)}</p>
+              <h3 class="mt-1.5 text-lg sm:text-xl font-semibold tracking-tight text-[#1D1D1F]">${escapeHtml(work.title)}</h3>
+            </div>
+            <span class="shrink-0 w-9 h-9 rounded-full bg-[#F5F5F7] group-hover:bg-[#0071E3] text-[#1D1D1F] group-hover:text-white flex items-center justify-center transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </span>
+          </div>
+
+          <!-- Tools / Category Tags -->
+          <div class="mt-4 flex flex-wrap gap-1.5">
+            ${toolBadges}
+          </div>
+        </div>
+      `;
+
+      if (isExternal) {
+        return `
+          <a
+            href="${escapeHtml(work.externalUrl)}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="work-card group block rounded-3xl bg-white overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.04)] hover:shadow-[0_20px_48px_rgba(0,0,0,0.10)] border border-black/[0.05]"
+            aria-label="Open ${escapeHtml(work.title)} on Behance"
+          >
+            ${cardInner}
+          </a>
+        `;
+      }
 
       return `
         <article
           class="work-card group relative rounded-3xl bg-white overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.04)] hover:shadow-[0_20px_48px_rgba(0,0,0,0.10)] cursor-pointer border border-black/[0.05]"
-          data-work-id="${work.id}"
+          data-work-id="${escapeHtml(work.id)}"
           tabindex="0"
           role="button"
-          aria-label="Play ${work.title}"
+          aria-label="Play ${escapeHtml(work.title)}"
         >
-          <div class="relative aspect-[16/10] w-full overflow-hidden bg-black">
-            <img
-              src="${work.thumbnail}"
-              alt="${work.title}"
-              class="w-full h-full object-cover opacity-95 group-hover:scale-105 transition-transform duration-700 ease-out"
-              loading="lazy"
-            />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent"></div>
-
-            <!-- Ratio & Duration -->
-            <div class="absolute top-4 right-4 flex items-center gap-2">
-              <span class="rounded-full bg-black/55 backdrop-blur-md text-white text-[11px] font-medium px-2.5 py-1">
-                ${isVertical ? '9:16 Vertical' : '16:9'}
-              </span>
-              <span class="rounded-full bg-black/55 backdrop-blur-md text-white text-[11px] font-medium px-2.5 py-1">
-                ${work.duration}
-              </span>
-            </div>
-
-            <!-- Hover Play Button -->
-            <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-              <div class="w-14 h-14 rounded-full bg-white/90 backdrop-blur-md flex items-center justify-center shadow-lg">
-                <svg class="w-5 h-5 text-[#1D1D1F] translate-x-0.5 fill-current" viewBox="0 0 24 24">
-                  <path d="M8 5v14l11-7z" />
-                </svg>
-              </div>
-            </div>
-          </div>
-
-          <!-- Card Body -->
-          <div class="p-6 sm:p-7">
-            <div class="flex items-start justify-between gap-4">
-              <div>
-                <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0071E3]">${work.roleTag}</p>
-                <h3 class="mt-1.5 text-lg sm:text-xl font-semibold tracking-tight text-[#1D1D1F]">${work.title}</h3>
-              </div>
-              <span class="shrink-0 w-9 h-9 rounded-full bg-[#F5F5F7] group-hover:bg-[#0071E3] text-[#1D1D1F] group-hover:text-white flex items-center justify-center transition-colors">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-                </svg>
-              </span>
-            </div>
-
-            <!-- Tools Tags -->
-            <div class="mt-4 flex flex-wrap gap-1.5">
-              ${toolBadges}
-            </div>
-          </div>
+          ${cardInner}
         </article>
       `;
     })
     .join('');
 
-  document.querySelectorAll('.work-card').forEach((card) => {
+  // Toggle Load More button visibility
+  if (filtered.length > visibleCount) {
+    loadMoreBtn.classList.remove('hidden');
+  } else {
+    loadMoreBtn.classList.add('hidden');
+  }
+
+  // Attach modal listeners for fallback video cards
+  document.querySelectorAll('.work-card[data-work-id]').forEach((card) => {
     const open = () => {
-      const work = WORKS.find((w) => w.id === card.dataset.workId);
-      if (work) openVideoModal(work);
+      const work = activeWorks.find((w) => w.id === card.dataset.workId);
+      if (work && work.videoUrl) openVideoModal(work);
     };
     card.addEventListener('click', open);
     card.addEventListener('keydown', (e) => {
@@ -235,6 +388,42 @@ function renderWorks(filter) {
     });
   });
 }
+
+// Fetch Behance RSS Feed with automatic fallback
+async function loadBehanceWorks() {
+  renderWorksSkeleton();
+
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 7000);
+
+  try {
+    const response = await fetch(BEHANCE_RSS_ENDPOINT, { signal: controller.signal });
+    clearTimeout(timeoutId);
+
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+
+    const data = await response.json();
+    if (data.status !== 'ok' || !Array.isArray(data.items) || data.items.length === 0) {
+      throw new Error('Empty or invalid RSS feed');
+    }
+
+    activeWorks = data.items.map(mapBehanceItem);
+  } catch (err) {
+    console.warn('Behance RSS fallback activated:', err.message);
+    activeWorks = [...FALLBACK_WORKS];
+  }
+
+  visibleCount = WORKS_PAGE_SIZE;
+  renderWorks();
+}
+
+// Load More Click Handler
+loadMoreBtn.addEventListener('click', () => {
+  visibleCount += WORKS_PAGE_SIZE;
+  renderWorks();
+});
 
 // Render Rate Cards (Apple Comparison Table Style on Light Background)
 function renderRateCards() {
@@ -313,7 +502,7 @@ function renderRateCards() {
 function openVideoModal(work) {
   modalTitle.textContent = work.title;
   modalCategory.textContent = work.category;
-  modalRole.textContent = `${work.roleTag} · ${work.tools.join(', ')}`;
+  modalRole.textContent = `${work.roleTag} · ${(work.tools || []).join(', ')}`;
   modalRatioBadge.textContent = work.ratio;
 
   if (work.ratio === '9:16') {
@@ -343,13 +532,14 @@ function closeVideoModal() {
 filterButtons.forEach((btn) => {
   btn.addEventListener('click', () => {
     currentFilter = btn.dataset.filter;
+    visibleCount = WORKS_PAGE_SIZE;
     filterButtons.forEach((b) => {
       b.classList.remove('bg-[#1D1D1F]', 'text-white', 'active');
       b.classList.add('bg-white', 'text-[#1D1D1F]', 'border', 'border-black/10');
     });
     btn.classList.remove('bg-white', 'text-[#1D1D1F]', 'border', 'border-black/10');
     btn.classList.add('bg-[#1D1D1F]', 'text-white', 'active');
-    renderWorks(currentFilter);
+    renderWorks();
   });
 });
 
@@ -457,5 +647,5 @@ const revealObserver = new IntersectionObserver(
 document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
 
 // Initial Render
-renderWorks(currentFilter);
 renderRateCards();
+loadBehanceWorks();
