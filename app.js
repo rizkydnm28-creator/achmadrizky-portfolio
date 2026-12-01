@@ -889,9 +889,15 @@ function extractThumbnail(item) {
 
 function inferCategory(item) {
   const text = `${item.title || ''} ${(item.categories || []).join(' ')} ${item.description || ''}`.toLowerCase();
-  if (text.includes('reel') || text.includes('tiktok') || text.includes('vertical') || text.includes('9:16')) return 'Reels/TikTok';
-  if (text.includes('ai ') || text.includes('veo') || text.includes('avatar') || text.includes('generative')) return 'AI Video';
-  if (text.includes('event') || text.includes('recap') || text.includes('fest') || text.includes('aftermovie')) return 'Event Recap';
+  const isAI = /\bai\b/.test(text) ||
+    ['avatar', 'veo', 'generative', 'hedra', 'podcast', 'synthesia', 'motion'].some((kw) => text.includes(kw));
+  if (isAI) return 'AI Video';
+  if (['event', 'recap', 'fest', 'aftermovie', 'afterparty', 'gala', 'activation'].some((kw) => text.includes(kw))) {
+    return 'Event Recap';
+  }
+  if (['reel', 'tiktok', 'vertical', '9:16'].some((kw) => text.includes(kw))) {
+    return 'Reels/TikTok';
+  }
   return 'Commercial';
 }
 
@@ -938,10 +944,15 @@ function renderWorksSkeleton() {
 }
 
 function renderWorks() {
-  const filtered =
+  let filtered =
     currentFilter === 'All'
       ? activeWorks
       : activeWorks.filter((w) => w.category === currentFilter);
+
+  // Fallback to matching local works if live Behance RSS has 0 items for this category
+  if (filtered.length === 0 && currentFilter !== 'All') {
+    filtered = FALLBACK_WORKS.filter((w) => w.category === currentFilter);
+  }
 
   const visibleItems = filtered.slice(0, visibleCount);
 
