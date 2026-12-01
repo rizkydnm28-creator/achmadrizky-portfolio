@@ -55,6 +55,10 @@ html {
   }
 }
 
+.cap-lime-glow {
+  text-shadow: 0 0 38px rgba(204, 255, 0, 0.28);
+}
+
 /* Subtle Infinite Marquee Ticker */
 .marquee-track {
   animation: heroMarquee 22s linear infinite;

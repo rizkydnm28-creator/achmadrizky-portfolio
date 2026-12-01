@@ -511,56 +511,235 @@ function initManifesto3D() {
   animate();
 }
 
-// 3) CAPABILITIES MINI 3D OBJECTS (Spin & lift on card hover)
+// 3) CAPABILITIES (03 / 07): EDITORIAL ACCORDION + 4-FORMATION 3D STAGE
 function initCapabilities3D() {
-  const cards = document.querySelectorAll('.cap-card');
-  cards.forEach((card) => {
-    const canvas = card.querySelector('.cap-3d-canvas');
-    const renderer = createStudioRenderer(canvas);
-    if (!renderer) return;
+  const canvas = document.getElementById('cap-3d-canvas');
+  const accItems = document.querySelectorAll('.cap-acc-item');
+  const stageBadge = document.getElementById('cap-stage-badge');
+  const renderer = createStudioRenderer(canvas);
 
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 50);
-    camera.position.set(0, 0, 4.2);
-    addStudioLights(scene);
+  const stageLabels = [
+    '01 · Commercial Editing',
+    '02 · Event & After-Movie',
+    '03 · AI Video & Avatar',
+    '04 · Programmatic Motion',
+  ];
 
-    const shapeType = card.dataset.shape;
-    const colorHex = parseInt((card.dataset.color || '#1A4BFF').replace('#', '0x'), 16);
-    const mat = new THREE.MeshStandardMaterial({ color: colorHex, roughness: 0.25, metalness: 0.1 });
+  let activeCap = 0;
+  let spinBurst = 0;
 
-    let geo;
-    if (shapeType === 'cone') geo = new THREE.ConeGeometry(0.85, 1.6, 28);
-    else if (shapeType === 'octahedron') geo = new THREE.OctahedronGeometry(0.95);
-    else if (shapeType === 'knot') geo = new THREE.TorusKnotGeometry(0.65, 0.22, 64, 16);
-    else geo = new THREE.TorusGeometry(0.75, 0.28, 20, 40);
+  function setActiveCapability(index) {
+    activeCap = index;
+    spinBurst = Math.PI * 0.7;
 
-    const mesh = new THREE.Mesh(geo, mat);
-    scene.add(mesh);
-
-    let hovered = false;
-    card.addEventListener('mouseenter', () => { hovered = true; });
-    card.addEventListener('mouseleave', () => { hovered = false; });
-
-    let isVisible = true;
-    observeVisibility(canvas, (v) => { isVisible = v; });
-
-    function animate() {
-      requestAnimationFrame(animate);
-      if (!isVisible) return;
-      resizeCanvasToDisplaySize(renderer, camera, canvas);
-
-      const speed = hovered ? 0.045 : 0.012;
-      mesh.rotation.y += speed;
-      mesh.rotation.x += speed * 0.6;
-      const targetY = hovered ? 0.22 : 0;
-      const targetScale = hovered ? 1.12 : 1;
-      mesh.position.y += (targetY - mesh.position.y) * 0.12;
-      mesh.scale.setScalar(mesh.scale.x + (targetScale - mesh.scale.x) * 0.12);
-
-      renderer.render(scene, camera);
+    if (stageBadge) {
+      const labelSpan = stageBadge.querySelector('span');
+      if (labelSpan) labelSpan.textContent = stageLabels[index];
     }
-    animate();
+
+    accItems.forEach((item, idx) => {
+      const isOpen = idx === index;
+      const trigger = item.querySelector('.cap-acc-trigger');
+      const num = item.querySelector('.cap-acc-num');
+      const title = item.querySelector('.cap-acc-title');
+      const chevron = item.querySelector('.cap-acc-chevron');
+      const panel = item.querySelector('.cap-acc-panel');
+
+      item.classList.toggle('active', isOpen);
+      if (trigger) trigger.setAttribute('aria-expanded', String(isOpen));
+
+      if (num) {
+        num.classList.toggle('text-[#CCFF00]', isOpen);
+        num.classList.toggle('text-white/30', !isOpen);
+      }
+      if (title) {
+        title.classList.toggle('text-[#CCFF00]', isOpen);
+        title.classList.toggle('text-white/30', !isOpen);
+      }
+      if (chevron) {
+        chevron.classList.toggle('text-[#CCFF00]', isOpen);
+        chevron.classList.toggle('text-white/30', !isOpen);
+        chevron.classList.toggle('rotate-180', isOpen);
+      }
+      if (panel) {
+        panel.classList.toggle('grid-rows-[1fr]', isOpen);
+        panel.classList.toggle('grid-rows-[0fr]', !isOpen);
+      }
+    });
+  }
+
+  accItems.forEach((item) => {
+    const trigger = item.querySelector('.cap-acc-trigger');
+    const idx = Number(item.dataset.cap);
+    if (trigger) {
+      trigger.addEventListener('click', () => setActiveCapability(idx));
+    }
   });
+
+  if (!renderer) return;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+  camera.position.set(0, 0.1, 6.8);
+  addStudioLights(scene);
+
+  const limePoint = new THREE.PointLight(0xccff00, 1.1, 14);
+  limePoint.position.set(3, 3, 4);
+  scene.add(limePoint);
+
+  const matLime = new THREE.MeshStandardMaterial({ color: 0xccff00, roughness: 0.22, metalness: 0.15 });
+  const matNavy = new THREE.MeshStandardMaterial({ color: 0x162244, roughness: 0.3, metalness: 0.45 });
+  const matMetal = new THREE.MeshStandardMaterial({ color: 0xc8d0e0, roughness: 0.2, metalness: 0.75 });
+  const matCoral = new THREE.MeshStandardMaterial({ color: 0xf45d3d, roughness: 0.26, metalness: 0.15 });
+  const matGlass = new THREE.MeshPhysicalMaterial({
+    color: 0xffffff,
+    transparent: true,
+    opacity: 0.36,
+    roughness: 0.06,
+    metalness: 0.08,
+    clearcoat: 1.0,
+    side: THREE.DoubleSide,
+  });
+
+  const formations = [];
+
+  // Formation 0: Commercial Editing (Cinema Lens + Clapperboard + Metallic Film Strip)
+  const f0 = new THREE.Group();
+  const lensBarrel = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 1.05, 0.95, 36), matNavy);
+  lensBarrel.rotation.x = Math.PI / 2;
+  const lensRing = new THREE.Mesh(new THREE.TorusGeometry(0.98, 0.09, 18, 44), matLime);
+  lensRing.position.z = 0.46;
+  const lensGlass = new THREE.Mesh(new THREE.SphereGeometry(0.78, 28, 20, 0, Math.PI * 2, 0, Math.PI * 0.4), matGlass);
+  lensGlass.rotation.x = Math.PI / 2;
+  lensGlass.position.z = 0.24;
+  const lensGroup = new THREE.Group();
+  lensGroup.add(lensBarrel, lensRing, lensGlass);
+  lensGroup.position.set(-0.7, 0.35, 0.3);
+  lensGroup.rotation.set(0.2, 0.35, 0);
+
+  const clapper = new THREE.Group();
+  const slateBody = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.05, 0.14), matNavy);
+  const slateTop = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.24, 0.16), matLime);
+  slateTop.position.set(0.05, 0.72, 0);
+  slateTop.rotation.z = 0.18;
+  clapper.add(slateBody, slateTop);
+  clapper.position.set(1.05, -0.35, -0.1);
+  clapper.rotation.set(-0.1, -0.3, 0.05);
+
+  const filmStrip = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.42, 0.08), matMetal);
+  filmStrip.position.set(0, -1.25, 0.35);
+  filmStrip.rotation.set(0.2, 0.15, -0.08);
+
+  f0.add(lensGroup, clapper, filmStrip);
+  formations.push(f0);
+
+  // Formation 1: Event & After-Movie (Audio Equalizer Bars + Spotlight Beam + Trophy Prism)
+  const f1 = new THREE.Group();
+  const eqBars = [];
+  for (let i = -2; i <= 2; i++) {
+    const bar = new THREE.Mesh(
+      new THREE.BoxGeometry(0.26, 1.0, 0.26),
+      i % 2 === 0 ? matLime : matCoral
+    );
+    bar.position.set(i * 0.42 - 0.55, -0.4, 0.2);
+    f1.add(bar);
+    eqBars.push(bar);
+  }
+  const spotlight = new THREE.Mesh(
+    new THREE.ConeGeometry(1.15, 2.3, 28, 1, true),
+    new THREE.MeshBasicMaterial({ color: 0xccff00, transparent: true, opacity: 0.16, side: THREE.DoubleSide })
+  );
+  spotlight.position.set(0.8, 0.55, -0.2);
+  spotlight.rotation.z = 0.35;
+  const trophyPrism = new THREE.Mesh(new THREE.OctahedronGeometry(0.68), matMetal);
+  trophyPrism.position.set(1.05, 0.15, 0.4);
+  f1.add(spotlight, trophyPrism);
+  f1.scale.setScalar(0.001);
+  formations.push(f1);
+
+  // Formation 2: AI Video & Avatar (Neural Core Glass Orb + Gemini Sparkle Prism)
+  const f2 = new THREE.Group();
+  const neuralOuter = new THREE.Mesh(new THREE.SphereGeometry(1.05, 32, 32), matGlass);
+  const neuralInner = new THREE.Mesh(
+    new THREE.IcosahedronGeometry(0.65, 1),
+    new THREE.MeshStandardMaterial({ color: 0xccff00, wireframe: true })
+  );
+  const sparkleShape = new THREE.Shape();
+  sparkleShape.moveTo(0, 0.9);
+  sparkleShape.quadraticCurveTo(0.12, 0.12, 0.9, 0);
+  sparkleShape.quadraticCurveTo(0.12, -0.12, 0, -0.9);
+  sparkleShape.quadraticCurveTo(-0.12, -0.12, -0.9, 0);
+  sparkleShape.quadraticCurveTo(-0.12, 0.12, 0, 0.9);
+  const sparkleGeo = new THREE.ExtrudeGeometry(sparkleShape, { depth: 0.18, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.04, bevelSegments: 3 });
+  sparkleGeo.center();
+  const sparkleMesh = new THREE.Mesh(sparkleGeo, matLime);
+  sparkleMesh.position.set(1.25, 0.65, 0.45);
+  f2.add(neuralOuter, neuralInner, sparkleMesh);
+  f2.scale.setScalar(0.001);
+  formations.push(f2);
+
+  // Formation 3: Programmatic Motion (Floating Code/Timeline Layers + Keyframe Diamonds + Glowing UI Frame)
+  const f3 = new THREE.Group();
+  const layer1 = new THREE.Mesh(new THREE.BoxGeometry(2.2, 1.3, 0.08), matGlass);
+  const layer2 = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.24, 0.14), matLime);
+  layer2.position.set(-0.15, 0.35, 0.35);
+  const layer3 = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.24, 0.14), matCoral);
+  layer3.position.set(0.2, -0.25, 0.55);
+  const kfA = new THREE.Mesh(new THREE.OctahedronGeometry(0.24), matLime);
+  kfA.position.set(-1.15, -0.55, 0.65);
+  const kfB = new THREE.Mesh(new THREE.OctahedronGeometry(0.24), matLime);
+  kfB.position.set(1.15, 0.55, 0.65);
+  const uiFrame = new THREE.Mesh(new THREE.TorusGeometry(1.45, 0.05, 12, 4), matLime);
+  uiFrame.rotation.z = Math.PI / 4;
+  uiFrame.position.z = -0.25;
+  f3.add(layer1, layer2, layer3, kfA, kfB, uiFrame);
+  f3.scale.setScalar(0.001);
+  formations.push(f3);
+
+  formations.forEach((f) => scene.add(f));
+
+  let pointerX = 0;
+  let pointerY = 0;
+  canvas.addEventListener('mousemove', (e) => {
+    const rect = canvas.getBoundingClientRect();
+    pointerX = ((e.clientX - rect.left) / rect.width - 0.5) * 0.9;
+    pointerY = ((e.clientY - rect.top) / rect.height - 0.5) * 0.7;
+  });
+
+  let isVisible = true;
+  observeVisibility(canvas, (v) => { isVisible = v; });
+
+  const clock = new THREE.Clock();
+  function animate() {
+    requestAnimationFrame(animate);
+    if (!isVisible) return;
+    resizeCanvasToDisplaySize(renderer, camera, canvas);
+    const t = clock.getElapsedTime();
+
+    spinBurst *= 0.9;
+
+    // Animate Stage-specific details
+    eqBars.forEach((bar, i) => {
+      const h = 0.65 + Math.abs(Math.sin(t * 3.5 + i * 0.8)) * 1.1;
+      bar.scale.y = h;
+    });
+    neuralInner.rotation.y += 0.015;
+    sparkleMesh.rotation.y += 0.02;
+    trophyPrism.rotation.y += 0.018;
+
+    formations.forEach((f, idx) => {
+      const target = idx === activeCap ? 1 : 0.001;
+      const next = f.scale.x + (target - f.scale.x) * 0.12;
+      f.scale.setScalar(next);
+      f.visible = next > 0.02;
+      f.rotation.y += (pointerX + Math.sin(t * 0.7) * 0.25 + (idx === activeCap ? spinBurst : 0) - f.rotation.y) * 0.08;
+      f.rotation.x += (pointerY - f.rotation.x) * 0.08;
+      f.position.y = Math.sin(t * 1.15 + idx) * 0.1;
+    });
+
+    renderer.render(scene, camera);
+  }
+  animate();
 }
 
 // 4) PIPELINE 3D STAGE (Floating Glossy Software Badges per Selected Stage)
@@ -784,16 +963,16 @@ function initGSAPAnimations() {
     });
   }
 
-  // 3) Subtle entrance on capability cards (keep opacity: 1 so cards never get stuck hidden)
-  gsap.from('.cap-card', {
-    y: 28,
-    duration: 0.65,
+  // 3) Subtle entrance on capability accordion items
+  gsap.from('.cap-acc-item', {
+    y: 20,
+    duration: 0.55,
     stagger: 0.08,
     ease: 'power3.out',
     clearProps: 'transform',
     scrollTrigger: {
       trigger: '#capabilities',
-      start: 'top 90%',
+      start: 'top 85%',
       once: true,
     },
   });
@@ -1142,7 +1321,7 @@ function closeVideoModal() {
   document.body.style.overflow = '';
 }
 
-document.getElementById('hero-watch-showreel').addEventListener('click', () => {
+function openShowreelModal() {
   openVideoModal({
     title: 'Achmad Rizky — 2026 Showreel',
     category: 'Official Showreel',
@@ -1151,7 +1330,11 @@ document.getElementById('hero-watch-showreel').addEventListener('click', () => {
     ratio: '16:9',
     videoUrl: './assets/showreel.mp4',
   });
-});
+}
+
+document.getElementById('hero-watch-showreel').addEventListener('click', openShowreelModal);
+const capPlayBtn = document.getElementById('cap-play-showreel');
+if (capPlayBtn) capPlayBtn.addEventListener('click', openShowreelModal);
 
 modalClose.addEventListener('click', closeVideoModal);
 modalBackdrop.addEventListener('click', closeVideoModal);
