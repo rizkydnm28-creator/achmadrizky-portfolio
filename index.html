@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Achmad Rizky — Video Editor, Videographer &amp; AI Content Creator</title>
-  <meta name="description" content="Portofolio, layanan, kapabilitas, dan rate card resmi Achmad Rizky — Video Editor, Videographer & AI Content Creator." />
+  <title>Achmad Rizky — Tactile 3D Video Editor &amp; AI Motion Studio</title>
+  <meta name="description" content="Portofolio, layanan, pipeline produksi, dan rate card Achmad Rizky — Video Editor, Videographer & AI Motion Creator." />
 
-  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <!-- Google Fonts: Anton, Space Grotesk, Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -18,18 +18,17 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Inter"', '"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-            display: ['"Plus Jakarta Sans"', '"Inter"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            display: ['"Anton"', '"Plus Jakarta Sans"', 'sans-serif'],
+            grotesk: ['"Space Grotesk"', '"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', '"Space Grotesk"', 'sans-serif'],
           },
           colors: {
-            apple: {
-              light: '#F5F5F7',
-              dark: '#000000',
-              blue: '#0071E3',
-              blueHover: '#0077ED',
-              textDark: '#1D1D1F',
-              textMuted: '#6E6E73',
-              textMutedDark: '#86868B',
+            studio: {
+              cobalt: '#1A4BFF',
+              coral: '#F45D3D',
+              cream: '#F4F1EA',
+              navy: '#0A1128',
+              yellow: '#F5E642',
             }
           }
         }
@@ -39,35 +38,34 @@
 
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body class="bg-[#F5F5F7] text-[#1D1D1F] font-sans antialiased selection:bg-[#0071E3] selection:text-white">
+<body class="bg-[#1A4BFF] text-white font-sans antialiased overflow-x-hidden selection:bg-[#F5E642] selection:text-[#0A1128]">
 
-  <!-- 1. SLIM FROSTED TOP NAVBAR -->
-  <header id="navbar" class="sticky top-0 z-50 w-full h-12 bg-[#F5F5F7]/80 backdrop-blur-md backdrop-saturate-150 border-b border-black/[0.08]">
-    <div class="max-w-6xl mx-auto h-full px-5 sm:px-8 flex items-center justify-between">
-      <!-- Left: Name -->
-      <a href="#hero" class="text-[15px] font-semibold tracking-tight text-[#1D1D1F] hover:opacity-75 transition-opacity">
-        Achmad Rizky
+  <!-- STICKY FROSTED-GLASS MINIMALIST NAVBAR -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 h-14 bg-[#0A1128]/55 backdrop-blur-md border-b border-white/15 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto h-full px-5 sm:px-8 flex items-center justify-between">
+      <a href="#hero" class="font-grotesk text-sm sm:text-base font-bold tracking-wider uppercase text-white flex items-center gap-2.5">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-[#F5E642]"></span>
+        ACHMAD RIZKY
       </a>
 
-      <!-- Center: Nav Menu -->
-      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-7 text-[12px] font-normal text-[#1D1D1F]/80">
-        <a href="#showreel" class="hover:text-[#1D1D1F] transition-colors">Showreel</a>
-        <a href="#works" class="hover:text-[#1D1D1F] transition-colors">Works</a>
-        <a href="#capabilities" class="hover:text-[#1D1D1F] transition-colors">Capabilities</a>
-        <a href="#rate-card" class="hover:text-[#1D1D1F] transition-colors">Rate Card</a>
-        <a href="#contact" class="hover:text-[#1D1D1F] transition-colors">Contact</a>
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-7 text-xs font-grotesk font-semibold uppercase tracking-widest text-white/85">
+        <a href="#manifesto" class="hover:text-[#F5E642] transition-colors">Manifesto</a>
+        <a href="#capabilities" class="hover:text-[#F5E642] transition-colors">Services</a>
+        <a href="#works" class="hover:text-[#F5E642] transition-colors">Cases</a>
+        <a href="#pipeline" class="hover:text-[#F5E642] transition-colors">Pipeline</a>
+        <a href="#rate-card" class="hover:text-[#F5E642] transition-colors">Rate Card</a>
+        <a href="#contact" class="hover:text-[#F5E642] transition-colors">Contact</a>
       </nav>
 
-      <!-- Right: Book a Project Pill + Mobile Hamburger -->
       <div class="flex items-center gap-3">
-        <a href="#rate-card" class="hidden sm:inline-flex items-center justify-center rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-[12px] font-medium px-4 py-1.5 transition-all active:scale-[0.98]">
+        <a href="#contact" class="hidden sm:inline-flex items-center justify-center rounded-full bg-[#F5E642] hover:bg-white text-[#0A1128] font-grotesk text-xs font-bold uppercase tracking-wider px-4 py-2 transition-all active:scale-95">
           Book a Project
         </a>
-        <button id="mobile-menu-btn" type="button" aria-label="Toggle menu" aria-expanded="false" class="md:hidden p-1.5 rounded-md text-[#1D1D1F] hover:bg-black/5 transition-colors">
-          <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false" class="md:hidden p-2 rounded-lg text-white hover:bg-white/10 transition-colors">
+          <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
           </svg>
-          <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+          <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
@@ -75,404 +73,390 @@
     </div>
 
     <!-- Mobile Menu Drawer -->
-    <div id="mobile-menu" class="md:hidden hidden bg-[#F5F5F7]/95 backdrop-blur-xl border-b border-black/10 px-6 py-5 space-y-3">
-      <a href="#showreel" class="block text-base font-medium text-[#1D1D1F] py-1 mobile-nav-link">Showreel</a>
-      <a href="#works" class="block text-base font-medium text-[#1D1D1F] py-1 mobile-nav-link">Works</a>
-      <a href="#capabilities" class="block text-base font-medium text-[#1D1D1F] py-1 mobile-nav-link">Capabilities</a>
-      <a href="#rate-card" class="block text-base font-medium text-[#1D1D1F] py-1 mobile-nav-link">Rate Card</a>
-      <a href="#contact" class="block text-base font-medium text-[#1D1D1F] py-1 mobile-nav-link">Contact</a>
-      <a href="#rate-card" class="mt-2 inline-flex items-center justify-center rounded-full bg-[#0071E3] text-white text-sm font-medium px-5 py-2 mobile-nav-link">
-        Book a Project
-      </a>
+    <div id="mobile-menu" class="md:hidden hidden bg-[#0A1128]/95 backdrop-blur-xl border-b border-white/15 px-6 py-5 space-y-3 font-grotesk uppercase tracking-wider text-sm">
+      <a href="#manifesto" class="block py-1 text-white/90 hover:text-[#F5E642] mobile-nav-link">02 Manifesto</a>
+      <a href="#capabilities" class="block py-1 text-white/90 hover:text-[#F5E642] mobile-nav-link">03 What I Shape</a>
+      <a href="#works" class="block py-1 text-white/90 hover:text-[#F5E642] mobile-nav-link">04 Selected Cases</a>
+      <a href="#pipeline" class="block py-1 text-white/90 hover:text-[#F5E642] mobile-nav-link">05 Pipeline</a>
+      <a href="#rate-card" class="block py-1 text-white/90 hover:text-[#F5E642] mobile-nav-link">06 Rate Card</a>
+      <a href="#contact" class="block py-1 text-[#F5E642] font-bold mobile-nav-link">07 Contact &amp; Brief</a>
     </div>
   </header>
 
   <main>
-    <!-- 2. HERO SECTION (Light Mode #F5F5F7) -->
-    <section id="hero" class="w-full bg-[#F5F5F7] pt-16 sm:pt-24 pb-20 sm:pb-28 px-5 sm:px-8">
-      <div class="max-w-5xl mx-auto text-center">
-        <p class="reveal text-xs sm:text-sm font-semibold uppercase tracking-[0.16em] text-[#0071E3] mb-3">
-          Portfolio &amp; Creative Studio
-        </p>
-        <h1 class="reveal font-display text-5xl sm:text-7xl lg:text-[76px] font-bold tracking-tight text-[#1D1D1F] leading-[1.03]">
-          Achmad Rizky
-        </h1>
-        <p class="reveal mt-4 sm:mt-5 max-w-2xl mx-auto text-xl sm:text-2xl font-light text-[#6E6E73] leading-snug tracking-tight">
-          Video Editor, Videographer &amp; AI Content Creator.
-        </p>
+    <!-- 01 / 07 HERO SECTION (Cobalt Blue #1A4BFF) -->
+    <section id="hero" class="relative min-h-screen w-full bg-[#1A4BFF] text-white pt-24 pb-16 px-5 sm:px-8 flex items-center overflow-hidden">
+      <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-7 relative z-10">
+          <div class="inline-flex items-center gap-3 mb-6">
+            <span class="page-indicator bg-white/15 text-white border border-white/25">01 / 07</span>
+            <span class="font-grotesk text-xs uppercase tracking-[0.18em] text-[#F5E642] font-semibold">Studio Showcase</span>
+          </div>
 
-        <!-- Dual Pill Buttons -->
-        <div class="reveal mt-8 sm:mt-10 flex flex-wrap items-center justify-center gap-4">
-          <button id="hero-watch-showreel" type="button" class="inline-flex items-center gap-2 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-[15px] font-medium px-7 py-3 transition-all duration-200 shadow-sm hover:shadow-md active:scale-[0.98]">
-            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
-              <path d="M8 5v14l11-7z" />
-            </svg>
-            Watch Showreel
-          </button>
-          <a href="#rate-card" class="inline-flex items-center justify-center rounded-full border border-[#0071E3] text-[#0071E3] hover:bg-[#0071E3] hover:text-white text-[15px] font-medium px-7 py-3 transition-all duration-200 active:scale-[0.98]">
-            View Rate Card
-          </a>
+          <h1 id="hero-kinetic-title" class="font-display text-6xl sm:text-8xl xl:text-[118px] leading-[0.92] tracking-tight uppercase text-white origin-left will-change-transform">
+            VISUALS<br />YOU CAN<br /><span class="text-[#F5E642]">FEEL.</span>
+          </h1>
+
+          <p class="mt-6 max-w-xl font-grotesk text-lg sm:text-2xl font-medium text-white/90 leading-snug">
+            Achmad Rizky — Video Editor, Videographer &amp; AI Motion Creator
+          </p>
+
+          <div class="mt-9 flex flex-wrap items-center gap-4">
+            <button id="hero-watch-showreel" type="button" class="magnetic-btn inline-flex items-center gap-3 rounded-full bg-[#F5E642] hover:bg-white text-[#0A1128] font-grotesk text-sm sm:text-base font-bold uppercase tracking-wider px-8 py-4 shadow-[0_14px_32px_rgba(10,17,40,0.28)] transition-all duration-200 active:scale-95">
+              <span>WATCH SHOWREEL</span>
+              <span aria-hidden="true">→</span>
+            </button>
+            <a href="#works" class="inline-flex items-center justify-center rounded-full border-2 border-white/40 hover:border-white text-white font-grotesk text-sm font-bold uppercase tracking-wider px-7 py-3.5 transition-all">
+              Selected Cases
+            </a>
+          </div>
         </div>
 
-        <!-- Showreel 16:9 Rounded-3xl Frame with Interactive Play Button -->
-        <div id="showreel" class="reveal mt-12 sm:mt-16 max-w-5xl mx-auto">
-          <div id="showreel-frame" class="relative aspect-video w-full rounded-3xl overflow-hidden bg-black shadow-[0_24px_64px_-16px_rgba(0,0,0,0.20)] group">
-            <video
-              id="hero-video"
-              class="w-full h-full object-cover"
-              autoplay
-              muted
-              loop
-              playsinline
-              preload="auto"
-            >
-              <source src="./assets/showreel.mp4" type="video/mp4" />
-            </video>
-
-            <div id="showreel-gradient" class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent pointer-events-none transition-opacity duration-300"></div>
-
-            <!-- Interactive Center Play Button -->
-            <button
-              id="showreel-play-overlay"
-              type="button"
-              aria-label="Play Showreel with Sound"
-              class="absolute inset-0 w-full h-full flex items-center justify-center cursor-pointer focus:outline-none"
-            >
-              <span class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white/90 backdrop-blur-md flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform duration-300">
-                <svg class="w-6 h-6 sm:w-7 sm:h-7 text-[#1D1D1F] translate-x-0.5 fill-current" viewBox="0 0 24 24">
-                  <path d="M8 5v14l11-7z" />
-                </svg>
-              </span>
-            </button>
-
-            <!-- Bottom Overlay Label -->
-            <div id="showreel-caption" class="absolute bottom-5 left-6 right-32 flex items-center justify-between text-white text-left pointer-events-none transition-opacity duration-300">
-              <div>
-                <p class="text-[11px] uppercase tracking-[0.14em] text-white/75 font-medium">2026 Showreel</p>
-                <p class="text-sm sm:text-base font-medium tracking-tight">Achmad Rizky — Commercial, Event &amp; AI Motion</p>
-              </div>
-            </div>
-
-            <!-- Floating Mute / Unmute Pill (Bottom Right) -->
-            <button
-              id="hero-mute-toggle"
-              type="button"
-              aria-label="Toggle Mute"
-              class="absolute bottom-4 right-4 sm:bottom-5 sm:right-5 z-20 inline-flex items-center gap-1.5 rounded-full bg-black/60 hover:bg-black/80 backdrop-blur-md border border-white/20 text-white text-xs font-medium px-3.5 py-1.5 transition-all duration-200 active:scale-[0.96]"
-            >
-              <svg id="mute-icon-muted" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
-              </svg>
-              <svg id="mute-icon-unmuted" class="w-3.5 h-3.5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
-              </svg>
-              <span id="hero-mute-label">Muted</span>
-            </button>
+        <!-- Right Interactive Three.js 3D Stage -->
+        <div class="lg:col-span-5 relative h-[360px] sm:h-[460px] lg:h-[560px] w-full">
+          <canvas id="hero-3d-canvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+          <div class="pointer-events-none absolute bottom-3 right-3 rounded-full bg-[#0A1128]/50 backdrop-blur-md border border-white/15 px-3.5 py-1 text-[11px] font-grotesk uppercase tracking-widest text-white/80">
+            Interactive 3D · Move Cursor
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. FEATURED HIGHLIGHT (Pitch Black #000000) -->
-    <section id="featured" class="w-full bg-[#000000] text-white pt-20 sm:pt-28 pb-0 overflow-hidden">
-      <div class="max-w-5xl mx-auto px-5 sm:px-8 text-center">
-        <p class="reveal text-xs sm:text-sm font-semibold uppercase tracking-[0.16em] text-[#2997FF] mb-3">
-          Craft &amp; Precision
-        </p>
-        <h2 class="reveal font-display text-4xl sm:text-6xl lg:text-[64px] font-bold tracking-tight leading-[1.05]">
-          Commercial. Event. AI Motion.
-        </h2>
-        <p class="reveal mt-5 max-w-2xl mx-auto text-lg sm:text-2xl font-light text-[#86868B] leading-snug tracking-tight">
-          End-to-end visual storytelling crafted with Sony a7 IV S-Log3, Davinci Resolve, and programmatic motion.
-        </p>
+    <!-- 02 / 07 CREATIVE MANIFESTO (Cobalt Blue #1A4BFF) -->
+    <section id="manifesto" class="relative min-h-screen w-full bg-[#1A4BFF] text-white py-28 px-5 sm:px-8 flex items-center justify-center overflow-hidden border-t border-white/15">
+      <!-- Floating Parallax 3D Background Canvas -->
+      <canvas id="manifesto-3d-canvas" class="pointer-events-none absolute inset-0 w-full h-full z-0"></canvas>
 
-        <div class="reveal mt-8 flex flex-wrap items-center justify-center gap-4">
-          <a href="#works" class="inline-flex items-center justify-center rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-[15px] font-medium px-7 py-3 transition-all duration-200 active:scale-[0.98]">
-            Explore Works
-          </a>
+      <div class="relative z-10 max-w-5xl mx-auto text-center">
+        <div class="mb-8 flex justify-center">
+          <span class="page-indicator bg-white/15 text-white border border-white/25">02 / 07 · Manifesto</span>
         </div>
-      </div>
 
-      <!-- Large Visual Preview at Bottom -->
-      <div class="reveal mt-14 sm:mt-20 max-w-6xl mx-auto px-4 sm:px-8">
-        <div class="relative aspect-[16/9] sm:aspect-[21/9] w-full rounded-t-3xl overflow-hidden bg-[#111113] border-t border-x border-white/10">
-          <img
-            src="https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=1800&q=85"
-            alt="Commercial, Event, and AI Motion Production"
-            class="w-full h-full object-cover opacity-85"
-            loading="lazy"
-          />
-          <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent"></div>
-          <div class="absolute bottom-6 left-6 sm:bottom-10 sm:left-10 right-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div>
-              <span class="text-[11px] uppercase tracking-[0.16em] text-[#2997FF] font-semibold">Production Pipeline</span>
-              <p class="text-lg sm:text-2xl font-semibold tracking-tight text-white mt-1">
-                Sony a7 IV S-Log3 · DaVinci Resolve · Google AI Studio &amp; Remotion
+        <h2 id="manifesto-text" class="font-display text-4xl sm:text-6xl lg:text-[74px] leading-[1.02] tracking-tight uppercase">
+          EVERY GREAT STORY STARTS WITH RHYTHM. WE GIVE IT PACING, COLOR, AND MOTION THAT HOLDS ATTENTION.
+        </h2>
+      </div>
+    </section>
+
+    <!-- 03 / 07 CAPABILITIES / SERVICES (Coral Orange #F45D3D) -->
+    <section id="capabilities" class="relative min-h-screen w-full bg-[#F45D3D] text-[#0A1128] py-24 px-5 sm:px-8 flex flex-col justify-center overflow-hidden">
+      <div class="max-w-7xl mx-auto w-full">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+          <div>
+            <span class="page-indicator bg-[#0A1128]/10 text-[#0A1128] border border-[#0A1128]/20 mb-4 inline-block">03 / 07 · Capabilities</span>
+            <h2 class="font-display text-5xl sm:text-7xl lg:text-[84px] leading-[0.95] uppercase text-[#0A1128]">
+              WHAT I SHAPE
+            </h2>
+          </div>
+          <p class="max-w-sm font-grotesk text-sm sm:text-base font-medium text-[#0A1128]/85">
+            Four core disciplines combining tactile camera craft, narrative editing, and generative AI motion.
+          </p>
+        </div>
+
+        <!-- 4 Interactive Vertical Cards with Mini 3D Objects -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+          <!-- Card 1 -->
+          <article class="cap-card group rounded-3xl bg-[#F4F1EA] text-[#0A1128] p-6 sm:p-7 flex flex-col justify-between min-h-[380px] border-2 border-[#0A1128] shadow-[8px_8px_0px_#0A1128] transition-all duration-300 hover:-translate-y-2" data-shape="torus" data-color="#1A4BFF">
+            <div class="h-36 w-full relative overflow-hidden rounded-2xl bg-[#0A1128]/5">
+              <canvas class="cap-3d-canvas w-full h-full block"></canvas>
+            </div>
+            <div class="mt-6">
+              <span class="font-grotesk text-xs font-bold uppercase tracking-widest text-[#1A4BFF]">01 · Brand</span>
+              <h3 class="mt-1 font-display text-2xl sm:text-3xl uppercase leading-none">COMMERCIAL EDITING</h3>
+              <p class="mt-3 text-sm text-[#0A1128]/75 leading-relaxed">
+                High-impact cuts, sound design, and DaVinci Resolve color grading for brand campaigns.
               </p>
             </div>
-            <span class="inline-flex items-center gap-2 text-xs text-white/75">
-              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-              Available for Bookings
-            </span>
-          </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="cap-card group rounded-3xl bg-[#F4F1EA] text-[#0A1128] p-6 sm:p-7 flex flex-col justify-between min-h-[380px] border-2 border-[#0A1128] shadow-[8px_8px_0px_#0A1128] transition-all duration-300 hover:-translate-y-2" data-shape="cone" data-color="#F45D3D">
+            <div class="h-36 w-full relative overflow-hidden rounded-2xl bg-[#0A1128]/5">
+              <canvas class="cap-3d-canvas w-full h-full block"></canvas>
+            </div>
+            <div class="mt-6">
+              <span class="font-grotesk text-xs font-bold uppercase tracking-widest text-[#F45D3D]">02 · Live</span>
+              <h3 class="mt-1 font-display text-2xl sm:text-3xl uppercase leading-none">EVENT &amp; AFTER-MOVIE</h3>
+              <p class="mt-3 text-sm text-[#0A1128]/75 leading-relaxed">
+                Sony a7 IV S-Log3 coverage &amp; kinetic festival recaps built to capture raw crowd energy.
+              </p>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="cap-card group rounded-3xl bg-[#F4F1EA] text-[#0A1128] p-6 sm:p-7 flex flex-col justify-between min-h-[380px] border-2 border-[#0A1128] shadow-[8px_8px_0px_#0A1128] transition-all duration-300 hover:-translate-y-2" data-shape="octahedron" data-color="#1A4BFF">
+            <div class="h-36 w-full relative overflow-hidden rounded-2xl bg-[#0A1128]/5">
+              <canvas class="cap-3d-canvas w-full h-full block"></canvas>
+            </div>
+            <div class="mt-6">
+              <span class="font-grotesk text-xs font-bold uppercase tracking-widest text-[#1A4BFF]">03 · Generative</span>
+              <h3 class="mt-1 font-display text-2xl sm:text-3xl uppercase leading-none">AI VIDEO &amp; AVATAR</h3>
+              <p class="mt-3 text-sm text-[#0A1128]/75 leading-relaxed">
+                Generative AI commercials, consistent character look-dev, and Veo / Google AI Studio synthesis.
+              </p>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="cap-card group rounded-3xl bg-[#F4F1EA] text-[#0A1128] p-6 sm:p-7 flex flex-col justify-between min-h-[380px] border-2 border-[#0A1128] shadow-[8px_8px_0px_#0A1128] transition-all duration-300 hover:-translate-y-2" data-shape="knot" data-color="#F5E642">
+            <div class="h-36 w-full relative overflow-hidden rounded-2xl bg-[#0A1128]">
+              <canvas class="cap-3d-canvas w-full h-full block"></canvas>
+            </div>
+            <div class="mt-6">
+              <span class="font-grotesk text-xs font-bold uppercase tracking-widest text-[#0A1128]">04 · Code</span>
+              <h3 class="mt-1 font-display text-2xl sm:text-3xl uppercase leading-none">PROGRAMMATIC MOTION</h3>
+              <p class="mt-3 text-sm text-[#0A1128]/75 leading-relaxed">
+                Code-driven motion graphics &amp; scalable templates crafted with Remotion &amp; After Effects.
+              </p>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- 4. SELECTED WORKS (Light Mode #F5F5F7) -->
-    <section id="works" class="w-full bg-[#F5F5F7] text-[#1D1D1F] py-20 sm:py-28 px-5 sm:px-8">
-      <div class="max-w-6xl mx-auto">
-        <div class="text-center max-w-3xl mx-auto">
-          <p class="reveal text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-[#0071E3] mb-3">
-            Selected Works
-          </p>
-          <h2 class="reveal font-display text-4xl sm:text-5xl font-bold tracking-tight">
-            Built to hold attention.
-          </h2>
-          <p class="reveal mt-4 text-base sm:text-xl font-light text-[#6E6E73]">
-            Karya terbaru langsung dari Behance — klik untuk melihat detail proyek atau putar preview.
-          </p>
+    <!-- 04 / 07 SELECTED WORKS (Warm Cream #F4F1EA with Navy #0A1128) -->
+    <section id="works" class="relative min-h-screen w-full bg-[#F4F1EA] text-[#0A1128] py-24 px-5 sm:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div>
+            <span class="page-indicator bg-[#0A1128]/10 text-[#0A1128] border border-[#0A1128]/20 mb-4 inline-block">04 / 07 · Portfolio</span>
+            <h2 class="font-display text-5xl sm:text-7xl lg:text-[84px] leading-[0.95] uppercase text-[#0A1128]">
+              SELECTED CASES
+            </h2>
+          </div>
+
+          <!-- Category Filter Pills -->
+          <div id="works-filter" class="flex flex-wrap gap-2" role="tablist" aria-label="Filter cases by category">
+            <button type="button" data-filter="All" class="filter-pill active rounded-full px-4 py-2 font-grotesk text-xs font-bold uppercase tracking-wider bg-[#0A1128] text-[#F5E642] border-2 border-[#0A1128] transition-all">
+              All
+            </button>
+            <button type="button" data-filter="Commercial" class="filter-pill rounded-full px-4 py-2 font-grotesk text-xs font-bold uppercase tracking-wider bg-transparent text-[#0A1128] border-2 border-[#0A1128]/25 hover:border-[#0A1128] transition-all">
+              Commercial
+            </button>
+            <button type="button" data-filter="Event Recap" class="filter-pill rounded-full px-4 py-2 font-grotesk text-xs font-bold uppercase tracking-wider bg-transparent text-[#0A1128] border-2 border-[#0A1128]/25 hover:border-[#0A1128] transition-all">
+              Event Recap
+            </button>
+            <button type="button" data-filter="AI Video" class="filter-pill rounded-full px-4 py-2 font-grotesk text-xs font-bold uppercase tracking-wider bg-transparent text-[#0A1128] border-2 border-[#0A1128]/25 hover:border-[#0A1128] transition-all">
+              AI Video
+            </button>
+            <button type="button" data-filter="Reels/TikTok" class="filter-pill rounded-full px-4 py-2 font-grotesk text-xs font-bold uppercase tracking-wider bg-transparent text-[#0A1128] border-2 border-[#0A1128]/25 hover:border-[#0A1128] transition-all">
+              Reels/TikTok
+            </button>
+          </div>
         </div>
 
-        <!-- Category Filter Pills -->
-        <div id="works-filter" class="reveal mt-10 flex flex-wrap items-center justify-center gap-2 sm:gap-3" role="tablist" aria-label="Filter works by category">
-          <button type="button" data-filter="All" class="filter-pill active rounded-full px-5 py-2 text-xs sm:text-sm font-medium transition-all duration-200 bg-[#1D1D1F] text-white">
-            All
-          </button>
-          <button type="button" data-filter="Commercial" class="filter-pill rounded-full px-5 py-2 text-xs sm:text-sm font-medium transition-all duration-200 bg-white text-[#1D1D1F] hover:bg-black/5 border border-black/10">
-            Commercial
-          </button>
-          <button type="button" data-filter="Event Recap" class="filter-pill rounded-full px-5 py-2 text-xs sm:text-sm font-medium transition-all duration-200 bg-white text-[#1D1D1F] hover:bg-black/5 border border-black/10">
-            Event Recap
-          </button>
-          <button type="button" data-filter="AI Video" class="filter-pill rounded-full px-5 py-2 text-xs sm:text-sm font-medium transition-all duration-200 bg-white text-[#1D1D1F] hover:bg-black/5 border border-black/10">
-            AI Video
-          </button>
-          <button type="button" data-filter="Reels/TikTok" class="filter-pill rounded-full px-5 py-2 text-xs sm:text-sm font-medium transition-all duration-200 bg-white text-[#1D1D1F] hover:bg-black/5 border border-black/10">
-            Reels/TikTok
-          </button>
-        </div>
-
-        <!-- 2-Column Apple Bento Grid -->
-        <div id="works-grid" class="mt-10 sm:mt-12 grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+        <!-- Large Editorial Cards Grid (Behance RSS + Fallback) -->
+        <div id="works-grid" class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-7 sm:gap-9">
           <!-- Rendered dynamically by app.js -->
         </div>
 
-        <!-- Load More & Full Archive Actions -->
-        <div class="reveal mt-12 flex flex-wrap items-center justify-center gap-4">
-          <button
-            id="load-more-btn"
-            type="button"
-            class="hidden inline-flex items-center justify-center rounded-full bg-[#1D1D1F] hover:bg-black text-white text-sm font-medium px-7 py-3 transition-all duration-200 active:scale-[0.98]"
-          >
-            Load More
+        <!-- Load More & Full Archive -->
+        <div class="mt-14 flex flex-wrap items-center justify-center gap-4">
+          <button id="load-more-btn" type="button" class="hidden magnetic-btn rounded-full bg-[#0A1128] hover:bg-[#1A4BFF] text-[#F5E642] hover:text-white font-grotesk text-sm font-bold uppercase tracking-wider px-8 py-3.5 transition-all active:scale-95">
+            LOAD MORE
           </button>
-          <a
-            href="https://www.behance.net/rizkydnm"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center justify-center rounded-full border border-[#0071E3] text-[#0071E3] hover:bg-[#0071E3] hover:text-white text-sm font-medium px-7 py-3 transition-all duration-200 active:scale-[0.98]"
-          >
-            View Full Archive on Behance ↗
+          <a href="https://www.behance.net/rizkydnm" target="_blank" rel="noopener noreferrer" class="rounded-full border-2 border-[#0A1128] hover:bg-[#0A1128] text-[#0A1128] hover:text-[#F4F1EA] font-grotesk text-sm font-bold uppercase tracking-wider px-8 py-3.5 transition-all">
+            VIEW FULL ARCHIVE ON BEHANCE ↗
           </a>
         </div>
       </div>
     </section>
 
-    <!-- 5. CAPABILITIES & STACK (Pitch Black #000000) -->
-    <section id="capabilities" class="w-full bg-[#000000] text-white py-20 sm:py-28 px-5 sm:px-8">
-      <div class="max-w-6xl mx-auto">
-        <div class="text-center max-w-3xl mx-auto">
-          <p class="reveal text-xs sm:text-sm font-semibold uppercase tracking-[0.16em] text-[#2997FF] mb-3">
-            Capabilities &amp; Stack
-          </p>
-          <h2 class="reveal font-display text-4xl sm:text-5xl font-bold tracking-tight">
-            Pro gear meets modern AI.
+    <!-- 05 / 07 PRODUCTION PIPELINE (Deep Midnight Navy #0A1128) -->
+    <section id="pipeline" class="relative min-h-screen w-full bg-[#0A1128] text-white py-24 px-5 sm:px-8 flex items-center overflow-hidden">
+      <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Left: Headline & 3 Interactive Stages -->
+        <div class="lg:col-span-6">
+          <span class="page-indicator bg-white/10 text-[#F5E642] border border-white/20 mb-4 inline-block">05 / 07 · Pipeline</span>
+          <h2 class="font-display text-4xl sm:text-6xl lg:text-[64px] leading-[0.96] uppercase">
+            FROM RAW S-LOG3<br />TO <span class="text-[#F45D3D]">FINAL IMPACT.</span>
           </h2>
-          <p class="reveal mt-4 text-base sm:text-xl font-light text-[#86868B]">
-            Ekosistem produksi terintegrasi dari pengambilan gambar hingga finishing berbasis kode dan AI.
-          </p>
+
+          <div id="pipeline-stages" class="mt-10 space-y-4">
+            <button type="button" data-stage="0" class="pipeline-stage active w-full text-left rounded-2xl p-5 sm:p-6 border-2 border-[#F5E642] bg-white/10 transition-all duration-300">
+              <div class="flex items-center justify-between">
+                <span class="font-display text-xl sm:text-2xl tracking-wide text-[#F5E642]">01 SHOOT &amp; COLOR</span>
+                <span class="text-xs font-grotesk uppercase tracking-widest text-white/70">Active Stage</span>
+              </div>
+              <p class="mt-2 font-grotesk text-sm text-white/80">Sony a7 IV S-Log3 &amp; DaVinci Resolve</p>
+            </button>
+
+            <button type="button" data-stage="1" class="pipeline-stage w-full text-left rounded-2xl p-5 sm:p-6 border-2 border-white/15 bg-white/[0.03] hover:border-white/40 transition-all duration-300">
+              <div class="flex items-center justify-between">
+                <span class="font-display text-xl sm:text-2xl tracking-wide text-white">02 EDIT &amp; PACING</span>
+                <span class="text-xs font-grotesk uppercase tracking-widest text-white/45">Select</span>
+              </div>
+              <p class="mt-2 font-grotesk text-sm text-white/70">Premiere Pro &amp; Narrative Rhythm</p>
+            </button>
+
+            <button type="button" data-stage="2" class="pipeline-stage w-full text-left rounded-2xl p-5 sm:p-6 border-2 border-white/15 bg-white/[0.03] hover:border-white/40 transition-all duration-300">
+              <div class="flex items-center justify-between">
+                <span class="font-display text-xl sm:text-2xl tracking-wide text-white">03 MOTION &amp; AI</span>
+                <span class="text-xs font-grotesk uppercase tracking-widest text-white/45">Select</span>
+              </div>
+              <p class="mt-2 font-grotesk text-sm text-white/70">Remotion, HyperFrames &amp; AI Studio</p>
+            </button>
+          </div>
         </div>
 
-        <!-- 3-Column Minimalist Capabilities Grid -->
-        <div class="reveal mt-14 grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-          <!-- Pillar 1: Camera & Color -->
-          <div class="rounded-3xl bg-[#111113] border border-white/10 p-8 flex flex-col justify-between">
-            <div>
-              <div class="w-11 h-11 rounded-2xl bg-[#2997FF]/15 text-[#2997FF] flex items-center justify-center mb-6">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                </svg>
-              </div>
-              <h3 class="text-xl font-semibold tracking-tight text-white">Camera &amp; Color</h3>
-              <p class="mt-2 text-sm text-[#86868B] leading-relaxed">
-                Akuisisi gambar 10-bit dynamic range tinggi dan color science filmik untuk konsistensi brand.
-              </p>
-            </div>
-            <div class="mt-7 pt-5 border-t border-white/10 flex flex-wrap gap-2">
-              <span class="rounded-full bg-white/[0.06] border border-white/10 px-3 py-1 text-xs font-medium text-white/90">Sony a7 IV</span>
-              <span class="rounded-full bg-white/[0.06] border border-white/10 px-3 py-1 text-xs font-medium text-white/90">S-Log3</span>
-              <span class="rounded-full bg-white/[0.06] border border-white/10 px-3 py-1 text-xs font-medium text-white/90">DaVinci Resolve</span>
-            </div>
-          </div>
-
-          <!-- Pillar 2: Post-Production -->
-          <div class="rounded-3xl bg-[#111113] border border-white/10 p-8 flex flex-col justify-between">
-            <div>
-              <div class="w-11 h-11 rounded-2xl bg-[#2997FF]/15 text-[#2997FF] flex items-center justify-center mb-6">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-              </div>
-              <h3 class="text-xl font-semibold tracking-tight text-white">Post-Production</h3>
-              <p class="mt-2 text-sm text-[#86868B] leading-relaxed">
-                Editorial pacing presisi, motion graphics dinamis, dan sound design untuk commercial maupun social media.
-              </p>
-            </div>
-            <div class="mt-7 pt-5 border-t border-white/10 flex flex-wrap gap-2">
-              <span class="rounded-full bg-white/[0.06] border border-white/10 px-3 py-1 text-xs font-medium text-white/90">Premiere Pro</span>
-              <span class="rounded-full bg-white/[0.06] border border-white/10 px-3 py-1 text-xs font-medium text-white/90">After Effects</span>
-              <span class="rounded-full bg-white/[0.06] border border-white/10 px-3 py-1 text-xs font-medium text-white/90">CapCut</span>
-            </div>
-          </div>
-
-          <!-- Pillar 3: AI & Programmatic Motion -->
-          <div class="rounded-3xl bg-[#111113] border border-white/10 p-8 flex flex-col justify-between">
-            <div>
-              <div class="w-11 h-11 rounded-2xl bg-[#2997FF]/15 text-[#2997FF] flex items-center justify-center mb-6">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-                </svg>
-              </div>
-              <h3 class="text-xl font-semibold tracking-tight text-white">AI &amp; Programmatic Motion</h3>
-              <p class="mt-2 text-sm text-[#86868B] leading-relaxed">
-                Sintesis visual generatif dan animasi berbasis kode untuk produksi konten berskala cepat &amp; konsisten.
-              </p>
-            </div>
-            <div class="mt-7 pt-5 border-t border-white/10 flex flex-wrap gap-2">
-              <span class="rounded-full bg-white/[0.06] border border-white/10 px-3 py-1 text-xs font-medium text-white/90">Google AI Studio</span>
-              <span class="rounded-full bg-white/[0.06] border border-white/10 px-3 py-1 text-xs font-medium text-white/90">Veo</span>
-              <span class="rounded-full bg-white/[0.06] border border-white/10 px-3 py-1 text-xs font-medium text-white/90">Remotion</span>
-            </div>
+        <!-- Right: Morphing Three.js 3D Stage -->
+        <div class="lg:col-span-6 relative h-[360px] sm:h-[460px] lg:h-[520px] rounded-3xl bg-white/[0.03] border border-white/10 overflow-hidden">
+          <canvas id="pipeline-3d-canvas" class="w-full h-full block"></canvas>
+          <div id="pipeline-stage-badge" class="pointer-events-none absolute bottom-5 left-5 rounded-full bg-[#0A1128]/80 backdrop-blur-md border border-white/20 px-4 py-1.5 font-grotesk text-xs font-semibold uppercase tracking-widest text-[#F5E642]">
+            Stage 01 · Acquisition &amp; Color Science
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 6. SERVICES & RATE CARD (Light Mode #F5F5F7) -->
-    <section id="rate-card" class="w-full bg-[#F5F5F7] text-[#1D1D1F] py-20 sm:py-28 px-5 sm:px-8">
-      <div class="max-w-6xl mx-auto">
-        <div class="text-center max-w-3xl mx-auto">
-          <p class="reveal text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-[#0071E3] mb-3">
-            Services &amp; Rate Card
-          </p>
-          <h2 class="reveal font-display text-4xl sm:text-5xl font-bold tracking-tight">
-            Compare packages.
-          </h2>
-          <p class="reveal mt-4 text-base sm:text-xl font-light text-[#6E6E73]">
-            Pilih paket yang sesuai dengan kebutuhan kampanye dan timeline produksi Anda.
-          </p>
+    <!-- 06 / 07 RATE CARD & PACKAGES (Cobalt Blue #1A4BFF) -->
+    <section id="rate-card" class="relative min-h-screen w-full bg-[#1A4BFF] text-white py-24 px-5 sm:px-8 flex flex-col justify-center">
+      <div class="max-w-6xl mx-auto w-full">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
+          <div>
+            <span class="page-indicator bg-white/15 text-white border border-white/25 mb-4 inline-block">06 / 07 · Rate Card</span>
+            <h2 class="font-display text-5xl sm:text-7xl uppercase leading-[0.95]">
+              PACKAGES &amp; <span class="text-[#F5E642]">RATES</span>
+            </h2>
+          </div>
 
-          <!-- Currency Toggle Switch (IDR / USD) -->
-          <div class="reveal mt-8 inline-flex items-center gap-1 rounded-full bg-white p-1 border border-black/10 shadow-xs" role="group" aria-label="Currency toggle">
-            <button id="currency-idr" type="button" class="currency-btn active rounded-full px-5 py-1.5 text-xs sm:text-sm font-medium transition-all duration-200 bg-[#1D1D1F] text-white">
+          <!-- Currency Toggle Switch -->
+          <div class="inline-flex items-center gap-1 rounded-full bg-[#0A1128] p-1.5 border border-white/20 self-start sm:self-auto" role="group" aria-label="Currency toggle">
+            <button id="currency-idr" type="button" class="currency-btn active rounded-full px-5 py-2 font-grotesk text-xs font-bold uppercase tracking-wider bg-[#F5E642] text-[#0A1128] transition-all">
               IDR (Rp)
             </button>
-            <button id="currency-usd" type="button" class="currency-btn rounded-full px-5 py-1.5 text-xs sm:text-sm font-medium transition-all duration-200 text-[#6E6E73] hover:text-[#1D1D1F]">
+            <button id="currency-usd" type="button" class="currency-btn rounded-full px-5 py-2 font-grotesk text-xs font-bold uppercase tracking-wider text-white/75 hover:text-white transition-all">
               USD ($)
             </button>
           </div>
         </div>
 
-        <!-- Apple Comparison Table Style Cards -->
-        <div id="rate-cards-grid" class="mt-12 sm:mt-14 grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch">
+        <!-- Clean Editorial Rows -->
+        <div id="rate-cards-rows" class="divide-y divide-white/20 border-y border-white/20">
           <!-- Rendered dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 / 07 CONTACT & BRIEF (Electric Yellow #F5E642 with Navy #0A1128) -->
+    <section id="contact" class="relative w-full bg-[#F5E642] text-[#0A1128] pt-24 pb-20 px-5 sm:px-8 overflow-hidden">
+      <div class="max-w-7xl mx-auto">
+        <span class="page-indicator bg-[#0A1128]/10 text-[#0A1128] border border-[#0A1128]/25 mb-5 inline-block">07 / 07 · Start a Project</span>
+
+        <h2 class="font-display text-5xl sm:text-7xl lg:text-[92px] leading-[0.92] uppercase max-w-5xl">
+          LET'S MAKE SOMETHING YOU CAN FEEL
+        </h2>
+
+        <div class="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <!-- Left: Interactive Brief Form -> WhatsApp -->
+          <form id="brief-form" class="lg:col-span-7 bg-[#F4F1EA] rounded-3xl p-6 sm:p-9 border-2 border-[#0A1128] shadow-[10px_10px_0px_#0A1128] space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="brief-name" class="block font-grotesk text-xs font-bold uppercase tracking-wider mb-2">Nama</label>
+                <input id="brief-name" type="text" required placeholder="Nama / Brand Anda" class="w-full rounded-xl bg-white border-2 border-[#0A1128]/20 focus:border-[#1A4BFF] px-4 py-3 text-sm font-medium outline-none transition-colors" />
+              </div>
+              <div>
+                <label for="brief-email" class="block font-grotesk text-xs font-bold uppercase tracking-wider mb-2">Email</label>
+                <input id="brief-email" type="email" required placeholder="email@brand.com" class="w-full rounded-xl bg-white border-2 border-[#0A1128]/20 focus:border-[#1A4BFF] px-4 py-3 text-sm font-medium outline-none transition-colors" />
+              </div>
+            </div>
+
+            <div>
+              <span class="block font-grotesk text-xs font-bold uppercase tracking-wider mb-2.5">Pilihan Budget</span>
+              <div id="budget-pills" class="flex flex-wrap gap-2">
+                <button type="button" data-budget="< Rp 3 Juta" class="budget-pill active rounded-full px-4 py-2 text-xs font-grotesk font-bold uppercase bg-[#0A1128] text-[#F5E642] border-2 border-[#0A1128] transition-all">&lt; Rp 3 Juta</button>
+                <button type="button" data-budget="Rp 3–8 Juta" class="budget-pill rounded-full px-4 py-2 text-xs font-grotesk font-bold uppercase bg-white text-[#0A1128] border-2 border-[#0A1128]/20 hover:border-[#0A1128] transition-all">Rp 3–8 Juta</button>
+                <button type="button" data-budget="Rp 8–15 Juta+" class="budget-pill rounded-full px-4 py-2 text-xs font-grotesk font-bold uppercase bg-white text-[#0A1128] border-2 border-[#0A1128]/20 hover:border-[#0A1128] transition-all">Rp 8–15 Juta+</button>
+                <button type="button" data-budget="USD / International" class="budget-pill rounded-full px-4 py-2 text-xs font-grotesk font-bold uppercase bg-white text-[#0A1128] border-2 border-[#0A1128]/20 hover:border-[#0A1128] transition-all">USD / Int'l</button>
+              </div>
+            </div>
+
+            <div>
+              <label for="brief-desc" class="block font-grotesk text-xs font-bold uppercase tracking-wider mb-2">Deskripsi Proyek</label>
+              <textarea id="brief-desc" rows="3" required placeholder="Ceritakan konsep, durasi, deadline, atau referensi visual Anda..." class="w-full rounded-xl bg-white border-2 border-[#0A1128]/20 focus:border-[#1A4BFF] px-4 py-3 text-sm font-medium outline-none transition-colors"></textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button type="submit" class="magnetic-btn inline-flex items-center gap-2 rounded-full bg-[#1A4BFF] hover:bg-[#0A1128] text-white font-grotesk text-sm font-bold uppercase tracking-wider px-7 py-3.5 transition-all active:scale-95">
+                Send Brief to WhatsApp →
+              </button>
+              <button id="copy-email-btn" type="button" data-email="rizkydnm28@gmail.com" class="inline-flex items-center gap-2 rounded-full bg-white border-2 border-[#0A1128] px-5 py-3 text-xs font-grotesk font-bold uppercase tracking-wider hover:bg-[#0A1128] hover:text-white transition-all">
+                <span id="copy-email-text">rizkydnm28@gmail.com</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Right: Draggable / Interactive 3D Object -->
+          <div class="lg:col-span-5 flex flex-col items-center">
+            <div class="relative w-full h-[340px] sm:h-[420px] rounded-3xl bg-[#0A1128] border-2 border-[#0A1128] shadow-[10px_10px_0px_rgba(10,17,40,0.25)] overflow-hidden">
+              <canvas id="contact-3d-canvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+              <div class="pointer-events-none absolute bottom-4 left-4 right-4 flex items-center justify-between text-[11px] font-grotesk uppercase tracking-widest text-white/75">
+                <span>Drag to Rotate 3D</span>
+                <span>+62 812-9698-6101</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- 7. MINIMALIST APPLE FOOTER (Pitch Black #000000) -->
-  <footer id="contact" class="w-full bg-[#000000] text-white pt-20 sm:pt-24 pb-12 px-5 sm:px-8">
-    <div class="max-w-5xl mx-auto">
-      <div class="reveal text-center max-w-2xl mx-auto pb-14 border-b border-white/10">
-        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[#2997FF] mb-3">
-          Get in Touch
-        </p>
-        <h2 class="font-display text-4xl sm:text-5xl font-bold tracking-tight">
-          Let’s create something remarkable.
-        </h2>
-
-        <!-- One-Click Copy Email & WhatsApp -->
-        <div class="mt-8 flex flex-wrap items-center justify-center gap-3.5">
-          <button
-            id="copy-email-btn"
-            type="button"
-            data-email="rizkydnm28@gmail.com"
-            class="inline-flex items-center gap-2.5 rounded-full bg-[#1D1D1F] hover:bg-[#2C2C2E] border border-white/15 px-6 py-3 text-sm font-medium text-white transition-all active:scale-[0.98]"
-          >
-            <svg class="w-4 h-4 text-[#2997FF]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-            </svg>
-            <span id="copy-email-text">rizkydnm28@gmail.com</span>
-          </button>
-
-          <a
-            href="https://wa.me/6281296986101?text=Halo%20Achmad%20Rizky,%20saya%20ingin%20diskusi%20tentang%20proyek%20video."
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white px-6 py-3 text-sm font-medium transition-all active:scale-[0.98]"
-          >
-            WhatsApp (+62 812-9698-6101)
-          </a>
-        </div>
+  <!-- GEOMETRIC BLOCK FOOTER ("RIZKY" on Deep Navy #0A1128) -->
+  <footer class="w-full bg-[#0A1128] text-white pt-16 pb-10 px-5 sm:px-8 overflow-hidden">
+    <div class="max-w-7xl mx-auto">
+      <!-- Colorful Geometric Block Wordmark: R I Z K Y -->
+      <div class="grid grid-cols-5 gap-2 sm:gap-4 select-none" aria-label="RIZKY">
+        <div class="aspect-square rounded-2xl sm:rounded-3xl bg-[#1A4BFF] flex items-center justify-center font-display text-5xl sm:text-8xl lg:text-[110px] text-white shadow-lg">R</div>
+        <div class="aspect-square rounded-full bg-[#F45D3D] flex items-center justify-center font-display text-5xl sm:text-8xl lg:text-[110px] text-[#0A1128] shadow-lg">I</div>
+        <div class="aspect-square rounded-2xl sm:rounded-3xl bg-[#F4F1EA] flex items-center justify-center font-display text-5xl sm:text-8xl lg:text-[110px] text-[#0A1128] shadow-lg">Z</div>
+        <div class="aspect-square rounded-2xl sm:rounded-3xl bg-[#F5E642] flex items-center justify-center font-display text-5xl sm:text-8xl lg:text-[110px] text-[#0A1128] shadow-lg">K</div>
+        <div class="aspect-square rounded-full bg-[#1A4BFF] border-4 border-[#F4F1EA] flex items-center justify-center font-display text-5xl sm:text-8xl lg:text-[110px] text-[#F5E642] shadow-lg">Y</div>
       </div>
 
-      <!-- Bottom Bar: Copyright & Portfolio Links -->
-      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#86868B]">
-        <p>Copyright &copy; 2026 Achmad Rizky. All rights reserved.</p>
-        <div class="flex items-center gap-5">
-          <a href="https://www.behance.net/rizkydnm" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Behance</a>
-          <span class="text-white/20">|</span>
-          <a href="https://www.myportfolio.com" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Adobe Portfolio</a>
+      <div class="mt-12 pt-8 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-grotesk uppercase tracking-widest text-white/65">
+        <p>&copy; 2026 Achmad Rizky Studio. All Rights Reserved.</p>
+        <div class="flex flex-wrap items-center gap-6">
+          <a href="https://www.behance.net/rizkydnm" target="_blank" rel="noopener noreferrer" class="hover:text-[#F5E642] transition-colors">Behance</a>
+          <a href="https://wa.me/6281296986101" target="_blank" rel="noopener noreferrer" class="hover:text-[#F5E642] transition-colors">WhatsApp</a>
+          <a href="mailto:rizkydnm28@gmail.com" class="hover:text-[#F5E642] transition-colors">Email</a>
         </div>
       </div>
     </div>
   </footer>
 
-  <!-- VIDEO PLAYER MODAL (Supports 16:9 and 9:16) -->
-  <div id="video-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 sm:p-8 bg-black/85 backdrop-blur-xl" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <!-- VIDEO MODAL PLAYER (Supports ./assets/showreel.mp4 with audio + 16:9 & 9:16) -->
+  <div id="video-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 sm:p-8 bg-[#0A1128]/90 backdrop-blur-xl" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div id="modal-backdrop" class="absolute inset-0"></div>
 
     <div id="modal-container" class="relative z-10 w-full max-w-4xl flex flex-col items-center">
-      <!-- Modal Header -->
       <div class="w-full flex items-center justify-between text-white mb-3 px-1">
         <div>
-          <span id="modal-category" class="text-[11px] uppercase tracking-[0.14em] text-[#2997FF] font-semibold">Category</span>
-          <h3 id="modal-title" class="text-lg sm:text-xl font-semibold tracking-tight">Project Title</h3>
+          <span id="modal-category" class="font-grotesk text-[11px] uppercase tracking-[0.16em] text-[#F5E642] font-bold">Showreel</span>
+          <h3 id="modal-title" class="font-grotesk text-lg sm:text-xl font-bold tracking-tight">Achmad Rizky — Showreel</h3>
         </div>
-        <button id="modal-close" type="button" aria-label="Close video player" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors">
+        <button id="modal-close" type="button" aria-label="Close video player" class="w-10 h-10 rounded-full bg-white/15 hover:bg-[#F45D3D] text-white flex items-center justify-center transition-colors">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
 
-      <!-- Dynamic Aspect-Ratio Video Container -->
-      <div id="modal-video-wrapper" class="w-full aspect-video bg-black rounded-2xl overflow-hidden shadow-2xl border border-white/10">
+      <div id="modal-video-wrapper" class="w-full aspect-video bg-black rounded-2xl overflow-hidden shadow-2xl border-2 border-white/20">
         <video id="modal-video" class="w-full h-full object-contain bg-black" controls playsinline></video>
       </div>
 
-      <!-- Modal Footer Meta -->
-      <div class="w-full flex items-center justify-between text-xs text-white/60 mt-3 px-1">
+      <div class="w-full flex items-center justify-between text-xs font-grotesk text-white/70 mt-3 px-1">
         <span id="modal-role">Role &amp; Tools</span>
-        <span id="modal-ratio-badge" class="rounded-full bg-white/10 px-2.5 py-0.5 text-white/85">16:9</span>
+        <span id="modal-ratio-badge" class="rounded-full bg-white/10 px-3 py-0.5 text-[#F5E642] font-bold">16:9</span>
       </div>
     </div>
   </div>
 
+  <!-- Three.js, GSAP & ScrollTrigger CDNs -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

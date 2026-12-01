@@ -1,9 +1,13 @@
-// Behance RSS Feed via rss2json
+// ============================================================
+// DATA & CONFIG
+// ============================================================
 const BEHANCE_RSS_ENDPOINT =
   'https://api.rss2json.com/v1/api.json?rss_url=' +
   encodeURIComponent('https://www.behance.net/feeds/user?username=rizkydnm');
 
-// Fallback Works Data (used automatically if Behance RSS fails to load)
+const WHATSAPP_NUMBER = '6281296986101';
+const WORKS_PAGE_SIZE = 6;
+
 const FALLBACK_WORKS = [
   {
     id: 'gens-djarum-2026',
@@ -14,7 +18,7 @@ const FALLBACK_WORKS = [
     ratio: '16:9',
     duration: '01:40',
     thumbnail: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1200&q=85',
-    videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',
+    videoUrl: './assets/showreel.mp4',
   },
   {
     id: 'flimeal-rose-all-day',
@@ -25,7 +29,7 @@ const FALLBACK_WORKS = [
     ratio: '16:9',
     duration: '00:45',
     thumbnail: 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=1200&q=85',
-    videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4',
+    videoUrl: './assets/showreel.mp4',
   },
   {
     id: 'tiba-tiba-tenis',
@@ -36,7 +40,7 @@ const FALLBACK_WORKS = [
     ratio: '16:9',
     duration: '02:10',
     thumbnail: 'https://images.unsplash.com/photo-1554068865-24cecd4e34b8?auto=format&fit=crop&w=1200&q=85',
-    videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4',
+    videoUrl: './assets/showreel.mp4',
   },
   {
     id: 'ai-commercial-avatar',
@@ -47,7 +51,7 @@ const FALLBACK_WORKS = [
     ratio: '16:9',
     duration: '01:05',
     thumbnail: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=85',
-    videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4',
+    videoUrl: './assets/showreel.mp4',
   },
   {
     id: 'dudu-fest-vol3',
@@ -58,7 +62,7 @@ const FALLBACK_WORKS = [
     ratio: '16:9',
     duration: '01:15',
     thumbnail: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1200&q=85',
-    videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4',
+    videoUrl: './assets/showreel.mp4',
   },
   {
     id: 'city-boy-streetwear',
@@ -69,94 +73,527 @@ const FALLBACK_WORKS = [
     ratio: '9:16',
     duration: '00:28',
     thumbnail: 'https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=900&q=85',
-    videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4',
+    videoUrl: './assets/showreel.mp4',
   },
 ];
 
-// Services & Rate Card Data (3 Packages, Apple Comparison Table Style)
 const PACKAGES = [
   {
     id: 'short-form',
-    name: 'Short-Form / Reels',
-    subtitle: 'High-retention vertical content built for TikTok, Reels & Shorts.',
-    badge: null,
+    num: '01',
+    name: 'SHORT-FORM & REELS',
+    subtitle: 'High-retention vertical edits for TikTok, Reels & Shorts.',
     priceIDR: 'Rp 1.500.000',
     priceUSD: '$95',
     unit: 'per video (up to 60s)',
     turnaround: '2–3 Hari Kerja',
-    deliverables: [
-      'Dynamic hook & retention pacing',
-      'Clean kinetic captions & motion graphics',
-      'Color grading (Rec.709) & SFX mix',
-      '9:16 vertical master export',
-      '2x revision rounds',
-    ],
+    deliverables: 'Dynamic pacing · Kinetic captions · Rec.709 color · 9:16 master · 2x revisions',
   },
   {
     id: 'commercial-event',
-    name: 'Commercial & Event',
-    subtitle: 'Full-scale shooting & narrative post-production for brands & events.',
-    badge: 'Most Popular',
+    num: '02',
+    name: 'COMMERCIAL & EVENT',
+    subtitle: 'Full-scale Sony a7 IV shoot & narrative editorial for brands & events.',
     priceIDR: 'Rp 6.500.000',
     priceUSD: '$420',
     unit: 'per project (up to 2 min)',
     turnaround: '5–7 Hari Kerja',
-    deliverables: [
-      'Sony a7 IV S-Log3 shoot / offline-online edit',
-      'DaVinci Resolve cinematic color grading',
-      'Custom title design & soundscape',
-      'Multi-format delivery (16:9 + 9:16 cutdown)',
-      '3x structured revision rounds',
-    ],
+    deliverables: 'S-Log3 shoot / offline-online edit · DaVinci Resolve grade · 16:9 + 9:16 cutdown · 3x revisions',
   },
   {
     id: 'ai-motion',
-    name: 'AI & Motion Production',
-    subtitle: 'End-to-end generative AI video & programmatic motion campaigns.',
-    badge: 'Flagship',
+    num: '03',
+    name: 'AI & MOTION PRODUCTION',
+    subtitle: 'End-to-end generative AI cinema & programmatic motion campaigns.',
     priceIDR: 'Rp 9.500.000',
     priceUSD: '$600',
     unit: 'per campaign',
     turnaround: '7–10 Hari Kerja',
-    deliverables: [
-      'AI look-dev & storyboard (Google AI Studio / Veo)',
-      'Programmatic motion graphics via Remotion',
-      'Hybrid compositing, voiceover & sound design',
-      '4K ProRes / H.264 master delivery',
-      'Dedicated creative direction sync',
-    ],
+    deliverables: 'AI look-dev (Veo & AI Studio) · Remotion / HyperFrames motion · 4K ProRes master',
   },
 ];
-
-const WHATSAPP_NUMBER = '6281296986101';
-const WORKS_PAGE_SIZE = 6;
 
 let activeWorks = [...FALLBACK_WORKS];
 let currentFilter = 'All';
 let visibleCount = WORKS_PAGE_SIZE;
 let currentCurrency = 'IDR';
+let selectedBudget = '< Rp 3 Juta';
 
-// DOM References
+// ============================================================
+// THREE.JS HELPERS (60fps with IntersectionObserver visibility)
+// ============================================================
+function createStudioRenderer(canvas) {
+  if (!canvas || typeof THREE === 'undefined') return null;
+  try {
+    const renderer = new THREE.WebGLRenderer({
+      canvas,
+      alpha: true,
+      antialias: true,
+      powerPreference: 'high-performance',
+    });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    return renderer;
+  } catch (e) {
+    return null;
+  }
+}
+
+function addStudioLights(scene) {
+  const hemi = new THREE.HemisphereLight(0xffffff, 0x0a1128, 0.9);
+  scene.add(hemi);
+
+  const key = new THREE.DirectionalLight(0xffffff, 1.15);
+  key.position.set(5, 8, 6);
+  scene.add(key);
+
+  const rim = new THREE.DirectionalLight(0xf5e642, 0.55);
+  rim.position.set(-6, -4, 4);
+  scene.add(rim);
+}
+
+function resizeCanvasToDisplaySize(renderer, camera, canvas) {
+  const width = canvas.clientWidth;
+  const height = canvas.clientHeight;
+  if (width === 0 || height === 0) return;
+  const needResize = canvas.width !== Math.floor(width * renderer.getPixelRatio()) ||
+                     canvas.height !== Math.floor(height * renderer.getPixelRatio());
+  if (needResize) {
+    renderer.setSize(width, height, false);
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+  }
+}
+
+function observeVisibility(el, onState) {
+  let visible = true;
+  const obs = new IntersectionObserver(
+    (entries) => {
+      visible = entries[0].isIntersecting;
+      onState(visible);
+    },
+    { threshold: 0.05 }
+  );
+  obs.observe(el);
+}
+
+// 1) HERO 3D STAGE (Arch, Sphere, Cylinder, Torus, Cone reacting to cursor)
+function initHero3D() {
+  const canvas = document.getElementById('hero-3d-canvas');
+  const renderer = createStudioRenderer(canvas);
+  if (!renderer) return;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+  camera.position.set(0, 0.3, 8.2);
+  addStudioLights(scene);
+
+  const group = new THREE.Group();
+  scene.add(group);
+
+  const matYellow = new THREE.MeshStandardMaterial({ color: 0xf5e642, roughness: 0.28, metalness: 0.08 });
+  const matCoral = new THREE.MeshStandardMaterial({ color: 0xf45d3d, roughness: 0.32, metalness: 0.05 });
+  const matCream = new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: 0.25, metalness: 0.05 });
+  const matNavy = new THREE.MeshStandardMaterial({ color: 0x0a1128, roughness: 0.35, metalness: 0.15 });
+
+  // Arch (half torus)
+  const arch = new THREE.Mesh(new THREE.TorusGeometry(1.45, 0.38, 24, 48, Math.PI), matYellow);
+  arch.position.set(-0.2, 0.4, 0);
+  arch.rotation.z = 0.25;
+  group.add(arch);
+
+  // Sphere
+  const sphere = new THREE.Mesh(new THREE.SphereGeometry(0.82, 32, 32), matCoral);
+  sphere.position.set(1.55, 0.95, 0.6);
+  group.add(sphere);
+
+  // Cylinder
+  const cylinder = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 1.85, 32), matCream);
+  cylinder.position.set(-1.55, -0.75, 0.4);
+  cylinder.rotation.set(0.4, 0.2, 0.55);
+  group.add(cylinder);
+
+  // Torus
+  const torus = new THREE.Mesh(new THREE.TorusGeometry(0.75, 0.26, 20, 40), matNavy);
+  torus.position.set(1.35, -1.1, 0.2);
+  torus.rotation.set(0.8, 0.4, 0);
+  group.add(torus);
+
+  // Cone
+  const cone = new THREE.Mesh(new THREE.ConeGeometry(0.68, 1.45, 32), matCoral);
+  cone.position.set(0.05, -0.85, 1.1);
+  cone.rotation.z = -0.35;
+  group.add(cone);
+
+  let targetX = 0;
+  let targetY = 0;
+  window.addEventListener('mousemove', (e) => {
+    targetX = (e.clientX / window.innerWidth - 0.5) * 0.9;
+    targetY = (e.clientY / window.innerHeight - 0.5) * 0.7;
+  });
+
+  let isVisible = true;
+  observeVisibility(canvas, (v) => { isVisible = v; });
+
+  const clock = new THREE.Clock();
+  function animate() {
+    requestAnimationFrame(animate);
+    if (!isVisible) return;
+    resizeCanvasToDisplaySize(renderer, camera, canvas);
+    const t = clock.getElapsedTime();
+
+    group.rotation.y += (targetX - group.rotation.y) * 0.06;
+    group.rotation.x += (targetY - group.rotation.x) * 0.06;
+
+    arch.position.y = 0.4 + Math.sin(t * 1.2) * 0.12;
+    sphere.position.y = 0.95 + Math.cos(t * 1.4) * 0.15;
+    cylinder.rotation.y += 0.008;
+    torus.rotation.x += 0.01;
+    cone.position.y = -0.85 + Math.sin(t * 1.6 + 1) * 0.1;
+
+    renderer.render(scene, camera);
+  }
+  animate();
+}
+
+// 2) MANIFESTO PARALLAX 3D BACKGROUND
+function initManifesto3D() {
+  const canvas = document.getElementById('manifesto-3d-canvas');
+  const renderer = createStudioRenderer(canvas);
+  if (!renderer) return;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+  camera.position.set(0, 0, 10);
+  addStudioLights(scene);
+
+  const items = [];
+  const specs = [
+    { geo: new THREE.TorusGeometry(0.9, 0.28, 16, 32), color: 0xf5e642, pos: [-4.8, 2.2, -1] },
+    { geo: new THREE.OctahedronGeometry(0.85), color: 0xf45d3d, pos: [4.6, 1.8, -0.5] },
+    { geo: new THREE.SphereGeometry(0.65, 24, 24), color: 0xf4f1ea, pos: [-4.2, -2.3, 0.5] },
+    { geo: new THREE.ConeGeometry(0.7, 1.4, 24), color: 0x0a1128, pos: [4.2, -2.0, 0.2] },
+  ];
+
+  specs.forEach((s, i) => {
+    const mesh = new THREE.Mesh(
+      s.geo,
+      new THREE.MeshStandardMaterial({ color: s.color, roughness: 0.3, metalness: 0.08 })
+    );
+    mesh.position.set(...s.pos);
+    mesh.userData = { baseY: s.pos[1], speed: 0.7 + i * 0.2 };
+    scene.add(mesh);
+    items.push(mesh);
+  });
+
+  let scrollFactor = 0;
+  window.addEventListener('scroll', () => {
+    const rect = canvas.getBoundingClientRect();
+    scrollFactor = -rect.top * 0.004;
+  }, { passive: true });
+
+  let isVisible = true;
+  observeVisibility(canvas, (v) => { isVisible = v; });
+
+  const clock = new THREE.Clock();
+  function animate() {
+    requestAnimationFrame(animate);
+    if (!isVisible) return;
+    resizeCanvasToDisplaySize(renderer, camera, canvas);
+    const t = clock.getElapsedTime();
+
+    items.forEach((m, idx) => {
+      m.rotation.x += 0.006;
+      m.rotation.y += 0.009;
+      m.position.y = m.userData.baseY + Math.sin(t * m.userData.speed + idx) * 0.25 + scrollFactor * (idx % 2 === 0 ? 1 : -1);
+    });
+
+    renderer.render(scene, camera);
+  }
+  animate();
+}
+
+// 3) CAPABILITIES MINI 3D OBJECTS (Spin & lift on card hover)
+function initCapabilities3D() {
+  const cards = document.querySelectorAll('.cap-card');
+  cards.forEach((card) => {
+    const canvas = card.querySelector('.cap-3d-canvas');
+    const renderer = createStudioRenderer(canvas);
+    if (!renderer) return;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 50);
+    camera.position.set(0, 0, 4.2);
+    addStudioLights(scene);
+
+    const shapeType = card.dataset.shape;
+    const colorHex = parseInt((card.dataset.color || '#1A4BFF').replace('#', '0x'), 16);
+    const mat = new THREE.MeshStandardMaterial({ color: colorHex, roughness: 0.25, metalness: 0.1 });
+
+    let geo;
+    if (shapeType === 'cone') geo = new THREE.ConeGeometry(0.85, 1.6, 28);
+    else if (shapeType === 'octahedron') geo = new THREE.OctahedronGeometry(0.95);
+    else if (shapeType === 'knot') geo = new THREE.TorusKnotGeometry(0.65, 0.22, 64, 16);
+    else geo = new THREE.TorusGeometry(0.75, 0.28, 20, 40);
+
+    const mesh = new THREE.Mesh(geo, mat);
+    scene.add(mesh);
+
+    let hovered = false;
+    card.addEventListener('mouseenter', () => { hovered = true; });
+    card.addEventListener('mouseleave', () => { hovered = false; });
+
+    let isVisible = true;
+    observeVisibility(canvas, (v) => { isVisible = v; });
+
+    function animate() {
+      requestAnimationFrame(animate);
+      if (!isVisible) return;
+      resizeCanvasToDisplaySize(renderer, camera, canvas);
+
+      const speed = hovered ? 0.045 : 0.012;
+      mesh.rotation.y += speed;
+      mesh.rotation.x += speed * 0.6;
+      const targetY = hovered ? 0.22 : 0;
+      const targetScale = hovered ? 1.12 : 1;
+      mesh.position.y += (targetY - mesh.position.y) * 0.12;
+      mesh.scale.setScalar(mesh.scale.x + (targetScale - mesh.scale.x) * 0.12);
+
+      renderer.render(scene, camera);
+    }
+    animate();
+  });
+}
+
+// 4) PIPELINE 3D STAGE (Morphs formation & color per selected stage)
+function initPipeline3D() {
+  const canvas = document.getElementById('pipeline-3d-canvas');
+  const stageButtons = document.querySelectorAll('.pipeline-stage');
+  const stageBadge = document.getElementById('pipeline-stage-badge');
+  const renderer = createStudioRenderer(canvas);
+  if (!renderer) return;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+  camera.position.set(0, 0, 6.2);
+  addStudioLights(scene);
+
+  const stagesMeta = [
+    { label: 'Stage 01 · Acquisition & Color Science', color: 0x1a4bff, accent: 0xf4f1ea },
+    { label: 'Stage 02 · Narrative Edit & Pacing', color: 0xf45d3d, accent: 0xf5e642 },
+    { label: 'Stage 03 · Generative AI & Programmatic Motion', color: 0xf5e642, accent: 0x1a4bff },
+  ];
+
+  // Create 3 distinct 3D formations and cross-scale smoothly
+  const formations = [];
+
+  // Formation 0: Camera Lens / Aperture Rings
+  const f0 = new THREE.Group();
+  f0.add(new THREE.Mesh(new THREE.TorusGeometry(1.3, 0.22, 24, 48), new THREE.MeshStandardMaterial({ color: 0x1a4bff, roughness: 0.25 })));
+  const lensCore = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.75, 0.9, 32), new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: 0.2, metalness: 0.2 }));
+  lensCore.rotation.x = Math.PI / 2;
+  f0.add(lensCore);
+  formations.push(f0);
+
+  // Formation 1: Timeline Rhythm Blocks
+  const f1 = new THREE.Group();
+  for (let i = -1; i <= 1; i++) {
+    const bar = new THREE.Mesh(
+      new THREE.BoxGeometry(2.2 - Math.abs(i) * 0.4, 0.45, 0.45),
+      new THREE.MeshStandardMaterial({ color: i === 0 ? 0xf5e642 : 0xf45d3d, roughness: 0.25 })
+    );
+    bar.position.set(i * 0.35, i * 0.72, 0);
+    f1.add(bar);
+  }
+  f1.scale.setScalar(0.001);
+  formations.push(f1);
+
+  // Formation 2: AI Torus Knot + Orbiting Spheres
+  const f2 = new THREE.Group();
+  f2.add(new THREE.Mesh(new THREE.TorusKnotGeometry(0.95, 0.28, 96, 20), new THREE.MeshStandardMaterial({ color: 0xf5e642, roughness: 0.2, metalness: 0.15 })));
+  const orb = new THREE.Mesh(new THREE.SphereGeometry(0.32, 20, 20), new THREE.MeshStandardMaterial({ color: 0x1a4bff, roughness: 0.2 }));
+  orb.position.set(1.6, 0.9, 0);
+  f2.add(orb);
+  f2.scale.setScalar(0.001);
+  formations.push(f2);
+
+  formations.forEach((f) => scene.add(f));
+  let activeStage = 0;
+
+  stageButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeStage = Number(btn.dataset.stage);
+      stageBadge.textContent = stagesMeta[activeStage].label;
+      stageButtons.forEach((b) => {
+        const isCurrent = Number(b.dataset.stage) === activeStage;
+        b.classList.toggle('active', isCurrent);
+        b.classList.toggle('border-[#F5E642]', isCurrent);
+        b.classList.toggle('bg-white/10', isCurrent);
+        b.classList.toggle('border-white/15', !isCurrent);
+        b.classList.toggle('bg-white/[0.03]', !isCurrent);
+        const title = b.querySelector('.font-display');
+        const tag = b.querySelector('.text-xs');
+        if (title) {
+          title.classList.toggle('text-[#F5E642]', isCurrent);
+          title.classList.toggle('text-white', !isCurrent);
+        }
+        if (tag) tag.textContent = isCurrent ? 'Active Stage' : 'Select';
+      });
+    });
+  });
+
+  let isVisible = true;
+  observeVisibility(canvas, (v) => { isVisible = v; });
+
+  function animate() {
+    requestAnimationFrame(animate);
+    if (!isVisible) return;
+    resizeCanvasToDisplaySize(renderer, camera, canvas);
+
+    formations.forEach((f, idx) => {
+      const target = idx === activeStage ? 1 : 0.001;
+      const next = f.scale.x + (target - f.scale.x) * 0.12;
+      f.scale.setScalar(next);
+      f.visible = next > 0.02;
+      f.rotation.y += 0.012;
+      f.rotation.x = Math.sin(Date.now() * 0.001) * 0.25;
+    });
+
+    renderer.render(scene, camera);
+  }
+  animate();
+}
+
+// 5) CONTACT 3D DRAGGABLE SCULPTURE
+function initContact3D() {
+  const canvas = document.getElementById('contact-3d-canvas');
+  const renderer = createStudioRenderer(canvas);
+  if (!renderer) return;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+  camera.position.set(0, 0, 5.4);
+  addStudioLights(scene);
+
+  const group = new THREE.Group();
+  const mainKnot = new THREE.Mesh(
+    new THREE.TorusKnotGeometry(1.0, 0.32, 96, 20),
+    new THREE.MeshStandardMaterial({ color: 0x1a4bff, roughness: 0.24, metalness: 0.12 })
+  );
+  const ring = new THREE.Mesh(
+    new THREE.TorusGeometry(1.65, 0.12, 16, 48),
+    new THREE.MeshStandardMaterial({ color: 0xf5e642, roughness: 0.25 })
+  );
+  ring.rotation.x = Math.PI / 3;
+  group.add(mainKnot, ring);
+  scene.add(group);
+
+  let isDragging = false;
+  let prevX = 0;
+  let prevY = 0;
+  let velX = 0.008;
+  let velY = 0.005;
+
+  canvas.addEventListener('pointerdown', (e) => {
+    isDragging = true;
+    prevX = e.clientX;
+    prevY = e.clientY;
+  });
+  window.addEventListener('pointerup', () => { isDragging = false; });
+  window.addEventListener('pointermove', (e) => {
+    if (!isDragging) return;
+    const dx = e.clientX - prevX;
+    const dy = e.clientY - prevY;
+    velY = dx * 0.008;
+    velX = dy * 0.008;
+    group.rotation.y += velY;
+    group.rotation.x += velX;
+    prevX = e.clientX;
+    prevY = e.clientY;
+  });
+
+  let isVisible = true;
+  observeVisibility(canvas, (v) => { isVisible = v; });
+
+  function animate() {
+    requestAnimationFrame(animate);
+    if (!isVisible) return;
+    resizeCanvasToDisplaySize(renderer, camera, canvas);
+
+    if (!isDragging) {
+      group.rotation.y += 0.008;
+      group.rotation.x += 0.004;
+    }
+
+    renderer.render(scene, camera);
+  }
+  animate();
+}
+
+// ============================================================
+// GSAP & SCROLLTRIGGER ANIMATIONS
+// ============================================================
+function initGSAPAnimations() {
+  if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+  gsap.registerPlugin(ScrollTrigger);
+
+  // 1) Kinetic scroll zoom on Hero headline
+  gsap.to('#hero-kinetic-title', {
+    scale: 1.1,
+    y: -24,
+    ease: 'none',
+    scrollTrigger: {
+      trigger: '#hero',
+      start: 'top top',
+      end: 'bottom top',
+      scrub: true,
+    },
+  });
+
+  // 2) Scroll-fill text reveal on Manifesto
+  const manifestoEl = document.getElementById('manifesto-text');
+  if (manifestoEl) {
+    const words = manifestoEl.textContent.trim().split(/\s+/);
+    manifestoEl.innerHTML = words
+      .map((w) => `<span class="manifesto-word">${w}</span>`)
+      .join(' ');
+
+    const wordNodes = manifestoEl.querySelectorAll('.manifesto-word');
+    ScrollTrigger.create({
+      trigger: '#manifesto',
+      start: 'top 65%',
+      end: 'bottom 45%',
+      scrub: true,
+      onUpdate: (self) => {
+        const litCount = Math.floor(self.progress * wordNodes.length);
+        wordNodes.forEach((node, idx) => {
+          node.classList.toggle('is-lit', idx <= litCount);
+        });
+      },
+    });
+  }
+
+  // 3) Subtle entrance on capability cards
+  gsap.from('.cap-card', {
+    y: 36,
+    opacity: 0,
+    duration: 0.7,
+    stagger: 0.1,
+    ease: 'power3.out',
+    scrollTrigger: {
+      trigger: '#capabilities',
+      start: 'top 72%',
+      once: true,
+    },
+  });
+}
+
+// ============================================================
+// BEHANCE RSS + SELECTED CASES
+// ============================================================
 const worksGrid = document.getElementById('works-grid');
 const loadMoreBtn = document.getElementById('load-more-btn');
 const filterButtons = document.querySelectorAll('.filter-pill');
-const rateCardsGrid = document.getElementById('rate-cards-grid');
-const btnIDR = document.getElementById('currency-idr');
-const btnUSD = document.getElementById('currency-usd');
 
-// Modal References
-const videoModal = document.getElementById('video-modal');
-const modalBackdrop = document.getElementById('modal-backdrop');
-const modalContainer = document.getElementById('modal-container');
-const modalVideoWrapper = document.getElementById('modal-video-wrapper');
-const modalVideo = document.getElementById('modal-video');
-const modalTitle = document.getElementById('modal-title');
-const modalCategory = document.getElementById('modal-category');
-const modalRole = document.getElementById('modal-role');
-const modalRatioBadge = document.getElementById('modal-ratio-badge');
-const modalClose = document.getElementById('modal-close');
-
-// Helpers for Behance RSS parsing
 function decodeHtmlEntities(str) {
   let result = str || '';
   const textarea = document.createElement('textarea');
@@ -176,31 +613,19 @@ function escapeHtml(str) {
 }
 
 function extractThumbnail(item) {
-  if (item.thumbnail && item.thumbnail.startsWith('http')) {
-    return item.thumbnail;
-  }
-  if (item.enclosure && item.enclosure.link && item.enclosure.link.startsWith('http')) {
-    return item.enclosure.link;
-  }
+  if (item.thumbnail && item.thumbnail.startsWith('http')) return item.thumbnail;
+  if (item.enclosure && item.enclosure.link && item.enclosure.link.startsWith('http')) return item.enclosure.link;
   const html = item.description || item.content || '';
   const match = html.match(/<img[^>]+src=["']([^"']+)["']/i);
-  if (match && match[1]) {
-    return match[1];
-  }
+  if (match && match[1]) return match[1];
   return 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1200&q=85';
 }
 
 function inferCategory(item) {
   const text = `${item.title || ''} ${(item.categories || []).join(' ')} ${item.description || ''}`.toLowerCase();
-  if (text.includes('reel') || text.includes('tiktok') || text.includes('vertical') || text.includes('9:16')) {
-    return 'Reels/TikTok';
-  }
-  if (text.includes('ai ') || text.includes('veo') || text.includes('avatar') || text.includes('generative')) {
-    return 'AI Video';
-  }
-  if (text.includes('event') || text.includes('recap') || text.includes('fest') || text.includes('aftermovie')) {
-    return 'Event Recap';
-  }
+  if (text.includes('reel') || text.includes('tiktok') || text.includes('vertical') || text.includes('9:16')) return 'Reels/TikTok';
+  if (text.includes('ai ') || text.includes('veo') || text.includes('avatar') || text.includes('generative')) return 'AI Video';
+  if (text.includes('event') || text.includes('recap') || text.includes('fest') || text.includes('aftermovie')) return 'Event Recap';
   return 'Commercial';
 }
 
@@ -225,26 +650,20 @@ function mapBehanceItem(item, index) {
     roleTag: `${category} • ${dateLabel}`,
     tools,
     ratio: category === 'Reels/TikTok' ? '9:16' : '16:9',
-    duration: 'Behance',
     thumbnail: extractThumbnail(item),
     externalUrl: item.link || 'https://www.behance.net/rizkydnm',
   };
 }
 
-// Render Loading Skeleton while fetching Behance RSS
 function renderWorksSkeleton() {
-  worksGrid.innerHTML = Array.from({ length: 6 })
+  worksGrid.innerHTML = Array.from({ length: 4 })
     .map(
       () => `
-      <div class="rounded-3xl bg-white overflow-hidden border border-black/[0.05] shadow-[0_8px_30px_rgba(0,0,0,0.04)] animate-pulse">
-        <div class="aspect-[16/10] w-full bg-black/10"></div>
-        <div class="p-6 sm:p-7 space-y-3">
-          <div class="h-3 w-28 rounded-full bg-black/10"></div>
-          <div class="h-5 w-3/4 rounded-full bg-black/10"></div>
-          <div class="flex gap-2 pt-1">
-            <div class="h-5 w-16 rounded-full bg-black/5"></div>
-            <div class="h-5 w-20 rounded-full bg-black/5"></div>
-          </div>
+      <div class="rounded-3xl bg-white border-2 border-[#0A1128]/15 overflow-hidden animate-pulse">
+        <div class="aspect-[16/10] w-full bg-[#0A1128]/10"></div>
+        <div class="p-7 space-y-3">
+          <div class="h-3 w-24 rounded-full bg-[#0A1128]/10"></div>
+          <div class="h-6 w-3/4 rounded-full bg-[#0A1128]/10"></div>
         </div>
       </div>
     `
@@ -252,7 +671,6 @@ function renderWorksSkeleton() {
     .join('');
 }
 
-// Render Selected Works Bento Grid (6 by default + Load More)
 function renderWorks() {
   const filtered =
     currentFilter === 'All'
@@ -263,9 +681,9 @@ function renderWorks() {
 
   if (visibleItems.length === 0) {
     worksGrid.innerHTML = `
-      <div class="col-span-full text-center py-14 rounded-3xl bg-white border border-black/[0.05]">
-        <p class="text-base font-medium text-[#1D1D1F]">Belum ada karya di kategori "${escapeHtml(currentFilter)}".</p>
-        <p class="mt-1 text-sm text-[#6E6E73]">Pilih kategori lain atau lihat seluruh arsip di Behance.</p>
+      <div class="col-span-full text-center py-14 rounded-3xl bg-white border-2 border-[#0A1128]">
+        <p class="font-grotesk text-base font-bold uppercase text-[#0A1128]">No cases in "${escapeHtml(currentFilter)}"</p>
+        <p class="mt-1 text-sm text-[#0A1128]/70">Switch filter or view the full Behance archive.</p>
       </div>
     `;
     loadMoreBtn.classList.add('hidden');
@@ -275,65 +693,42 @@ function renderWorks() {
   worksGrid.innerHTML = visibleItems
     .map((work) => {
       const isExternal = Boolean(work.externalUrl);
-      const isVertical = work.ratio === '9:16';
       const toolBadges = (work.tools || [])
         .map(
           (tool) =>
-            `<span class="rounded-full bg-[#F5F5F7] text-[#6E6E73] text-[11px] font-medium px-2.5 py-0.5">${escapeHtml(tool)}</span>`
+            `<span class="rounded-full bg-[#F4F1EA] border border-[#0A1128]/15 text-[#0A1128] text-[11px] font-grotesk font-semibold px-3 py-0.5">${escapeHtml(tool)}</span>`
         )
         .join('');
 
-      const cardInner = `
-        <div class="relative aspect-[16/10] w-full overflow-hidden bg-black">
+      const cardContent = `
+        <div class="relative aspect-[16/10] w-full overflow-hidden bg-[#0A1128]">
           <img
             src="${escapeHtml(work.thumbnail)}"
             alt="${escapeHtml(work.title)}"
-            class="w-full h-full object-cover opacity-95 group-hover:scale-105 transition-transform duration-700 ease-out"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
             loading="lazy"
           />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent"></div>
-
-          <!-- Badge -->
-          <div class="absolute top-4 right-4 flex items-center gap-2">
-            <span class="rounded-full bg-black/55 backdrop-blur-md text-white text-[11px] font-medium px-2.5 py-1">
-              ${isExternal ? 'Behance ↗' : isVertical ? '9:16 Vertical' : '16:9'}
+          <div class="absolute top-4 left-4">
+            <span class="rounded-full bg-[#F5E642] text-[#0A1128] font-grotesk text-[11px] font-bold uppercase tracking-wider px-3 py-1 border border-[#0A1128]">
+              ${escapeHtml(work.category)}
             </span>
-            ${
-              !isExternal && work.duration
-                ? `<span class="rounded-full bg-black/55 backdrop-blur-md text-white text-[11px] font-medium px-2.5 py-1">${escapeHtml(work.duration)}</span>`
-                : ''
-            }
-          </div>
-
-          <!-- Hover Action Indicator -->
-          <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-            <div class="w-14 h-14 rounded-full bg-white/90 backdrop-blur-md flex items-center justify-center shadow-lg">
-              ${
-                isExternal
-                  ? `<svg class="w-5 h-5 text-[#1D1D1F]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5h5v5m0-5L10 14m-4-4H5a2 2 0 00-2 2v7a2 2 0 002 2h7a2 2 0 002-2v-1" /></svg>`
-                  : `<svg class="w-5 h-5 text-[#1D1D1F] translate-x-0.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>`
-              }
-            </div>
           </div>
         </div>
 
-        <!-- Card Body -->
-        <div class="p-6 sm:p-7">
-          <div class="flex items-start justify-between gap-4">
-            <div>
-              <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0071E3]">${escapeHtml(work.roleTag)}</p>
-              <h3 class="mt-1.5 text-lg sm:text-xl font-semibold tracking-tight text-[#1D1D1F]">${escapeHtml(work.title)}</h3>
-            </div>
-            <span class="shrink-0 w-9 h-9 rounded-full bg-[#F5F5F7] group-hover:bg-[#0071E3] text-[#1D1D1F] group-hover:text-white flex items-center justify-center transition-colors">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-              </svg>
-            </span>
+        <div class="p-6 sm:p-8 flex flex-col justify-between gap-5">
+          <div>
+            <p class="font-grotesk text-xs font-bold uppercase tracking-widest text-[#1A4BFF]">${escapeHtml(work.roleTag)}</p>
+            <h3 class="mt-1.5 font-display text-2xl sm:text-3xl uppercase leading-tight text-[#0A1128]">${escapeHtml(work.title)}</h3>
+            <div class="mt-4 flex flex-wrap gap-1.5">${toolBadges}</div>
           </div>
 
-          <!-- Tools / Category Tags -->
-          <div class="mt-4 flex flex-wrap gap-1.5">
-            ${toolBadges}
+          <div class="pt-4 border-t border-[#0A1128]/10 flex items-center justify-between">
+            <span class="inline-flex items-center gap-2 rounded-full bg-[#0A1128] group-hover:bg-[#1A4BFF] text-[#F5E642] group-hover:text-white font-grotesk text-xs font-bold uppercase tracking-wider px-5 py-2.5 transition-colors">
+              VIEW CASE →
+            </span>
+            <span class="font-grotesk text-xs font-bold uppercase tracking-wider text-[#0A1128]/60">
+              ${isExternal ? 'Behance' : work.ratio}
+            </span>
           </div>
         </div>
       `;
@@ -344,36 +739,28 @@ function renderWorks() {
             href="${escapeHtml(work.externalUrl)}"
             target="_blank"
             rel="noopener noreferrer"
-            class="work-card group block rounded-3xl bg-white overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.04)] hover:shadow-[0_20px_48px_rgba(0,0,0,0.10)] border border-black/[0.05]"
-            aria-label="Open ${escapeHtml(work.title)} on Behance"
+            class="work-card group block rounded-3xl bg-white overflow-hidden border-2 border-[#0A1128] shadow-[8px_8px_0px_#0A1128]"
           >
-            ${cardInner}
+            ${cardContent}
           </a>
         `;
       }
 
       return `
         <article
-          class="work-card group relative rounded-3xl bg-white overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.04)] hover:shadow-[0_20px_48px_rgba(0,0,0,0.10)] cursor-pointer border border-black/[0.05]"
+          class="work-card group rounded-3xl bg-white overflow-hidden border-2 border-[#0A1128] shadow-[8px_8px_0px_#0A1128] cursor-pointer"
           data-work-id="${escapeHtml(work.id)}"
           tabindex="0"
           role="button"
-          aria-label="Play ${escapeHtml(work.title)}"
         >
-          ${cardInner}
+          ${cardContent}
         </article>
       `;
     })
     .join('');
 
-  // Toggle Load More button visibility
-  if (filtered.length > visibleCount) {
-    loadMoreBtn.classList.remove('hidden');
-  } else {
-    loadMoreBtn.classList.add('hidden');
-  }
+  loadMoreBtn.classList.toggle('hidden', filtered.length <= visibleCount);
 
-  // Attach modal listeners for fallback video cards
   document.querySelectorAll('.work-card[data-work-id]').forEach((card) => {
     const open = () => {
       const work = activeWorks.find((w) => w.id === card.dataset.workId);
@@ -389,26 +776,19 @@ function renderWorks() {
   });
 }
 
-// Fetch Behance RSS Feed with automatic fallback
 async function loadBehanceWorks() {
   renderWorksSkeleton();
-
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), 7000);
 
   try {
-    const response = await fetch(BEHANCE_RSS_ENDPOINT, { signal: controller.signal });
+    const res = await fetch(BEHANCE_RSS_ENDPOINT, { signal: controller.signal });
     clearTimeout(timeoutId);
-
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status}`);
-    }
-
-    const data = await response.json();
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
     if (data.status !== 'ok' || !Array.isArray(data.items) || data.items.length === 0) {
-      throw new Error('Empty or invalid RSS feed');
+      throw new Error('Invalid RSS feed');
     }
-
     activeWorks = data.items.map(mapBehanceItem);
   } catch (err) {
     console.warn('Behance RSS fallback activated:', err.message);
@@ -419,78 +799,66 @@ async function loadBehanceWorks() {
   renderWorks();
 }
 
-// Load More Click Handler
 loadMoreBtn.addEventListener('click', () => {
   visibleCount += WORKS_PAGE_SIZE;
   renderWorks();
 });
 
-// Render Rate Cards (Apple Comparison Table Style on Light Background)
-function renderRateCards() {
-  rateCardsGrid.innerHTML = PACKAGES.map((pkg) => {
+filterButtons.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    currentFilter = btn.dataset.filter;
+    visibleCount = WORKS_PAGE_SIZE;
+    filterButtons.forEach((b) => {
+      b.classList.remove('bg-[#0A1128]', 'text-[#F5E642]', 'border-[#0A1128]', 'active');
+      b.classList.add('bg-transparent', 'text-[#0A1128]', 'border-[#0A1128]/25');
+    });
+    btn.classList.remove('bg-transparent', 'border-[#0A1128]/25');
+    btn.classList.add('bg-[#0A1128]', 'text-[#F5E642]', 'border-[#0A1128]', 'active');
+    renderWorks();
+  });
+});
+
+// ============================================================
+// RATE CARD EDITORIAL ROWS (06 / 07)
+// ============================================================
+const rateRowsContainer = document.getElementById('rate-cards-rows');
+const btnIDR = document.getElementById('currency-idr');
+const btnUSD = document.getElementById('currency-usd');
+
+function renderRateRows() {
+  rateRowsContainer.innerHTML = PACKAGES.map((pkg) => {
     const price = currentCurrency === 'IDR' ? pkg.priceIDR : pkg.priceUSD;
-    const isFeatured = pkg.badge === 'Most Popular';
-    const waMessage = encodeURIComponent(
+    const waText = encodeURIComponent(
       `Halo Achmad Rizky, saya ingin book paket "${pkg.name}" (${price} ${pkg.unit}).`
     );
-    const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${waMessage}`;
+    const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${waText}`;
 
     return `
-      <div class="flex flex-col justify-between rounded-3xl bg-white p-7 sm:p-8 transition-all duration-300 ${
-        isFeatured
-          ? 'border-2 border-[#0071E3] shadow-[0_20px_50px_-15px_rgba(0,113,227,0.18)]'
-          : 'border border-black/[0.08] shadow-[0_8px_30px_rgba(0,0,0,0.04)]'
-      }">
-        <div>
-          <!-- Title & Badge -->
-          <div class="flex items-center justify-between gap-2 min-h-[28px]">
-            <h3 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#1D1D1F]">${pkg.name}</h3>
-            ${
-              pkg.badge
-                ? `<span class="rounded-full bg-[#0071E3]/10 text-[#0071E3] text-[11px] font-semibold px-2.5 py-0.5">${pkg.badge}</span>`
-                : ''
-            }
+      <div class="py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center hover:bg-white/[0.06] px-3 sm:px-5 rounded-2xl transition-colors">
+        <div class="lg:col-span-5">
+          <div class="flex items-center gap-3">
+            <span class="font-grotesk text-xs font-bold text-[#F5E642]">${pkg.num}</span>
+            <h3 class="font-display text-3xl sm:text-4xl uppercase tracking-tight">${pkg.name}</h3>
           </div>
-          <p class="mt-2 text-sm text-[#6E6E73] leading-relaxed">${pkg.subtitle}</p>
-
-          <!-- Price -->
-          <div class="mt-6 pb-6 border-b border-black/10">
-            <div class="text-3xl sm:text-4xl font-bold tracking-tight text-[#1D1D1F]">${price}</div>
-            <div class="mt-1 text-xs text-[#6E6E73]">${pkg.unit}</div>
-          </div>
-
-          <!-- Turnaround Row -->
-          <div class="mt-5 flex items-center justify-between text-xs py-2.5 px-3.5 rounded-xl bg-[#F5F5F7]">
-            <span class="text-[#6E6E73]">Estimasi Pengerjaan</span>
-            <span class="font-semibold text-[#1D1D1F]">${pkg.turnaround}</span>
-          </div>
-
-          <!-- Deliverables -->
-          <ul class="mt-6 space-y-3">
-            ${pkg.deliverables
-              .map(
-                (item) => `
-                <li class="flex items-start gap-2.5 text-sm text-[#1D1D1F]/85">
-                  <svg class="w-4 h-4 text-[#0071E3] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
-                  <span>${item}</span>
-                </li>
-              `
-              )
-              .join('')}
-          </ul>
+          <p class="mt-2 text-sm text-white/80">${pkg.subtitle}</p>
+          <p class="mt-2 font-grotesk text-xs text-white/65">${pkg.deliverables}</p>
         </div>
 
-        <!-- Book Package Pill Button -->
-        <div class="mt-8 pt-6 border-t border-black/10">
+        <div class="lg:col-span-4 lg:text-right">
+          <div class="font-display text-4xl sm:text-5xl text-[#F5E642] tracking-tight">${price}</div>
+          <div class="mt-1 font-grotesk text-xs uppercase tracking-widest text-white/75">
+            ${pkg.unit} · ${pkg.turnaround}
+          </div>
+        </div>
+
+        <div class="lg:col-span-3 lg:text-right">
           <a
             href="${waUrl}"
             target="_blank"
             rel="noopener noreferrer"
-            class="w-full inline-flex items-center justify-center rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-sm font-medium py-3 px-6 transition-all active:scale-[0.98]"
+            class="inline-flex items-center gap-2 rounded-full bg-[#F5E642] hover:bg-white text-[#0A1128] font-grotesk text-xs sm:text-sm font-bold uppercase tracking-wider px-6 py-3.5 transition-all active:scale-95"
           >
-            Book Package
+            BOOK PACKAGE →
           </a>
         </div>
       </div>
@@ -498,12 +866,42 @@ function renderRateCards() {
   }).join('');
 }
 
-// Video Modal Logic (16:9 & 9:16)
+function setCurrency(currency) {
+  currentCurrency = currency;
+  const isIDR = currency === 'IDR';
+  btnIDR.classList.toggle('bg-[#F5E642]', isIDR);
+  btnIDR.classList.toggle('text-[#0A1128]', isIDR);
+  btnIDR.classList.toggle('text-white/75', !isIDR);
+
+  btnUSD.classList.toggle('bg-[#F5E642]', !isIDR);
+  btnUSD.classList.toggle('text-[#0A1128]', !isIDR);
+  btnUSD.classList.toggle('text-white/75', isIDR);
+
+  renderRateRows();
+}
+
+btnIDR.addEventListener('click', () => setCurrency('IDR'));
+btnUSD.addEventListener('click', () => setCurrency('USD'));
+
+// ============================================================
+// SHOWREEL & VIDEO MODAL PLAYER (./assets/showreel.mp4 with audio)
+// ============================================================
+const videoModal = document.getElementById('video-modal');
+const modalBackdrop = document.getElementById('modal-backdrop');
+const modalContainer = document.getElementById('modal-container');
+const modalVideoWrapper = document.getElementById('modal-video-wrapper');
+const modalVideo = document.getElementById('modal-video');
+const modalTitle = document.getElementById('modal-title');
+const modalCategory = document.getElementById('modal-category');
+const modalRole = document.getElementById('modal-role');
+const modalRatioBadge = document.getElementById('modal-ratio-badge');
+const modalClose = document.getElementById('modal-close');
+
 function openVideoModal(work) {
   modalTitle.textContent = work.title;
   modalCategory.textContent = work.category;
   modalRole.textContent = `${work.roleTag} · ${(work.tools || []).join(', ')}`;
-  modalRatioBadge.textContent = work.ratio;
+  modalRatioBadge.textContent = work.ratio || '16:9';
 
   if (work.ratio === '9:16') {
     modalContainer.classList.add('modal-vertical');
@@ -514,7 +912,9 @@ function openVideoModal(work) {
   }
 
   modalVideo.src = work.videoUrl;
-  modalVideo.poster = work.thumbnail;
+  modalVideo.muted = false;
+  modalVideo.controls = true;
+  modalVideo.currentTime = 0;
   videoModal.classList.add('is-open');
   document.body.style.overflow = 'hidden';
   modalVideo.play().catch(() => {});
@@ -528,102 +928,51 @@ function closeVideoModal() {
   document.body.style.overflow = '';
 }
 
-// Category Filter Events
-filterButtons.forEach((btn) => {
-  btn.addEventListener('click', () => {
-    currentFilter = btn.dataset.filter;
-    visibleCount = WORKS_PAGE_SIZE;
-    filterButtons.forEach((b) => {
-      b.classList.remove('bg-[#1D1D1F]', 'text-white', 'active');
-      b.classList.add('bg-white', 'text-[#1D1D1F]', 'border', 'border-black/10');
-    });
-    btn.classList.remove('bg-white', 'text-[#1D1D1F]', 'border', 'border-black/10');
-    btn.classList.add('bg-[#1D1D1F]', 'text-white', 'active');
-    renderWorks();
+document.getElementById('hero-watch-showreel').addEventListener('click', () => {
+  openVideoModal({
+    title: 'Achmad Rizky — 2026 Showreel',
+    category: 'Official Showreel',
+    roleTag: 'Director’s Cut • Commercial, Event & AI Motion',
+    tools: ['Sony a7 IV', 'DaVinci Resolve', 'Veo', 'Remotion'],
+    ratio: '16:9',
+    videoUrl: './assets/showreel.mp4',
   });
 });
 
-// Currency Switch Events
-function setCurrency(currency) {
-  currentCurrency = currency;
-  if (currency === 'IDR') {
-    btnIDR.classList.add('bg-[#1D1D1F]', 'text-white', 'active');
-    btnIDR.classList.remove('text-[#6E6E73]');
-    btnUSD.classList.remove('bg-[#1D1D1F]', 'text-white', 'active');
-    btnUSD.classList.add('text-[#6E6E73]');
-  } else {
-    btnUSD.classList.add('bg-[#1D1D1F]', 'text-white', 'active');
-    btnUSD.classList.remove('text-[#6E6E73]');
-    btnIDR.classList.remove('bg-[#1D1D1F]', 'text-white', 'active');
-    btnIDR.classList.add('text-[#6E6E73]');
-  }
-  renderRateCards();
-}
-
-btnIDR.addEventListener('click', () => setCurrency('IDR'));
-btnUSD.addEventListener('click', () => setCurrency('USD'));
-
-// Hero Showreel Apple-style Interactive Player
-const heroVideo = document.getElementById('hero-video');
-const showreelFrame = document.getElementById('showreel-frame');
-const showreelPlayOverlay = document.getElementById('showreel-play-overlay');
-const showreelGradient = document.getElementById('showreel-gradient');
-const showreelCaption = document.getElementById('showreel-caption');
-const heroWatchBtn = document.getElementById('hero-watch-showreel');
-const heroMuteToggle = document.getElementById('hero-mute-toggle');
-const muteIconMuted = document.getElementById('mute-icon-muted');
-const muteIconUnmuted = document.getElementById('mute-icon-unmuted');
-const heroMuteLabel = document.getElementById('hero-mute-label');
-
-function updateMuteUI() {
-  const isMuted = heroVideo.muted;
-  muteIconMuted.classList.toggle('hidden', !isMuted);
-  muteIconUnmuted.classList.toggle('hidden', isMuted);
-  heroMuteLabel.textContent = isMuted ? 'Muted' : 'Sound On';
-}
-
-function startShowreelWithSound(scrollIntoView = false) {
-  if (scrollIntoView) {
-    showreelFrame.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }
-  heroVideo.muted = false;
-  heroVideo.currentTime = 0;
-  heroVideo.controls = true;
-  showreelPlayOverlay.classList.add('hidden');
-  showreelGradient.classList.add('opacity-0');
-  showreelCaption.classList.add('opacity-0');
-  // Lift floating mute pill slightly above native controls
-  heroMuteToggle.classList.remove('bottom-4', 'sm:bottom-5');
-  heroMuteToggle.classList.add('bottom-14', 'sm:bottom-16');
-  updateMuteUI();
-  heroVideo.play().catch(() => {});
-}
-
-heroWatchBtn.addEventListener('click', () => startShowreelWithSound(true));
-showreelPlayOverlay.addEventListener('click', () => startShowreelWithSound(false));
-
-heroMuteToggle.addEventListener('click', (e) => {
-  e.stopPropagation();
-  heroVideo.muted = !heroVideo.muted;
-  updateMuteUI();
-  if (heroVideo.paused) {
-    heroVideo.play().catch(() => {});
-  }
-});
-
-heroVideo.addEventListener('volumechange', updateMuteUI);
-updateMuteUI();
-
-// Modal Close Events
 modalClose.addEventListener('click', closeVideoModal);
 modalBackdrop.addEventListener('click', closeVideoModal);
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && videoModal.classList.contains('is-open')) {
-    closeVideoModal();
-  }
+  if (e.key === 'Escape' && videoModal.classList.contains('is-open')) closeVideoModal();
 });
 
-// One-Click Copy Email ('rizkydnm28@gmail.com' -> 'Email Copied!')
+// ============================================================
+// CONTACT BRIEF FORM -> WHATSAPP + COPY EMAIL
+// ============================================================
+const budgetPills = document.querySelectorAll('.budget-pill');
+budgetPills.forEach((pill) => {
+  pill.addEventListener('click', () => {
+    selectedBudget = pill.dataset.budget;
+    budgetPills.forEach((p) => {
+      p.classList.remove('bg-[#0A1128]', 'text-[#F5E642]', 'border-[#0A1128]', 'active');
+      p.classList.add('bg-white', 'text-[#0A1128]', 'border-[#0A1128]/20');
+    });
+    pill.classList.remove('bg-white', 'border-[#0A1128]/20');
+    pill.classList.add('bg-[#0A1128]', 'text-[#F5E642]', 'border-[#0A1128]', 'active');
+  });
+});
+
+document.getElementById('brief-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const name = document.getElementById('brief-name').value.trim();
+  const email = document.getElementById('brief-email').value.trim();
+  const desc = document.getElementById('brief-desc').value.trim();
+
+  const message = encodeURIComponent(
+    `Halo Achmad Rizky!\n\n*Project Brief*\n• Nama: ${name}\n• Email: ${email}\n• Budget: ${selectedBudget}\n• Deskripsi: ${desc}`
+  );
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, '_blank', 'noopener,noreferrer');
+});
+
 const copyEmailBtn = document.getElementById('copy-email-btn');
 const copyEmailText = document.getElementById('copy-email-text');
 copyEmailBtn.addEventListener('click', async () => {
@@ -631,15 +980,15 @@ copyEmailBtn.addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText(email);
     copyEmailText.textContent = 'Email Copied!';
-    setTimeout(() => {
-      copyEmailText.textContent = email;
-    }, 2000);
+    setTimeout(() => { copyEmailText.textContent = email; }, 2000);
   } catch {
     copyEmailText.textContent = email;
   }
 });
 
-// Mobile Menu Toggle
+// ============================================================
+// MOBILE MENU
+// ============================================================
 const mobileMenuBtn = document.getElementById('mobile-menu-btn');
 const mobileMenu = document.getElementById('mobile-menu');
 const menuIconOpen = document.getElementById('menu-icon-open');
@@ -648,7 +997,6 @@ const menuIconClose = document.getElementById('menu-icon-close');
 function toggleMobileMenu(forceClose = false) {
   const isHidden = mobileMenu.classList.contains('hidden');
   const shouldOpen = forceClose ? false : isHidden;
-
   mobileMenu.classList.toggle('hidden', !shouldOpen);
   menuIconOpen.classList.toggle('hidden', shouldOpen);
   menuIconClose.classList.toggle('hidden', !shouldOpen);
@@ -660,21 +1008,14 @@ document.querySelectorAll('.mobile-nav-link').forEach((link) => {
   link.addEventListener('click', () => toggleMobileMenu(true));
 });
 
-// Smooth Scroll Fade-Up Observer
-const revealObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        revealObserver.unobserve(entry.target);
-      }
-    });
-  },
-  { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
-);
-
-document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
-
-// Initial Render
-renderRateCards();
+// ============================================================
+// BOOTSTRAP
+// ============================================================
+renderRateRows();
 loadBehanceWorks();
+initHero3D();
+initManifesto3D();
+initCapabilities3D();
+initPipeline3D();
+initContact3D();
+initGSAPAnimations();
