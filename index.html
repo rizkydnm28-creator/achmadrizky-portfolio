@@ -86,46 +86,46 @@
   <main>
     <!-- 01 / 07 HERO SECTION (Cobalt Blue #1A4BFF) -->
     <section id="hero" class="relative min-h-screen w-full bg-[#1A4BFF] text-white pt-14 flex flex-col justify-between overflow-hidden">
-      <div class="flex-1 flex items-center px-5 sm:px-8 py-6 sm:py-8">
-        <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
+      <div class="flex-1 flex items-center px-5 sm:px-8 py-3 sm:py-5">
+        <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-6 items-center">
           <!-- Left Copy -->
-          <div class="lg:col-span-7 relative z-10">
-            <div class="inline-flex items-center gap-3 mb-5">
+          <div class="lg:col-span-6 relative z-10">
+            <div class="inline-flex items-center gap-3 mb-4">
               <span class="page-indicator bg-[#CCFF00] text-black border border-[#CCFF00]">01 / 07</span>
               <span class="font-grotesk text-xs uppercase tracking-[0.18em] text-[#CCFF00] font-bold">Studio Showcase</span>
             </div>
 
-            <h1 id="hero-kinetic-title" class="font-display text-6xl sm:text-8xl xl:text-[112px] leading-[0.92] tracking-tight uppercase text-white origin-left will-change-transform">
+            <h1 id="hero-kinetic-title" class="font-display text-6xl sm:text-7xl xl:text-[104px] leading-[0.91] tracking-tight uppercase text-white origin-left will-change-transform">
               VISUALS<br />YOU CAN<br /><span class="text-[#CCFF00]">FEEL.</span>
             </h1>
 
-            <p class="mt-5 max-w-xl font-grotesk text-lg sm:text-2xl font-medium text-white/90 leading-snug">
+            <p class="mt-4 max-w-xl font-grotesk text-base sm:text-xl font-medium text-white/90 leading-snug">
               Achmad Rizky — Video Editor, Videographer &amp; AI Motion Creator
             </p>
 
-            <div class="mt-8 flex flex-wrap items-center gap-4">
-              <button id="hero-watch-showreel" type="button" class="magnetic-btn inline-flex items-center gap-3 rounded-full bg-[#CCFF00] hover:bg-white text-black font-grotesk text-sm sm:text-base font-bold uppercase tracking-wider px-8 py-4 shadow-[0_14px_32px_rgba(10,17,40,0.28)] transition-all duration-200 active:scale-95">
+            <div class="mt-7 flex flex-wrap items-center gap-4">
+              <button id="hero-watch-showreel" type="button" class="magnetic-btn inline-flex items-center gap-3 rounded-full bg-[#CCFF00] hover:bg-white text-black font-grotesk text-sm sm:text-base font-bold uppercase tracking-wider px-8 py-3.5 shadow-[0_14px_32px_rgba(10,17,40,0.28)] transition-all duration-200 active:scale-95">
                 <span>WATCH SHOWREEL</span>
                 <span aria-hidden="true">→</span>
               </button>
-              <a href="#works" class="inline-flex items-center justify-center rounded-full border-2 border-white/40 hover:border-[#CCFF00] hover:text-[#CCFF00] text-white font-grotesk text-sm font-bold uppercase tracking-wider px-7 py-3.5 transition-all">
+              <a href="#works" class="inline-flex items-center justify-center rounded-full border-2 border-white/40 hover:border-[#CCFF00] hover:text-[#CCFF00] text-white font-grotesk text-sm font-bold uppercase tracking-wider px-7 py-3 transition-all">
                 Selected Cases
               </a>
             </div>
           </div>
 
-          <!-- Right Interactive Three.js 3D Cinema & Motion Stage -->
-          <div class="lg:col-span-5 relative h-[320px] sm:h-[420px] lg:h-[500px] w-full">
+          <!-- Right Interactive Three.js 3D Software Badges Stage -->
+          <div class="lg:col-span-6 relative h-[300px] sm:h-[390px] lg:h-[470px] w-full">
             <canvas id="hero-3d-canvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
-            <div class="pointer-events-none absolute bottom-3 right-3 rounded-full bg-[#0A1128]/60 backdrop-blur-md border border-[#CCFF00]/40 px-3.5 py-1 text-[11px] font-grotesk uppercase tracking-widest text-[#CCFF00] font-semibold">
-              3D Cinema Rig · Move Cursor
+            <div class="pointer-events-none absolute bottom-2 right-2 rounded-full bg-[#0A1128]/65 backdrop-blur-md border border-[#CCFF00]/45 px-3.5 py-1 text-[11px] font-grotesk uppercase tracking-widest text-[#CCFF00] font-semibold">
+              CREATIVE STACK • MOVE CURSOR
             </div>
           </div>
         </div>
       </div>
 
       <!-- Subtle Infinite Marquee Ticker -->
-      <div class="w-full border-t border-white/15 bg-[#0A1128]/25 backdrop-blur-sm py-3 overflow-hidden select-none">
+      <div class="flex-shrink-0 w-full border-t border-white/15 bg-[#0A1128]/30 backdrop-blur-sm py-3 overflow-hidden select-none">
         <div class="marquee-track flex w-max items-center gap-8 font-grotesk text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-white/85">
           <span>COMMERCIAL ADS</span>
           <span class="text-[#CCFF00]">•</span>
@@ -296,6 +296,9 @@
           <h2 class="font-display text-4xl sm:text-6xl lg:text-[64px] leading-[0.96] uppercase">
             FROM RAW S-LOG3<br />TO <span class="text-[#F45D3D]">FINAL IMPACT.</span>
           </h2>
+          <p class="mt-3 font-grotesk text-xs font-bold uppercase tracking-[0.2em] text-[#CCFF00]">
+            CLICK EACH STAGE TO EXPLORE
+          </p>
 
           <div id="pipeline-stages" class="mt-10 space-y-4">
             <button type="button" data-stage="0" class="pipeline-stage active w-full text-left rounded-2xl p-5 sm:p-6 border-2 border-[#F5E642] bg-white/10 transition-all duration-300">

@@ -176,7 +176,213 @@ function observeVisibility(el, onState) {
   obs.observe(el);
 }
 
-// 1) HERO 3D STAGE (Cinematography & Motion Graphics: Camera Lens, Rounded Play, Keyframe Timeline, Glass Prism)
+// ============================================================
+// HIGH-DPI 3D FLOATING GLOSSY SOFTWARE BADGES BUILDER
+// ============================================================
+function createRoundedRectPath(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r);
+  ctx.quadraticCurveTo(x, y, x + r, y);
+  ctx.closePath();
+}
+
+function createSoftwareLogoTexture(type) {
+  const c = document.createElement('canvas');
+  c.width = 512;
+  c.height = 512;
+  const ctx = c.getContext('2d');
+
+  // Helper for rounded background
+  const fillBg = (bg, borderColor) => {
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, 512, 512);
+    if (borderColor) {
+      ctx.strokeStyle = borderColor;
+      ctx.lineWidth = 22;
+      createRoundedRectPath(ctx, 28, 28, 456, 456, 78);
+      ctx.stroke();
+    }
+  };
+
+  if (type === 'pr') {
+    fillBg('#00005B', '#9999FF');
+    ctx.fillStyle = '#9999FF';
+    ctx.font = '800 220px "Plus Jakarta Sans", Arial, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('Pr', 256, 268);
+  } else if (type === 'ae') {
+    fillBg('#00005B', '#D291FF');
+    ctx.fillStyle = '#D291FF';
+    ctx.font = '800 220px "Plus Jakarta Sans", Arial, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('Ae', 256, 268);
+  } else if (type === 'davinci') {
+    fillBg('#121622', '#2E364D');
+    // Iconic 3-circle RGB color wheel
+    const wheels = [
+      { x: 256, y: 175, color: '#FF4D4D' },
+      { x: 185, y: 300, color: '#2EE59D' },
+      { x: 327, y: 300, color: '#3898FF' },
+    ];
+    wheels.forEach((w) => {
+      ctx.beginPath();
+      ctx.arc(w.x, w.y, 78, 0, Math.PI * 2);
+      ctx.fillStyle = w.color;
+      ctx.fill();
+    });
+    ctx.beginPath();
+    ctx.arc(256, 256, 36, 0, Math.PI * 2);
+    ctx.fillStyle = '#121622';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(256, 256, 16, 0, Math.PI * 2);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fill();
+  } else if (type === 'sony') {
+    fillBg('#0D0F14', '#F45D3D');
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '700 48px "Space Grotesk", Arial, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('SONY', 256, 118);
+    // Iconic Alpha symbol
+    ctx.fillStyle = '#F45D3D';
+    ctx.font = '700 250px Georgia, serif';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('α', 256, 295);
+  } else if (type === 'remotion') {
+    fillBg('#0B1020', '#0B84F3');
+    // Blue rounded play triangle
+    ctx.fillStyle = '#0B84F3';
+    ctx.beginPath();
+    ctx.moveTo(165, 130);
+    ctx.lineTo(385, 256);
+    ctx.lineTo(165, 382);
+    ctx.closePath();
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = 28;
+    ctx.strokeStyle = '#0B84F3';
+    ctx.stroke();
+    ctx.fill();
+    // Subtle inner highlight
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '700 36px "Space Grotesk", Arial, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('REMOTION', 256, 444);
+  } else if (type === 'ai_studio') {
+    fillBg('#F4F1EA', '#1A4BFF');
+    // Four-point Gemini Sparkle
+    const grad = ctx.createLinearGradient(110, 110, 400, 400);
+    grad.addColorStop(0, '#1A4BFF');
+    grad.addColorStop(0.55, '#00C2FF');
+    grad.addColorStop(1, '#CCFF00');
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.moveTo(256, 86);
+    ctx.quadraticCurveTo(272, 224, 410, 240);
+    ctx.quadraticCurveTo(272, 256, 256, 394);
+    ctx.quadraticCurveTo(240, 256, 102, 240);
+    ctx.quadraticCurveTo(240, 224, 256, 86);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = '#0A1128';
+    ctx.font = '800 36px "Space Grotesk", Arial, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('AI STUDIO', 256, 448);
+  } else if (type === 'hyperframes') {
+    fillBg('#0A1128', '#CCFF00');
+    ctx.fillStyle = '#CCFF00';
+    createRoundedRectPath(ctx, 110, 125, 292, 54, 16);
+    ctx.fill();
+    ctx.fillStyle = '#F45D3D';
+    createRoundedRectPath(ctx, 145, 200, 257, 54, 16);
+    ctx.fill();
+    ctx.fillStyle = '#FFFFFF';
+    createRoundedRectPath(ctx, 110, 275, 230, 54, 16);
+    ctx.fill();
+    ctx.fillStyle = '#CCFF00';
+    ctx.font = '700 34px "Space Grotesk", Arial, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('HYPERFRAMES', 256, 425);
+  }
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.anisotropy = 8;
+  return tex;
+}
+
+const BADGE_BODY_COLORS = {
+  pr: 0x0b0b6e,
+  ae: 0x16095e,
+  davinci: 0x1a2030,
+  sony: 0x14171f,
+  remotion: 0x0f1a36,
+  ai_studio: 0xe6e2d8,
+  hyperframes: 0x101c42,
+};
+
+function createSoftwareBadge3D(type, scale = 1) {
+  const group = new THREE.Group();
+
+  // Extruded beveled rounded square tile
+  const w = 1.36;
+  const h = 1.36;
+  const r = 0.24;
+  const shape = new THREE.Shape();
+  shape.moveTo(-w / 2 + r, -h / 2);
+  shape.lineTo(w / 2 - r, -h / 2);
+  shape.quadraticCurveTo(w / 2, -h / 2, w / 2, -h / 2 + r);
+  shape.lineTo(w / 2, h / 2 - r);
+  shape.quadraticCurveTo(w / 2, h / 2, w / 2 - r, h / 2);
+  shape.lineTo(-w / 2 + r, h / 2);
+  shape.quadraticCurveTo(-w / 2, h / 2, -w / 2, h / 2 - r);
+  shape.lineTo(-w / 2, -h / 2 + r);
+  shape.quadraticCurveTo(-w / 2, -h / 2, -w / 2 + r, -h / 2);
+
+  const extrudeGeo = new THREE.ExtrudeGeometry(shape, {
+    depth: 0.22,
+    bevelEnabled: true,
+    bevelThickness: 0.06,
+    bevelSize: 0.06,
+    bevelSegments: 4,
+  });
+  extrudeGeo.center();
+
+  const bodyMat = new THREE.MeshPhysicalMaterial({
+    color: BADGE_BODY_COLORS[type] || 0x0a1128,
+    roughness: 0.14,
+    metalness: 0.28,
+    clearcoat: 1.0,
+    clearcoatRoughness: 0.08,
+  });
+
+  const bodyMesh = new THREE.Mesh(extrudeGeo, bodyMat);
+  group.add(bodyMesh);
+
+  // High-DPI Front Logo Face
+  const logoGeo = new THREE.PlaneGeometry(1.18, 1.18);
+  const logoMat = new THREE.MeshStandardMaterial({
+    map: createSoftwareLogoTexture(type),
+    roughness: 0.2,
+    metalness: 0.05,
+  });
+  const frontFace = new THREE.Mesh(logoGeo, logoMat);
+  frontFace.position.z = 0.175;
+  group.add(frontFace);
+
+  group.scale.setScalar(scale);
+  return group;
+}
+
+// 1) HERO 3D STAGE (Cluster of 6 Floating Glossy 3D Software Badges)
 function initHero3D() {
   const canvas = document.getElementById('hero-3d-canvas');
   const renderer = createStudioRenderer(canvas);
@@ -184,90 +390,44 @@ function initHero3D() {
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
-  camera.position.set(0, 0.1, 8.6);
+  camera.position.set(0, 0, 8.8);
   addStudioLights(scene);
 
-  const limeLight = new THREE.PointLight(0xccff00, 1.1, 14);
-  limeLight.position.set(3, 3, 4);
+  const limeLight = new THREE.PointLight(0xccff00, 1.0, 14);
+  limeLight.position.set(4, 3, 5);
   scene.add(limeLight);
 
-  const group = new THREE.Group();
-  scene.add(group);
+  const cluster = new THREE.Group();
+  scene.add(cluster);
 
-  const matLime = new THREE.MeshStandardMaterial({ color: 0xccff00, roughness: 0.22, metalness: 0.12 });
-  const matNavy = new THREE.MeshStandardMaterial({ color: 0x0a1128, roughness: 0.35, metalness: 0.35 });
-  const matCoral = new THREE.MeshStandardMaterial({ color: 0xf45d3d, roughness: 0.28, metalness: 0.1 });
-  const matCream = new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: 0.25, metalness: 0.1 });
-  const matGlass = new THREE.MeshPhysicalMaterial({
-    color: 0xffffff,
-    transparent: true,
-    opacity: 0.38,
-    roughness: 0.06,
-    metalness: 0.08,
-    clearcoat: 1.0,
-    clearcoatRoughness: 0.05,
-    side: THREE.DoubleSide,
+  const badgeSpecs = [
+    { type: 'pr', pos: [-1.45, 1.15, 0.45], rot: [0.12, 0.28, -0.06], scale: 0.96 },
+    { type: 'ae', pos: [0.15, 1.45, -0.2], rot: [-0.08, -0.15, 0.05], scale: 0.92 },
+    { type: 'davinci', pos: [1.65, 0.75, 0.35], rot: [0.1, -0.32, 0.08], scale: 0.98 },
+    { type: 'sony', pos: [-1.55, -0.65, 0.15], rot: [-0.1, 0.3, 0.04], scale: 0.94 },
+    { type: 'remotion', pos: [0.05, -0.3, 0.95], rot: [0.05, 0.12, -0.04], scale: 1.05 },
+    { type: 'ai_studio', pos: [1.45, -1.1, 0.4], rot: [-0.12, -0.24, -0.06], scale: 0.96 },
+  ];
+
+  const badges = badgeSpecs.map((s, idx) => {
+    const badge = createSoftwareBadge3D(s.type, s.scale);
+    badge.position.set(...s.pos);
+    badge.rotation.set(...s.rot);
+    badge.userData = {
+      baseY: s.pos[1],
+      baseRotX: s.rot[0],
+      baseRotY: s.rot[1],
+      phase: idx * 1.05,
+    };
+    cluster.add(badge);
+    return badge;
   });
-
-  // A) Camera Lens / Aperture Ring Assembly
-  const lensGroup = new THREE.Group();
-  const barrel = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.25, 1.15, 40), matNavy);
-  barrel.rotation.x = Math.PI / 2;
-  const apertureRing = new THREE.Mesh(new THREE.TorusGeometry(1.18, 0.11, 20, 48), matLime);
-  apertureRing.position.z = 0.56;
-  const glassElement = new THREE.Mesh(new THREE.SphereGeometry(0.95, 32, 24, 0, Math.PI * 2, 0, Math.PI * 0.42), matGlass);
-  glassElement.rotation.x = Math.PI / 2;
-  glassElement.position.z = 0.28;
-  lensGroup.add(barrel, apertureRing, glassElement);
-  lensGroup.position.set(-0.55, 0.55, 0.2);
-  lensGroup.rotation.set(0.25, 0.45, 0);
-  group.add(lensGroup);
-
-  // B) 3D Rounded Play Button (Extruded Beveled Triangle)
-  const playShape = new THREE.Shape();
-  playShape.moveTo(-0.55, -0.7);
-  playShape.lineTo(0.75, 0);
-  playShape.lineTo(-0.55, 0.7);
-  playShape.closePath();
-
-  const playGeo = new THREE.ExtrudeGeometry(playShape, {
-    depth: 0.28,
-    bevelEnabled: true,
-    bevelThickness: 0.12,
-    bevelSize: 0.1,
-    bevelSegments: 5,
-  });
-  playGeo.center();
-  const playButton = new THREE.Mesh(playGeo, matLime);
-  playButton.position.set(1.45, 0.75, 0.85);
-  playButton.rotation.set(-0.15, -0.35, 0.1);
-  group.add(playButton);
-
-  // C) Timeline Bar & Keyframe Diamonds
-  const timelineGroup = new THREE.Group();
-  const track1 = new THREE.Mesh(new THREE.BoxGeometry(2.7, 0.16, 0.16), matCream);
-  const track2 = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.16, 0.16), matCoral);
-  track2.position.set(0.25, -0.32, 0.12);
-  const kf1 = new THREE.Mesh(new THREE.OctahedronGeometry(0.22), matLime);
-  kf1.position.set(-0.65, 0, 0.16);
-  const kf2 = new THREE.Mesh(new THREE.OctahedronGeometry(0.22), matLime);
-  kf2.position.set(0.75, -0.32, 0.24);
-  timelineGroup.add(track1, track2, kf1, kf2);
-  timelineGroup.position.set(-0.2, -1.25, 0.75);
-  timelineGroup.rotation.set(0.15, 0.2, -0.06);
-  group.add(timelineGroup);
-
-  // D) Transparent Glassmorphism Prism
-  const glassPrism = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.85, 1.45, 3), matGlass);
-  glassPrism.position.set(1.3, -0.7, -0.35);
-  glassPrism.rotation.set(0.5, 0.3, 0.6);
-  group.add(glassPrism);
 
   let targetX = 0;
   let targetY = 0;
   window.addEventListener('mousemove', (e) => {
-    targetX = (e.clientX / window.innerWidth - 0.5) * 0.95;
-    targetY = (e.clientY / window.innerHeight - 0.5) * 0.75;
+    targetX = (e.clientX / window.innerWidth - 0.5) * 0.75;
+    targetY = (e.clientY / window.innerHeight - 0.5) * 0.55;
   });
 
   let isVisible = true;
@@ -280,16 +440,14 @@ function initHero3D() {
     resizeCanvasToDisplaySize(renderer, camera, canvas);
     const t = clock.getElapsedTime();
 
-    group.rotation.y += (targetX - group.rotation.y) * 0.06;
-    group.rotation.x += (targetY - group.rotation.x) * 0.06;
+    cluster.rotation.y += (targetX - cluster.rotation.y) * 0.06;
+    cluster.rotation.x += (targetY - cluster.rotation.x) * 0.06;
 
-    lensGroup.position.y = 0.55 + Math.sin(t * 1.1) * 0.1;
-    playButton.position.y = 0.75 + Math.cos(t * 1.4) * 0.14;
-    playButton.rotation.y = -0.35 + Math.sin(t * 0.9) * 0.18;
-    kf1.rotation.y += 0.03;
-    kf2.rotation.y -= 0.03;
-    glassPrism.rotation.y += 0.008;
-    glassPrism.rotation.x += 0.005;
+    badges.forEach((b) => {
+      b.position.y = b.userData.baseY + Math.sin(t * 1.25 + b.userData.phase) * 0.13;
+      b.rotation.y = b.userData.baseRotY + Math.sin(t * 0.8 + b.userData.phase) * 0.12;
+      b.rotation.x = b.userData.baseRotX + Math.cos(t * 0.7 + b.userData.phase) * 0.08;
+    });
 
     renderer.render(scene, camera);
   }
@@ -405,7 +563,7 @@ function initCapabilities3D() {
   });
 }
 
-// 4) PIPELINE 3D STAGE (Morphs formation & color per selected stage)
+// 4) PIPELINE 3D STAGE (Floating Glossy Software Badges per Selected Stage)
 function initPipeline3D() {
   const canvas = document.getElementById('pipeline-3d-canvas');
   const stageButtons = document.querySelectorAll('.pipeline-stage');
@@ -415,54 +573,63 @@ function initPipeline3D() {
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
-  camera.position.set(0, 0, 6.2);
+  camera.position.set(0, 0, 6.4);
   addStudioLights(scene);
 
   const stagesMeta = [
-    { label: 'Stage 01 · Acquisition & Color Science', color: 0x1a4bff, accent: 0xf4f1ea },
-    { label: 'Stage 02 · Narrative Edit & Pacing', color: 0xf45d3d, accent: 0xf5e642 },
-    { label: 'Stage 03 · Generative AI & Programmatic Motion', color: 0xf5e642, accent: 0x1a4bff },
+    { label: 'Stage 01 · Sony α & DaVinci Resolve' },
+    { label: 'Stage 02 · Premiere Pro & After Effects' },
+    { label: 'Stage 03 · Remotion, HyperFrames & AI Studio' },
   ];
 
-  // Create 3 distinct 3D formations and cross-scale smoothly
   const formations = [];
 
-  // Formation 0: Camera Lens / Aperture Rings
+  // Stage 01: Sony Alpha + DaVinci Resolve
   const f0 = new THREE.Group();
-  f0.add(new THREE.Mesh(new THREE.TorusGeometry(1.3, 0.22, 24, 48), new THREE.MeshStandardMaterial({ color: 0x1a4bff, roughness: 0.25 })));
-  const lensCore = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.75, 0.9, 32), new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: 0.2, metalness: 0.2 }));
-  lensCore.rotation.x = Math.PI / 2;
-  f0.add(lensCore);
+  const sonyBadge = createSoftwareBadge3D('sony', 1.25);
+  sonyBadge.position.set(-1.15, 0.2, 0.2);
+  sonyBadge.rotation.set(0.1, 0.25, -0.05);
+  const davinciBadge = createSoftwareBadge3D('davinci', 1.25);
+  davinciBadge.position.set(1.15, -0.2, -0.1);
+  davinciBadge.rotation.set(-0.08, -0.25, 0.05);
+  f0.add(sonyBadge, davinciBadge);
   formations.push(f0);
 
-  // Formation 1: Timeline Rhythm Blocks
+  // Stage 02: Premiere Pro (Pr) + After Effects (Ae)
   const f1 = new THREE.Group();
-  for (let i = -1; i <= 1; i++) {
-    const bar = new THREE.Mesh(
-      new THREE.BoxGeometry(2.2 - Math.abs(i) * 0.4, 0.45, 0.45),
-      new THREE.MeshStandardMaterial({ color: i === 0 ? 0xf5e642 : 0xf45d3d, roughness: 0.25 })
-    );
-    bar.position.set(i * 0.35, i * 0.72, 0);
-    f1.add(bar);
-  }
+  const prBadge = createSoftwareBadge3D('pr', 1.25);
+  prBadge.position.set(-1.15, -0.15, 0.2);
+  prBadge.rotation.set(-0.08, 0.25, -0.04);
+  const aeBadge = createSoftwareBadge3D('ae', 1.25);
+  aeBadge.position.set(1.15, 0.2, -0.1);
+  aeBadge.rotation.set(0.1, -0.25, 0.05);
+  f1.add(prBadge, aeBadge);
   f1.scale.setScalar(0.001);
   formations.push(f1);
 
-  // Formation 2: AI Torus Knot + Orbiting Spheres
+  // Stage 03: Remotion + HyperFrames + Google AI Studio
   const f2 = new THREE.Group();
-  f2.add(new THREE.Mesh(new THREE.TorusKnotGeometry(0.95, 0.28, 96, 20), new THREE.MeshStandardMaterial({ color: 0xf5e642, roughness: 0.2, metalness: 0.15 })));
-  const orb = new THREE.Mesh(new THREE.SphereGeometry(0.32, 20, 20), new THREE.MeshStandardMaterial({ color: 0x1a4bff, roughness: 0.2 }));
-  orb.position.set(1.6, 0.9, 0);
-  f2.add(orb);
+  const remBadge = createSoftwareBadge3D('remotion', 1.05);
+  remBadge.position.set(-1.45, 0.45, 0.1);
+  remBadge.rotation.set(0.1, 0.28, -0.05);
+  const hfBadge = createSoftwareBadge3D('hyperframes', 1.05);
+  hfBadge.position.set(0, -0.65, 0.45);
+  hfBadge.rotation.set(-0.08, 0.05, 0.04);
+  const aiBadge = createSoftwareBadge3D('ai_studio', 1.05);
+  aiBadge.position.set(1.45, 0.45, 0.1);
+  aiBadge.rotation.set(0.1, -0.28, 0.05);
+  f2.add(remBadge, hfBadge, aiBadge);
   f2.scale.setScalar(0.001);
   formations.push(f2);
 
   formations.forEach((f) => scene.add(f));
   let activeStage = 0;
+  let spinImpulse = 0;
 
   stageButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
       activeStage = Number(btn.dataset.stage);
+      spinImpulse = Math.PI * 0.65;
       stageBadge.textContent = stagesMeta[activeStage].label;
       stageButtons.forEach((b) => {
         const isCurrent = Number(b.dataset.stage) === activeStage;
@@ -485,18 +652,22 @@ function initPipeline3D() {
   let isVisible = true;
   observeVisibility(canvas, (v) => { isVisible = v; });
 
+  const clock = new THREE.Clock();
   function animate() {
     requestAnimationFrame(animate);
     if (!isVisible) return;
     resizeCanvasToDisplaySize(renderer, camera, canvas);
+    const t = clock.getElapsedTime();
+
+    spinImpulse *= 0.9;
 
     formations.forEach((f, idx) => {
       const target = idx === activeStage ? 1 : 0.001;
       const next = f.scale.x + (target - f.scale.x) * 0.12;
       f.scale.setScalar(next);
       f.visible = next > 0.02;
-      f.rotation.y += 0.012;
-      f.rotation.x = Math.sin(Date.now() * 0.001) * 0.25;
+      f.rotation.y = Math.sin(t * 0.7) * 0.25 + (idx === activeStage ? spinImpulse : 0);
+      f.position.y = Math.sin(t * 1.1 + idx) * 0.1;
     });
 
     renderer.render(scene, camera);
