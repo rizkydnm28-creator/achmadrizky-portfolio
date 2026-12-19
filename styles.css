@@ -1,4 +1,4 @@
-/* Tactile 3D & Bold Color-Blocking Studio Styles */
+/* Editorial Bento & Liquid Glass Studio Styles */
 
 html {
   scroll-behavior: smooth;
@@ -6,44 +6,20 @@ html {
   -moz-osx-font-smoothing: grayscale;
 }
 
-.page-indicator {
-  display: inline-flex;
-  align-items: center;
-  border-radius: 9999px;
-  padding: 0.35rem 0.9rem;
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-/* Manifesto Scroll-Fill Word Reveal */
-.manifesto-word {
-  display: inline-block;
-  color: rgba(255, 255, 255, 0.22);
-  transition: color 0.15s ease-out;
-}
-
-.manifesto-word.is-lit {
-  color: #ffffff;
-}
-
-/* Magnetic / Tactile Card Hover */
 .work-card {
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
 }
 
 .work-card:hover {
-  transform: translate(-3px, -5px);
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(17, 24, 39, 0.08);
 }
 
-/* Modal open transition */
 #video-modal.is-open {
   display: flex;
-  animation: modalFadeIn 0.22s ease forwards;
+  animation: modalFadeIn 0.2s ease forwards;
 }
 
 @keyframes modalFadeIn {
@@ -55,26 +31,6 @@ html {
   }
 }
 
-/* Subtle Infinite Marquee Ticker */
-.marquee-track {
-  animation: heroMarquee 22s linear infinite;
-  will-change: transform;
-}
-
-.marquee-track:hover {
-  animation-play-state: paused;
-}
-
-@keyframes heroMarquee {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-/* Vertical 9:16 modal sizing */
 .modal-vertical {
   max-width: 390px !important;
 }
