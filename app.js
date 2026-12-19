@@ -6,6 +6,8 @@ const BEHANCE_RSS_ENDPOINT =
   encodeURIComponent('https://www.behance.net/feeds/user?username=rizkydnm');
 
 const WORKS_PAGE_SIZE = 6;
+const WHATSAPP_NUMBER = '6281296986101';
+let selectedBudget = 'Under $300';
 
 const HASH_TO_FILTER = {
   '#all': 'All',
@@ -493,8 +495,39 @@ document.addEventListener('keydown', (e) => {
 });
 
 // ============================================================
-// COPY EMAIL & MOBILE MENU
+// CONTACT BRIEF FORM -> WHATSAPP + COPY EMAIL & MOBILE MENU
 // ============================================================
+const budgetPills = document.querySelectorAll('.budget-pill');
+budgetPills.forEach((pill) => {
+  pill.addEventListener('click', () => {
+    selectedBudget = pill.dataset.budget;
+    budgetPills.forEach((p) => {
+      const isMatch = p === pill;
+      p.classList.toggle('active', isMatch);
+      p.classList.toggle('bg-[#111827]', isMatch);
+      p.classList.toggle('text-white', isMatch);
+      p.classList.toggle('border-[#111827]', isMatch);
+      p.classList.toggle('bg-[#F5F5F7]', !isMatch);
+      p.classList.toggle('text-[#374151]', !isMatch);
+      p.classList.toggle('border-black/[0.08]', !isMatch);
+    });
+  });
+});
+
+const briefForm = document.getElementById('brief-form');
+if (briefForm) {
+  briefForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('brief-name').value.trim();
+    const email = document.getElementById('brief-email').value.trim();
+    const desc = document.getElementById('brief-desc').value.trim();
+    const message = encodeURIComponent(
+      `Hi Achmad Rizky,\n\n*Project Brief*\n• Name: ${name}\n• Email: ${email}\n• Estimated Budget: ${selectedBudget}\n• Project Brief: ${desc}`
+    );
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, '_blank', 'noopener,noreferrer');
+  });
+}
+
 const copyEmailBtn = document.getElementById('copy-email-btn');
 const copyEmailText = document.getElementById('copy-email-text');
 if (copyEmailBtn && copyEmailText) {
