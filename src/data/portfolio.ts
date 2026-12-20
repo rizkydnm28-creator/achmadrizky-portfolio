@@ -90,6 +90,8 @@ export const TOOLKIT_ITEMS = [
   { name: 'Claude', icon: '/logos/tools/claude.svg' },
   { name: 'Gemini', icon: '/logos/tools/gemini.svg' },
   { name: 'Antigravity', icon: '/logos/tools/antigravity.svg' },
+  { name: 'Google AI Studio', icon: '/logos/tools/aistudio.svg' },
+  { name: 'Google Veo', icon: '/logos/tools/veo.svg' },
 ];
 
 export const CURATED_WORKS: CaseStudy[] = [
