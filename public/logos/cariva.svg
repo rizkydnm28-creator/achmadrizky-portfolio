@@ -1,5 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 64" fill="none">
-  <circle cx="28" cy="32" r="14" fill="#0D9488"/>
-  <path d="M28 22c4.5 3.5 6.5 8 4 13.5-2.5 5.5-7.5 6.5-10 3.5 2-1.5 3.5-4.5 3.5-8.5 0-3.5-1-6.5 2.5-8.5z" fill="#FDE047"/>
-  <text x="52" y="42" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="30" font-weight="800" letter-spacing="3.5" fill="#111827">CARIVA</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 68" fill="none">
+  <defs>
+    <linearGradient id="carivaTeal" x1="0" y1="0" x2="240" y2="68" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F766E"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="carivaGold" x1="22" y1="14" x2="54" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="100%" stop-color="#EAB308"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="4" width="236" height="60" rx="18" fill="url(#carivaTeal)"/>
+  <!-- Golden dome & leaf emblem -->
+  <path d="M36 16C28 22 25 31 28 40C31 46 37 49 44 48C39 43 37 36 39 28C41 22 45 18 49 16C44 14 39 14 36 16Z" fill="url(#carivaGold)"/>
+  <path d="M39 23C43 26 45 32 43 38C47 35 49 29 47 23C45 20 42 20 39 23Z" fill="#FEF08A"/>
+  <!-- White cursive Cariva wordmark -->
+  <text x="64" y="44" font-family="'Brush Script MT', 'Segoe Script', 'Snell Roundhand', Georgia, cursive" font-style="italic" font-size="34" font-weight="700" letter-spacing="0.5" fill="#FFFFFF">Cariva</text>
 </svg>
