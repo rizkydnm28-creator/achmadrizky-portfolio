@@ -6,17 +6,64 @@ html {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Hero Staggered Entrance (GPU-only transform; keeps opacity: 1 for instant LCP) */
+@keyframes heroReveal {
+  from {
+    opacity: 0.99;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.hero-stagger {
+  animation: heroReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--stagger-delay, 0ms);
+}
+
+/* Scroll-Triggered Reveals (never stuck invisible if JS disabled or reduced-motion) */
+html.js-motion .reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(18px) scale(0.985);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+html.js-motion .reveal-on-scroll.is-revealed {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Bento Card & Case Study Lift Micro-Interaction */
+.bento-card,
 .work-card {
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+              box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.3s ease;
   will-change: transform;
 }
 
+.bento-card:hover,
 .work-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 18px 40px rgba(17, 24, 39, 0.08);
+  transform: translateY(-3px);
+  box-shadow: 0 16px 36px rgba(17, 24, 39, 0.08);
+  border-color: rgba(17, 24, 39, 0.16);
 }
 
+/* Arrow Icon Nudge */
+.arrow-icon {
+  display: inline-block;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.arrow-nudge:hover .arrow-icon {
+  transform: translateX(4px);
+}
+
+/* Video Modal Transition */
 #video-modal.is-open {
   display: flex;
   animation: modalFadeIn 0.2s ease forwards;
@@ -38,4 +85,30 @@ html {
 .modal-vertical-wrapper {
   aspect-ratio: 9 / 16 !important;
   max-height: 75vh;
+}
+
+/* Respect Reduced Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-stagger,
+  #video-modal.is-open {
+    animation: none !important;
+  }
+  html.js-motion .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .bento-card,
+  .work-card,
+  .arrow-icon {
+    transition: none !important;
+  }
+  .bento-card:hover,
+  .work-card:hover,
+  .arrow-nudge:hover .arrow-icon {
+    transform: none !important;
+  }
 }

@@ -299,8 +299,9 @@ function renderWorks() {
           </div>
 
           <div class="pt-3.5 border-t border-black/[0.06] flex items-center justify-between text-xs font-grotesk font-semibold">
-            <span class="text-[#111827] group-hover:text-[#1A4BFF] transition-colors">
-              ${isExternal ? 'View on Behance ↗' : 'Watch Case →'}
+            <span class="arrow-nudge inline-flex items-center gap-1 text-[#111827] group-hover:text-[#1A4BFF] transition-colors">
+              <span>${isExternal ? 'View on Behance' : 'Watch Case'}</span>
+              <span class="arrow-icon" aria-hidden="true">${isExternal ? '↗' : '→'}</span>
             </span>
             <span class="text-[#4B5563]">${escapeHtml(work.ratio || '16:9')}</span>
           </div>
@@ -563,8 +564,49 @@ document.querySelectorAll('.mobile-nav-link').forEach((link) => {
 });
 
 // ============================================================
+// SCROLL-TRIGGERED REVEALS (IntersectionObserver + Safety Net)
+// ============================================================
+function initScrollReveals() {
+  const nodes = document.querySelectorAll('.reveal-on-scroll');
+  if (!nodes.length) return;
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced || !('IntersectionObserver' in window)) {
+    nodes.forEach((el) => el.classList.add('is-revealed'));
+    return;
+  }
+
+  const obs = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-revealed');
+          obs.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.06, rootMargin: '0px 0px -20px 0px' }
+  );
+
+  nodes.forEach((el) => obs.observe(el));
+
+  // Safety fallback: ensure no section ever stays stuck invisible
+  setTimeout(() => {
+    nodes.forEach((el) => {
+      if (!el.classList.contains('is-revealed')) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 1.15) {
+          el.classList.add('is-revealed');
+        }
+      }
+    });
+  }, 1500);
+}
+
+// ============================================================
 // BOOTSTRAP
 // ============================================================
+initScrollReveals();
 initHeroInlineShowreel();
 if (!handlePortfolioHash(true)) {
   renderWorks();
