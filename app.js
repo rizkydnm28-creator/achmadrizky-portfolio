@@ -657,6 +657,37 @@ function initAppleMotionEngine() {
 
   if (prefersReduced) return;
 
+  // Desktop 21st.dev Spotlight Bento Glow + Subtle Magnetic CTA Pull
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.addEventListener(
+      'pointermove',
+      (e) => {
+        const card = e.target.closest('.bento-card, .work-card');
+        if (!card) return;
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mouse-x', `${(e.clientX - rect.left).toFixed(1)}px`);
+        card.style.setProperty('--mouse-y', `${(e.clientY - rect.top).toFixed(1)}px`);
+      },
+      { passive: true }
+    );
+
+    document.querySelectorAll('.tactile-btn').forEach((btn) => {
+      btn.addEventListener(
+        'pointermove',
+        (e) => {
+          const rect = btn.getBoundingClientRect();
+          const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.12;
+          const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.15;
+          btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+        },
+        { passive: true }
+      );
+      btn.addEventListener('pointerleave', () => {
+        btn.style.transform = '';
+      });
+    });
+  }
+
   // 1) Initialize Lenis Smooth Momentum Scrolling
   let lenis = null;
   if (typeof window.Lenis !== 'undefined') {
