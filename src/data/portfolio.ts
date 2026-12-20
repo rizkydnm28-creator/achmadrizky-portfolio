@@ -53,7 +53,7 @@ export const CLIENT_LOGOS = [
   { src: '/logos/garudamiles.svg', alt: 'GarudaMiles', tall: false },
   { src: '/logos/roseallday.png', alt: 'Rosé All Day Cosmetics', tall: false },
   { src: '/logos/pln.svg', alt: 'PLN', tall: true },
-  { src: '/logos/cariva.svg', alt: 'CARIVA', tall: false },
+  { src: '/logos/cariva.png', alt: 'CARIVA', tall: true },
 ];
 
 export const EXPERIENCE_ITEMS = [
