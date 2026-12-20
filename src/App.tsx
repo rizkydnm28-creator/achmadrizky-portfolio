@@ -21,6 +21,7 @@ import {
   FAQ_ITEMS,
   FILTER_TO_HASH,
   HASH_TO_FILTER,
+  TOOLKIT_ITEMS,
   WHATSAPP_NUMBER,
   mapBehanceItem,
 } from './data/portfolio';
@@ -541,27 +542,22 @@ export default function App() {
               </h2>
 
               <div className="mt-5 grid grid-cols-2 gap-2">
-                {[
-                  { label: 'Premiere Pro', badge: 'Pr', bg: 'bg-[#00005B] border border-[#9999FF]/50 text-[#9999FF]' },
-                  { label: 'After Effects', badge: 'Ae', bg: 'bg-[#00005B] border border-[#D291FF]/50 text-[#D291FF]' },
-                  { label: 'DaVinci Resolve', badge: 'DR', bg: 'bg-[#121622] text-[#3898FF]' },
-                  { label: 'CapCut', badge: 'CC', bg: 'bg-[#111827] text-white' },
-                  { label: 'Remotion', badge: '▶', bg: 'bg-[#0B1020] text-[#0B84F3]' },
-                  { label: 'HyperFrames', badge: 'HF', bg: 'bg-[#0A1128] text-[#CCFF00]' },
-                  { label: 'Photoshop', badge: 'Ps', bg: 'bg-[#001E36] border border-[#31A8FF]/50 text-[#31A8FF]' },
-                  { label: 'Claude', badge: 'C', bg: 'bg-[#D97757] text-white' },
-                  { label: 'Gemini', badge: '✦', bg: 'bg-gradient-to-br from-[#1A4BFF] to-[#06B6D4] text-white' },
-                  { label: 'Antigravity', badge: 'AG', bg: 'bg-[#111827] text-[#CCFF00]' },
-                ].map((tool) => (
+                {TOOLKIT_ITEMS.map((tool) => (
                   <div
-                    key={tool.label}
-                    className="flex items-center gap-2 p-2.5 rounded-xl bg-[#F5F5F7]/90 border border-black/[0.05]"
+                    key={tool.name}
+                    className="group flex items-center gap-2.5 p-2.5 rounded-xl bg-[#F5F5F7]/90 hover:bg-white border border-black/[0.05] hover:border-black/[0.12] hover:scale-[1.02] transition-all duration-200"
                   >
-                    <div className={`w-7 h-7 rounded-lg flex items-center justify-center font-extrabold text-[11px] shrink-0 ${tool.bg}`}>
-                      {tool.badge}
+                    <div className="w-8 h-8 rounded-lg bg-white border border-black/[0.06] flex items-center justify-center p-1 shrink-0">
+                      <img
+                        src={tool.icon}
+                        alt={tool.name}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-6 h-6 object-contain"
+                      />
                     </div>
                     <span className="text-xs font-semibold tracking-[-0.01em] text-[#111827] truncate">
-                      {tool.label}
+                      {tool.name}
                     </span>
                   </div>
                 ))}

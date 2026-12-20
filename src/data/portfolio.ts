@@ -79,6 +79,19 @@ export const EXPERIENCE_ITEMS = [
   },
 ];
 
+export const TOOLKIT_ITEMS = [
+  { name: 'Premiere Pro', icon: '/logos/tools/premiere.svg' },
+  { name: 'After Effects', icon: '/logos/tools/aftereffects.svg' },
+  { name: 'DaVinci Resolve', icon: '/logos/tools/davinci.png' },
+  { name: 'CapCut', icon: '/logos/tools/capcut.svg' },
+  { name: 'Remotion', icon: '/logos/tools/remotion.png' },
+  { name: 'HyperFrames', icon: '/logos/tools/hyperframes.svg' },
+  { name: 'Photoshop', icon: '/logos/tools/photoshop.svg' },
+  { name: 'Claude', icon: '/logos/tools/claude.svg' },
+  { name: 'Gemini', icon: '/logos/tools/gemini.svg' },
+  { name: 'Antigravity', icon: '/logos/tools/antigravity.svg' },
+];
+
 export const CURATED_WORKS: CaseStudy[] = [
   {
     id: 'flimeal-rose-all-day',
