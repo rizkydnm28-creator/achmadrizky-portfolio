@@ -3,7 +3,7 @@ import { motion, useScroll, useTransform, MotionValue } from 'framer-motion';
 import { SpotlightCard } from './SpotlightCard';
 
 const MANIFESTO_TEXT =
-  'Every great story starts with rhythm. I give it pacing, color, and motion that holds attention.';
+  'Great stories start with rhythm—crafted through AI video editing, color, and motion graphics that hold.';
 const WORDS = MANIFESTO_TEXT.split(' ');
 
 interface ManifestoWordProps {

@@ -311,7 +311,7 @@ export default function App() {
             transition={{ duration: 0.65, delay: 0.05, ease: APPLE_EASE }}
             className="font-extrabold text-4xl sm:text-6xl lg:text-[62px] leading-[0.98] tracking-[-0.035em] text-[#111827] max-w-4xl"
           >
-            Video Editor, AI Video &amp; Motion Graphics.
+            Video Editor. AI Video &amp; Motion.
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 14 }}
@@ -319,7 +319,7 @@ export default function App() {
             transition={{ duration: 0.6, delay: 0.12, ease: APPLE_EASE }}
             className="mt-3.5 max-w-3xl text-base sm:text-lg font-normal text-[#4B5563] leading-[1.6]"
           >
-            4+ years of experience based in South Tangerang, Indonesia. Crafting commercial videos, UGC-style ads, event recaps, and short-form content for brands and creators.
+            Based in Jakarta. I edit commercial, event, and short-form videos, and build AI video and motion graphics for brands and creators.
           </motion.p>
         </section>
 
@@ -441,7 +441,7 @@ export default function App() {
 
             <div className="pt-5 border-t border-black/[0.07] space-y-3">
               <p className="text-sm font-normal text-[#4B5563] leading-[1.6]">
-                4+ yrs editing · Currently at Flimgroup &amp; Djarum (KOL).
+                Full-time editor at Flimgroup. Available for select commercial and freelance projects.
               </p>
               <motion.a
                 href={BEHANCE_PROFILE_URL}
@@ -477,10 +477,10 @@ export default function App() {
 
               <ul className="mt-5 space-y-2.5">
                 {[
-                  ['Commercial & UGC-Style Ads', 'High-converting brand & paid social spots'],
-                  ['Event & After-Movies', 'Multi-city recaps & same-day social cuts'],
-                  ['AI Video & Lip-Sync Avatars', 'Generative look-dev & multilingual avatars'],
+                  ['Commercial Editing', 'High-converting brand & paid social spots'],
+                  ['AI Video & Avatar', 'Generative look-dev & multilingual avatars'],
                   ['Programmatic Motion', 'Code-driven templates (Remotion / HyperFrames)'],
+                  ['Event & After-Movie', 'Multi-city recaps & same-day social cuts'],
                 ].map(([title, desc]) => (
                   <li key={title} className="p-3.5 rounded-2xl bg-[#F5F5F7]/85 border border-black/[0.05]">
                     <div className="font-semibold text-sm tracking-[-0.01em] text-[#111827]">{title}</div>
