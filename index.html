@@ -53,7 +53,7 @@
           href="https://wa.me/6281296986101?text=Hi%20Achmad%20Rizky%2C%20I%27d%20like%20to%20discuss%20a%20video%20project."
           target="_blank"
           rel="noopener noreferrer"
-          class="arrow-nudge inline-flex items-center gap-1.5 rounded-full bg-[#111827] hover:bg-[#1A4BFF] text-white text-xs font-semibold tracking-wide px-4 py-2.5 shadow-sm transition-colors duration-200"
+          class="tactile-btn arrow-nudge inline-flex items-center gap-1.5 rounded-full bg-[#111827] hover:bg-[#1A4BFF] text-white text-xs font-semibold tracking-wide px-4 py-2.5 shadow-sm"
         >
           <span>WhatsApp</span>
           <span class="arrow-icon" aria-hidden="true">→</span>
@@ -99,7 +99,7 @@
 
     <section id="about" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch scroll-mt-20">
       <!-- Left Bento Card: 16:9 Interactive Showreel -->
-      <div class="hero-stagger bento-card lg:col-span-8 relative aspect-video rounded-3xl overflow-hidden bg-[#0A1128] border border-black/[0.08] shadow-[0_12px_36px_rgba(17,24,39,0.08)] group" style="--stagger-delay: 180ms">
+      <div id="hero-showreel-card" class="hero-stagger bento-card lg:col-span-8 relative aspect-video rounded-3xl overflow-hidden bg-[#0A1128] border border-black/[0.08] shadow-[0_12px_36px_rgba(17,24,39,0.08)] group will-change-transform" style="--stagger-delay: 180ms">
         <img
           id="hero-showreel-poster"
           src="./assets/showreel-poster.webp"
@@ -186,7 +186,7 @@
           <span class="inline-block text-[11px] font-semibold uppercase tracking-[0.1em] text-white/65 mb-4">
             02 / 06 · Manifesto
           </span>
-          <h2 class="font-medium text-2xl sm:text-4xl lg:text-[42px] leading-[1.3] tracking-[-0.02em] text-white max-w-3xl">
+          <h2 id="manifesto-text" class="font-medium text-2xl sm:text-4xl lg:text-[42px] leading-[1.3] tracking-[-0.02em] text-white max-w-3xl">
             Every great story starts with rhythm. I give it pacing, color, and motion that holds attention.
           </h2>
         </div>
@@ -198,13 +198,14 @@
       <figure class="reveal-on-scroll bento-card lg:col-span-4 rounded-3xl bg-white/75 backdrop-blur-xl border border-black/[0.08] p-3 shadow-[0_8px_30px_rgba(0,0,0,0.03)] flex flex-col justify-between overflow-hidden" style="--reveal-delay: 90ms">
         <div class="relative aspect-[3/4] lg:aspect-auto lg:flex-1 lg:min-h-[320px] w-full rounded-2xl overflow-hidden bg-[#111827]">
           <img
+            id="doodle-portrait-img"
             src="./assets/about-doodle.jpg"
             alt="Achmad Rizky — Video Editor, Jakarta"
             width="600"
             height="800"
             loading="lazy"
             decoding="async"
-            class="w-full h-full object-cover object-top hover:scale-[1.03] transition-transform duration-300"
+            class="w-full h-full object-cover object-top scale-[1.05] hover:scale-[1.08] transition-transform duration-500 will-change-transform"
           />
         </div>
         <figcaption class="px-2 pt-3 pb-1 flex items-center justify-between text-xs font-medium text-[#4B5563]">
@@ -350,28 +351,29 @@
     <!-- 04 / 06 SELECTED CASES -->
     <section id="work" class="reveal-on-scroll pt-4 scroll-mt-20">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
-        <div>
+        <div class="depth-heading will-change-transform">
           <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#1A4BFF]">04 / 06 · Portfolio</span>
           <h2 class="mt-1 font-bold text-3xl sm:text-4xl tracking-[-0.025em] text-[#111827]">
             Selected Cases
           </h2>
         </div>
 
-        <!-- Category Filter Tabs (#all, #ads, #events, #ai-video, #retention) -->
-        <div id="works-filter" class="flex flex-wrap gap-2" role="group" aria-label="Filter projects by category">
-          <button type="button" data-filter="All" data-hash="#all" class="filter-pill active rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.08em] bg-[#111827] text-white border border-[#111827] transition-all">
+        <!-- Category Filter Tabs with Sliding Pill Indicator (#all, #ads, #events, #ai-video, #retention) -->
+        <div id="works-filter" class="flex flex-wrap gap-2 p-1 rounded-full bg-white/60 backdrop-blur-md border border-black/[0.06]" role="group" aria-label="Filter projects by category">
+          <span id="filter-pill-indicator" aria-hidden="true"></span>
+          <button type="button" data-filter="All" data-hash="#all" class="filter-pill active rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.08em] text-white">
             All
           </button>
-          <button type="button" data-filter="Commercial" data-hash="#ads" class="filter-pill rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.08em] bg-white/75 text-[#374151] border border-black/[0.08] hover:border-[#111827] transition-all">
+          <button type="button" data-filter="Commercial" data-hash="#ads" class="filter-pill rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.08em] text-[#374151] hover:text-[#111827]">
             Commercial
           </button>
-          <button type="button" data-filter="Event Recap" data-hash="#events" class="filter-pill rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.08em] bg-white/75 text-[#374151] border border-black/[0.08] hover:border-[#111827] transition-all">
+          <button type="button" data-filter="Event Recap" data-hash="#events" class="filter-pill rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.08em] text-[#374151] hover:text-[#111827]">
             Event Recap
           </button>
-          <button type="button" data-filter="AI Video" data-hash="#ai-video" class="filter-pill rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.08em] bg-white/75 text-[#374151] border border-black/[0.08] hover:border-[#111827] transition-all">
+          <button type="button" data-filter="AI Video" data-hash="#ai-video" class="filter-pill rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.08em] text-[#374151] hover:text-[#111827]">
             AI Video
           </button>
-          <button type="button" data-filter="Reels/TikTok" data-hash="#retention" class="filter-pill rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.08em] bg-white/75 text-[#374151] border border-black/[0.08] hover:border-[#111827] transition-all">
+          <button type="button" data-filter="Reels/TikTok" data-hash="#retention" class="filter-pill rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.08em] text-[#374151] hover:text-[#111827]">
             Reels/TikTok
           </button>
         </div>
@@ -398,10 +400,10 @@
       </div>
     </section>
 
-    <!-- 05 / 06 QUICK FAQ BENTO CARD (Replaces Rate Card) -->
+    <!-- 05 / 06 QUICK FAQ BENTO CARD (Fluid Grid-Template-Rows Accordion) -->
     <section id="faq" class="reveal-on-scroll pt-4 scroll-mt-20">
       <div class="bento-card rounded-3xl bg-white/75 backdrop-blur-xl border border-black/[0.08] p-6 sm:p-8 shadow-[0_8px_30px_rgba(0,0,0,0.03)]">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+        <div class="depth-heading flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6 will-change-transform">
           <div>
             <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#4B5563]">05 / 06 · FAQ</span>
             <h2 class="mt-1 font-bold text-2xl sm:text-3xl tracking-[-0.02em] text-[#111827]">Common Questions</h2>
@@ -409,30 +411,69 @@
           <p class="text-xs font-normal text-[#4B5563]">Custom quotes are scoped per project brief.</p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="rounded-2xl bg-[#F5F5F7]/85 border border-black/[0.05] p-5">
-            <h3 class="font-semibold text-sm tracking-[-0.01em] text-[#111827]">How do revisions work?</h3>
-            <p class="mt-1.5 text-sm font-normal text-[#4B5563] leading-[1.6]">
-              Every project includes 2–3 structured revision rounds across rough cut, pacing, and final color/motion polish.
-            </p>
+        <div id="faq-accordion" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="faq-item is-open rounded-2xl bg-[#F5F5F7]/85 border border-black/[0.05] p-5">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-3 text-left" aria-expanded="true">
+              <h3 class="font-semibold text-sm tracking-[-0.01em] text-[#111827]">How do revisions work?</h3>
+              <svg class="faq-chevron w-4 h-4 text-[#4B5563] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="pt-2 text-sm font-normal text-[#4B5563] leading-[1.6]">
+                  Every project includes 2–3 structured revision rounds across rough cut, pacing, and final color/motion polish.
+                </p>
+              </div>
+            </div>
           </div>
-          <div class="rounded-2xl bg-[#F5F5F7]/85 border border-black/[0.05] p-5">
-            <h3 class="font-semibold text-sm tracking-[-0.01em] text-[#111827]">What is the payment &amp; DP flow?</h3>
-            <p class="mt-1.5 text-sm font-normal text-[#4B5563] leading-[1.6]">
-              50% deposit upfront to lock production dates, and 50% upon final master approval. Accepted via bank transfer, Wise, or Payoneer.
-            </p>
+
+          <div class="faq-item rounded-2xl bg-[#F5F5F7]/85 border border-black/[0.05] p-5">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-3 text-left" aria-expanded="false">
+              <h3 class="font-semibold text-sm tracking-[-0.01em] text-[#111827]">What is the payment &amp; DP flow?</h3>
+              <svg class="faq-chevron w-4 h-4 text-[#4B5563] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="pt-2 text-sm font-normal text-[#4B5563] leading-[1.6]">
+                  50% deposit upfront to lock production dates, and 50% upon final master approval. Accepted via bank transfer, Wise, or Payoneer.
+                </p>
+              </div>
+            </div>
           </div>
-          <div class="rounded-2xl bg-[#F5F5F7]/85 border border-black/[0.05] p-5">
-            <h3 class="font-semibold text-sm tracking-[-0.01em] text-[#111827]">How do you handle raw footage?</h3>
-            <p class="mt-1.5 text-sm font-normal text-[#4B5563] leading-[1.6]">
-              Send raw clips via Google Drive or Frame.io. Need production too? On-location Sony a7 IV shoots are available in Jakarta.
-            </p>
+
+          <div class="faq-item rounded-2xl bg-[#F5F5F7]/85 border border-black/[0.05] p-5">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-3 text-left" aria-expanded="false">
+              <h3 class="font-semibold text-sm tracking-[-0.01em] text-[#111827]">How do you handle raw footage?</h3>
+              <svg class="faq-chevron w-4 h-4 text-[#4B5563] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="pt-2 text-sm font-normal text-[#4B5563] leading-[1.6]">
+                  Send raw clips via Google Drive or Frame.io. Need production too? On-location Sony a7 IV shoots are available in Jakarta.
+                </p>
+              </div>
+            </div>
           </div>
-          <div class="rounded-2xl bg-[#F5F5F7]/85 border border-black/[0.05] p-5">
-            <h3 class="font-semibold text-sm tracking-[-0.01em] text-[#111827]">What is the typical turnaround?</h3>
-            <p class="mt-1.5 text-sm font-normal text-[#4B5563] leading-[1.6]">
-              Short-form reels take 2–3 business days. Commercials, event recaps, and AI/motion projects take 3–7 business days.
-            </p>
+
+          <div class="faq-item rounded-2xl bg-[#F5F5F7]/85 border border-black/[0.05] p-5">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-3 text-left" aria-expanded="false">
+              <h3 class="font-semibold text-sm tracking-[-0.01em] text-[#111827]">What is the typical turnaround?</h3>
+              <svg class="faq-chevron w-4 h-4 text-[#4B5563] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="pt-2 text-sm font-normal text-[#4B5563] leading-[1.6]">
+                  Short-form reels take 2–3 business days. Commercials, event recaps, and AI/motion projects take 3–7 business days.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -496,9 +537,9 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-3 pt-1">
-              <button type="submit" class="inline-flex items-center gap-2 rounded-full bg-[#111827] hover:bg-[#1A4BFF] text-white text-xs sm:text-sm font-semibold tracking-wide px-6 py-3.5 transition-colors">
+              <button type="submit" class="tactile-btn arrow-nudge inline-flex items-center gap-2 rounded-full bg-[#111827] hover:bg-[#1A4BFF] text-white text-xs sm:text-sm font-semibold tracking-wide px-6 py-3.5">
                 <span>Send Brief to WhatsApp</span>
-                <span aria-hidden="true">→</span>
+                <span class="arrow-icon" aria-hidden="true">→</span>
               </button>
               <a
                 href="mailto:rizkydnm28@gmail.com?subject=Video%20Project%20Brief%20%E2%80%94%20achmadrizky.my.id"
@@ -553,6 +594,7 @@
     </div>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
   <script src="app.min.js" defer></script>
 </body>
 </html>

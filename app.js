@@ -257,9 +257,10 @@ function renderWorks() {
   }
 
   worksGrid.innerHTML = visibleItems
-    .map((work) => {
+    .map((work, idx) => {
       const isExternal = Boolean(work.externalUrl);
       const hasVideo = Boolean(work.videoUrl);
+      const staggerDelay = Math.min(idx * 55, 330);
       const toolBadges = (work.tools || [])
         .map(
           (tool) =>
@@ -276,7 +277,7 @@ function renderWorks() {
             height="600"
             loading="lazy"
             decoding="async"
-            class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500 ease-out"
+            class="case-parallax-img w-full h-full object-cover scale-[1.06] group-hover:scale-[1.1] transition-transform duration-500 ease-out will-change-transform"
           />
           <div class="absolute top-3 left-3 z-10 flex items-center gap-1.5">
             <span class="rounded-full bg-white/85 backdrop-blur-md text-[#111827] font-grotesk text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 border border-black/[0.08]">
@@ -314,7 +315,8 @@ function renderWorks() {
             href="${escapeHtml(work.externalUrl)}"
             target="_blank"
             rel="noopener noreferrer"
-            class="work-card group rounded-3xl bg-white/80 backdrop-blur-xl border border-black/[0.08] overflow-hidden shadow-[0_6px_24px_rgba(0,0,0,0.03)] flex flex-col justify-between"
+            class="work-card work-card-enter group rounded-3xl bg-white/80 backdrop-blur-xl border border-black/[0.08] overflow-hidden shadow-[0_6px_24px_rgba(0,0,0,0.03)] flex flex-col justify-between"
+            style="--card-delay: ${staggerDelay}ms"
           >
             ${cardInner}
           </a>
@@ -323,8 +325,9 @@ function renderWorks() {
 
       return `
         <article
-          class="work-card group rounded-3xl bg-white/80 backdrop-blur-xl border border-black/[0.08] overflow-hidden shadow-[0_6px_24px_rgba(0,0,0,0.03)] cursor-pointer flex flex-col justify-between"
+          class="work-card work-card-enter group rounded-3xl bg-white/80 backdrop-blur-xl border border-black/[0.08] overflow-hidden shadow-[0_6px_24px_rgba(0,0,0,0.03)] cursor-pointer flex flex-col justify-between"
           data-work-id="${escapeHtml(work.id)}"
+          style="--card-delay: ${staggerDelay}ms"
           tabindex="0"
           role="button"
         >
@@ -379,20 +382,31 @@ async function fetchBehanceAdditions() {
   }
 }
 
+const filterIndicator = document.getElementById('filter-pill-indicator');
+
+function moveFilterIndicator(activeBtn) {
+  if (!filterIndicator || !activeBtn) return;
+  const x = activeBtn.offsetLeft;
+  const y = activeBtn.offsetTop;
+  filterIndicator.style.width = `${activeBtn.offsetWidth}px`;
+  filterIndicator.style.height = `${activeBtn.offsetHeight}px`;
+  filterIndicator.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+}
+
 function applyPortfolioFilter(category, updateHash = true) {
   currentFilter = category || 'All';
   visibleCount = WORKS_PAGE_SIZE;
 
+  let activeBtn = null;
   filterButtons.forEach((b) => {
     const isActive = b.dataset.filter === currentFilter;
+    if (isActive) activeBtn = b;
     b.classList.toggle('active', isActive);
-    b.classList.toggle('bg-[#111827]', isActive);
     b.classList.toggle('text-white', isActive);
-    b.classList.toggle('border-[#111827]', isActive);
-    b.classList.toggle('bg-white/75', !isActive);
     b.classList.toggle('text-[#374151]', !isActive);
-    b.classList.toggle('border-black/[0.08]', !isActive);
   });
+
+  if (activeBtn) moveFilterIndicator(activeBtn);
 
   if (updateHash && FILTER_TO_HASH[currentFilter]) {
     history.replaceState(null, '', FILTER_TO_HASH[currentFilter]);
@@ -400,6 +414,11 @@ function applyPortfolioFilter(category, updateHash = true) {
 
   renderWorks();
 }
+
+window.addEventListener('resize', () => {
+  const activeBtn = document.querySelector('.filter-pill.active');
+  if (activeBtn) moveFilterIndicator(activeBtn);
+}, { passive: true });
 
 function handlePortfolioHash(shouldScroll = false) {
   const hash = window.location.hash.toLowerCase();
@@ -604,13 +623,152 @@ function initScrollReveals() {
 }
 
 // ============================================================
+// FLUID FAQ ACCORDION (CSS Grid Row Interpolation)
+// ============================================================
+function initFaqAccordion() {
+  const items = document.querySelectorAll('.faq-item');
+  items.forEach((item) => {
+    const trigger = item.querySelector('.faq-trigger');
+    if (!trigger) return;
+    trigger.addEventListener('click', () => {
+      const willOpen = !item.classList.contains('is-open');
+      item.classList.toggle('is-open', willOpen);
+      trigger.setAttribute('aria-expanded', String(willOpen));
+    });
+  });
+}
+
+// ============================================================
+// APPLE-STYLE MOTION ENGINE (Lenis + Scroll-Scrubbed rAF)
+// ============================================================
+function initAppleMotionEngine() {
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const manifestoEl = document.getElementById('manifesto-text');
+
+  // Prepare Manifesto words for sequential scroll illumination
+  let manifestoWords = [];
+  if (manifestoEl) {
+    const words = manifestoEl.textContent.trim().split(/\s+/);
+    manifestoEl.innerHTML = words
+      .map((w) => `<span class="manifesto-word${prefersReduced ? ' is-lit' : ''}">${escapeHtml(w)}</span>`)
+      .join(' ');
+    manifestoWords = Array.from(manifestoEl.querySelectorAll('.manifesto-word'));
+  }
+
+  if (prefersReduced) return;
+
+  // 1) Initialize Lenis Smooth Momentum Scrolling
+  let lenis = null;
+  if (typeof window.Lenis !== 'undefined') {
+    lenis = new window.Lenis({
+      duration: 1.15,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      touchMultiplier: 1.15,
+    });
+  }
+
+  // Smooth anchor link gliding via Lenis
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener('click', (e) => {
+      const href = anchor.getAttribute('href');
+      if (!href || href === '#') return;
+      const target = document.querySelector(href);
+      if (!target) return;
+      e.preventDefault();
+      if (lenis) {
+        lenis.scrollTo(target, { offset: -72, duration: 1.15 });
+      } else {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // 2) Continuous Scroll-Scrubbed Transforms (60fps rAF)
+  const heroCard = document.getElementById('hero-showreel-card');
+  const manifestoSection = document.getElementById('manifesto');
+  const doodleImg = document.getElementById('doodle-portrait-img');
+  const depthHeadings = document.querySelectorAll('.depth-heading');
+
+  const clamp01 = (v) => Math.max(0, Math.min(1, v));
+
+  function updateScrollScrub() {
+    const vh = window.innerHeight || 800;
+
+    // Hero Showreel Card: scales smoothly 0.94 -> 1.0 with subtle radius ease & Y-parallax
+    if (heroCard) {
+      const rect = heroCard.getBoundingClientRect();
+      const scrollProgress = clamp01(-rect.top / Math.max(rect.height, 1));
+      const scaleProgress = clamp01((window.scrollY || 0) / 180);
+      const scale = 0.94 + scaleProgress * 0.06;
+      const yShift = scrollProgress * -18;
+      const radius = 28 - scaleProgress * 4;
+      heroCard.style.transform = `translate3d(0, ${yShift.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+      heroCard.style.borderRadius = `${radius.toFixed(1)}px`;
+    }
+
+    // Manifesto Word-by-Word Illumination
+    if (manifestoSection && manifestoWords.length) {
+      const mRect = manifestoSection.getBoundingClientRect();
+      const start = vh * 0.85;
+      const end = vh * 0.25;
+      const progress = clamp01((start - mRect.top) / (start - end));
+      const litIndex = Math.floor(progress * manifestoWords.length) - 1;
+      for (let i = 0; i < manifestoWords.length; i++) {
+        manifestoWords[i].classList.toggle('is-lit', i <= litIndex);
+      }
+    }
+
+    // Doodle Portrait opposing vertical parallax
+    if (doodleImg) {
+      const dRect = doodleImg.getBoundingClientRect();
+      if (dRect.bottom > 0 && dRect.top < vh) {
+        const norm = (dRect.top + dRect.height * 0.5) / vh - 0.5;
+        const yOffset = norm * -22;
+        doodleImg.style.transform = `translate3d(0, ${yOffset.toFixed(2)}px, 0) scale(1.06)`;
+      }
+    }
+
+    // Case Study Thumbnails subtle opposing vertical parallax
+    const caseImgs = document.querySelectorAll('.case-parallax-img');
+    caseImgs.forEach((img) => {
+      const cRect = img.getBoundingClientRect();
+      if (cRect.bottom > 0 && cRect.top < vh) {
+        const norm = (cRect.top + cRect.height * 0.5) / vh - 0.5;
+        const yOffset = norm * -14;
+        img.style.transform = `translate3d(0, ${yOffset.toFixed(2)}px, 0) scale(1.06)`;
+      }
+    });
+
+    // Depth Pacing on Section Headings
+    depthHeadings.forEach((heading) => {
+      const hRect = heading.getBoundingClientRect();
+      if (hRect.bottom > 0 && hRect.top < vh) {
+        const norm = (hRect.top / vh) - 0.5;
+        const yDrift = norm * 10;
+        heading.style.transform = `translate3d(0, ${yDrift.toFixed(2)}px, 0)`;
+      }
+    });
+  }
+
+  function raf(time) {
+    if (lenis) lenis.raf(time);
+    updateScrollScrub();
+    requestAnimationFrame(raf);
+  }
+  requestAnimationFrame(raf);
+}
+
+// ============================================================
 // BOOTSTRAP
 // ============================================================
+initFaqAccordion();
 initScrollReveals();
 initHeroInlineShowreel();
 if (!handlePortfolioHash(true)) {
-  renderWorks();
+  applyPortfolioFilter('All', false);
 }
+initAppleMotionEngine();
 
 // Fetch live Behance showcase items in the background without blocking FCP/LCP
 const scheduleIdle = window.requestIdleCallback || ((cb) => setTimeout(cb, 1200));

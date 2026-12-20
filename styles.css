@@ -1,16 +1,37 @@
-/* Editorial Bento & Liquid Glass Studio Styles */
+/* Editorial Bento & Liquid Glass Studio Styles — Apple Motion Engine */
+
+:root {
+  --apple-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
 
 html {
-  scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Hero Staggered Entrance (GPU-only transform; keeps opacity: 1 for instant LCP) */
+/* Lenis Recommended Base */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Hero Staggered Entrance (GPU-only transform; keeps opacity visible for instant LCP) */
 @keyframes heroReveal {
   from {
     opacity: 0.99;
-    transform: translateY(14px) scale(0.985);
+    transform: translateY(16px) scale(0.985);
   }
   to {
     opacity: 1;
@@ -19,16 +40,16 @@ html {
 }
 
 .hero-stagger {
-  animation: heroReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: heroReveal 0.75s var(--apple-ease) both;
   animation-delay: var(--stagger-delay, 0ms);
 }
 
-/* Scroll-Triggered Reveals (never stuck invisible if JS disabled or reduced-motion) */
+/* Scroll-Triggered Reveals */
 html.js-motion .reveal-on-scroll {
   opacity: 0;
-  transform: translateY(18px) scale(0.985);
-  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(20px) scale(0.985);
+  transition: opacity 0.75s var(--apple-ease),
+              transform 0.75s var(--apple-ease);
   transition-delay: var(--reveal-delay, 0ms);
 }
 
@@ -37,36 +58,130 @@ html.js-motion .reveal-on-scroll.is-revealed {
   transform: translateY(0) scale(1);
 }
 
+/* Manifesto Scroll-Scrubbed Word Reveal */
+.manifesto-word {
+  display: inline-block;
+  opacity: 0.22;
+  transition: opacity 0.22s var(--apple-ease);
+  will-change: opacity;
+}
+
+.manifesto-word.is-lit {
+  opacity: 1;
+}
+
 /* Bento Card & Case Study Lift Micro-Interaction */
 .bento-card,
 .work-card {
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-              border-color 0.3s ease;
+  transition: transform 0.45s var(--apple-ease),
+              box-shadow 0.45s var(--apple-ease),
+              border-color 0.35s ease;
   will-change: transform;
 }
 
 .bento-card:hover,
 .work-card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 16px 36px rgba(17, 24, 39, 0.08);
+  box-shadow: 0 18px 40px rgba(17, 24, 39, 0.08);
   border-color: rgba(17, 24, 39, 0.16);
+}
+
+/* Tactile / Magnetic Press */
+.tactile-btn {
+  transition: transform 0.28s var(--apple-ease),
+              background-color 0.25s ease,
+              color 0.25s ease,
+              border-color 0.25s ease;
+}
+
+.tactile-btn:active {
+  transform: scale(0.97);
 }
 
 /* Arrow Icon Nudge */
 .arrow-icon {
   display: inline-block;
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.32s var(--apple-ease);
 }
 
 .arrow-nudge:hover .arrow-icon {
   transform: translateX(4px);
 }
 
+/* Sliding Filter Pill Indicator */
+#works-filter {
+  position: relative;
+}
+
+#filter-pill-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 9999px;
+  background-color: #111827;
+  pointer-events: none;
+  z-index: 0;
+  transition: transform 0.42s var(--apple-ease),
+              width 0.42s var(--apple-ease),
+              height 0.42s var(--apple-ease);
+  will-change: transform, width, height;
+}
+
+.filter-pill {
+  position: relative;
+  z-index: 1;
+  transition: color 0.3s var(--apple-ease),
+              border-color 0.3s var(--apple-ease),
+              transform 0.2s var(--apple-ease);
+}
+
+/* Fluid FAQ Accordion (CSS Grid Row Interpolation) */
+.faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0.4;
+  transition: grid-template-rows 0.42s var(--apple-ease),
+              opacity 0.36s var(--apple-ease);
+}
+
+.faq-item.is-open .faq-panel {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.faq-panel-inner {
+  overflow: hidden;
+}
+
+.faq-chevron {
+  transition: transform 0.4s var(--apple-ease);
+}
+
+.faq-item.is-open .faq-chevron {
+  transform: rotate(180deg);
+}
+
+/* Staggered Work Card Reflow */
+@keyframes cardReflowIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.work-card-enter {
+  animation: cardReflowIn 0.5s var(--apple-ease) both;
+  animation-delay: var(--card-delay, 0ms);
+}
+
 /* Video Modal Transition */
 #video-modal.is-open {
   display: flex;
-  animation: modalFadeIn 0.2s ease forwards;
+  animation: modalFadeIn 0.24s var(--apple-ease) forwards;
 }
 
 @keyframes modalFadeIn {
@@ -89,10 +204,8 @@ html.js-motion .reveal-on-scroll.is-revealed {
 
 /* Respect Reduced Motion Preferences */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   .hero-stagger,
+  .work-card-enter,
   #video-modal.is-open {
     animation: none !important;
   }
@@ -101,14 +214,23 @@ html.js-motion .reveal-on-scroll.is-revealed {
     transform: none !important;
     transition: none !important;
   }
+  .manifesto-word {
+    opacity: 1 !important;
+    transition: none !important;
+  }
   .bento-card,
   .work-card,
-  .arrow-icon {
+  .arrow-icon,
+  .tactile-btn,
+  .faq-panel,
+  .faq-chevron,
+  #filter-pill-indicator {
     transition: none !important;
   }
   .bento-card:hover,
   .work-card:hover,
-  .arrow-nudge:hover .arrow-icon {
+  .arrow-nudge:hover .arrow-icon,
+  .tactile-btn:active {
     transform: none !important;
   }
 }
