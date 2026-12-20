@@ -319,7 +319,7 @@ export default function App() {
             transition={{ duration: 0.6, delay: 0.12, ease: APPLE_EASE }}
             className="mt-3.5 max-w-3xl text-base sm:text-lg font-normal text-[#4B5563] leading-[1.6]"
           >
-            Based in Jakarta. I edit commercial, event, and short-form videos, and build AI video and motion graphics for brands and creators.
+            Based in South Tangerang with 4+ years of experience crafting commercial videos, UGC-style ads, event recaps, and short-form content for brands and creators.
           </motion.p>
         </section>
 

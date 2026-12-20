@@ -10,7 +10,10 @@ interface CaseCardProps {
 
 export const CaseCard: React.FC<CaseCardProps> = ({ work, index, onOpenModal }) => {
   const cardRef = useRef<HTMLDivElement>(null);
+  const touchVideoRef = useRef<HTMLVideoElement>(null);
   const [hovered, setHovered] = useState(false);
+  const [touchPlaying, setTouchPlaying] = useState(false);
+  const [touchMounted, setTouchMounted] = useState(false);
   const [spot, setSpot] = useState({ x: -999, y: -999, active: false });
 
   const { scrollYProgress } = useScroll({
@@ -22,10 +25,34 @@ export const CaseCard: React.FC<CaseCardProps> = ({ work, index, onOpenModal }) 
   const isExternal = Boolean(work.externalUrl);
   const hasVideo = Boolean(work.videoUrl);
 
+  const isTouchDevice = () =>
+    typeof window !== 'undefined' && window.matchMedia('(hover: none)').matches;
+
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.pointerType !== 'mouse' || !cardRef.current) return;
     const rect = cardRef.current.getBoundingClientRect();
     setSpot({ x: e.clientX - rect.left, y: e.clientY - rect.top, active: true });
+  };
+
+  const handleThumbnailClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!hasVideo || !isTouchDevice()) return;
+    e.stopPropagation();
+
+    if (!touchMounted) {
+      setTouchMounted(true);
+      setTouchPlaying(true);
+      return;
+    }
+
+    const vid = touchVideoRef.current;
+    if (!vid) return;
+    if (vid.paused) {
+      vid.play().catch(() => {});
+      setTouchPlaying(true);
+    } else {
+      vid.pause();
+      setTouchPlaying(false);
+    }
   };
 
   const inner = (
@@ -40,7 +67,10 @@ export const CaseCard: React.FC<CaseCardProps> = ({ work, index, onOpenModal }) 
         }}
       />
 
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#111827]">
+      <div
+        onClick={handleThumbnailClick}
+        className="relative aspect-[16/10] w-full overflow-hidden bg-[#111827]"
+      >
         <motion.img
           src={work.thumbnail}
           alt={work.title}
@@ -52,8 +82,9 @@ export const CaseCard: React.FC<CaseCardProps> = ({ work, index, onOpenModal }) 
           className="w-full h-full object-cover scale-[1.06] group-hover:scale-[1.1] transition-transform duration-500 ease-out will-change-transform"
         />
 
-        {hasVideo && hovered && (
+        {hasVideo && (hovered || touchMounted) && (
           <video
+            ref={touchVideoRef}
             src={work.videoUrl}
             autoPlay
             muted
@@ -71,7 +102,10 @@ export const CaseCard: React.FC<CaseCardProps> = ({ work, index, onOpenModal }) 
 
         {hasVideo && (
           <span className="absolute bottom-3 right-3 z-10 rounded-full bg-black/55 backdrop-blur-md text-white text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 border border-white/15">
-            Hover Preview
+            <span className="hidden [@media(hover:hover)]:inline">Hover Preview</span>
+            <span className="hidden [@media(hover:none)]:inline">
+              {touchPlaying ? 'Tap to Pause' : 'Tap to Preview'}
+            </span>
           </span>
         )}
       </div>
@@ -89,7 +123,7 @@ export const CaseCard: React.FC<CaseCardProps> = ({ work, index, onOpenModal }) 
             {work.tools.map((tool) => (
               <span
                 key={tool}
-                className="rounded-full bg-[#F5F5F7] border border-black/[0.06] text-[#374151] text-[11px] font-medium px-2.5 py-0.5"
+                className="rounded-full bg-[#F5F5F7] border border-black/[0.06] text-[#374151] text-xs font-medium px-3 py-1"
               >
                 {tool}
               </span>
@@ -146,10 +180,12 @@ export const CaseCard: React.FC<CaseCardProps> = ({ work, index, onOpenModal }) 
       whileHover={{ y: -3 }}
       onPointerMove={handlePointerMove}
       onPointerLeave={() => {
-        setHovered(false);
+        if (!isTouchDevice()) setHovered(false);
         setSpot((p) => ({ ...p, active: false }));
       }}
-      onMouseEnter={() => setHovered(true)}
+      onMouseEnter={() => {
+        if (!isTouchDevice()) setHovered(true);
+      }}
       onClick={() => hasVideo && onOpenModal(work)}
       onKeyDown={(e) => {
         if ((e.key === 'Enter' || e.key === ' ') && hasVideo) {
