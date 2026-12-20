@@ -17,6 +17,7 @@ import {
   CURATED_WORKS,
   CaseStudy,
   Category,
+  EXPERIENCE_ITEMS,
   FAQ_ITEMS,
   FILTER_TO_HASH,
   HASH_TO_FILTER,
@@ -30,10 +31,12 @@ import { VideoModal } from './components/VideoModal';
 
 const WORKS_PAGE_SIZE = 6;
 const APPLE_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
+const NAV_SECTIONS = ['manifesto', 'work', 'experience', 'contact'] as const;
 
 export default function App() {
   const lenisRef = useRef<Lenis | null>(null);
   const heroSectionRef = useRef<HTMLElement>(null);
+  const doodleRef = useRef<HTMLDivElement>(null);
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [inlineShowreelActive, setInlineShowreelActive] = useState(false);
@@ -44,18 +47,23 @@ export default function App() {
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
   const [copiedEmail, setCopiedEmail] = useState(false);
 
-  // Brief form state
   const [briefName, setBriefName] = useState('');
   const [briefEmail, setBriefEmail] = useState('');
   const [selectedBudget, setSelectedBudget] = useState(BUDGET_OPTIONS[0]);
   const [briefDesc, setBriefDesc] = useState('');
 
-  // Hero Showreel Scroll-Linked Physics (0.94 -> 1.0)
+  // Scroll-Linked Physics: Hero Showreel scale (0.94 -> 1.0) & Doodle Portrait Parallax
   const { scrollYProgress: heroScrollProgress } = useScroll({
     target: heroSectionRef,
     offset: ['start 0.9', 'start 0.15'],
   });
   const showreelScale = useTransform(heroScrollProgress, [0, 1], [0.94, 1]);
+
+  const { scrollYProgress: doodleScroll } = useScroll({
+    target: doodleRef,
+    offset: ['start end', 'end start'],
+  });
+  const doodleY = useTransform(doodleScroll, [0, 1], [-10, 10]);
 
   // Lenis Smooth Momentum Scrolling
   useEffect(() => {
@@ -95,7 +103,7 @@ export default function App() {
     }
   };
 
-  // Handle URL hash auto-apply (#all, #ads, #events, #ai-video, #retention)
+  // URL hash auto-apply (#all, #ads, #events, #ai-video, #retention)
   useEffect(() => {
     const applyHash = (shouldScroll: boolean) => {
       const hash = window.location.hash.toLowerCase();
@@ -141,9 +149,7 @@ export default function App() {
     setActiveCategory(category);
     setVisibleCount(WORKS_PAGE_SIZE);
     const hash = FILTER_TO_HASH[category];
-    if (hash) {
-      history.replaceState(null, '', hash);
-    }
+    if (hash) history.replaceState(null, '', hash);
   };
 
   const filteredWorks =
@@ -173,14 +179,14 @@ export default function App() {
   const openShowreelModal = () => {
     setModalWork({
       id: 'official-showreel',
-      title: 'Achmad Rizky — Official Showreel',
-      category: 'Commercial',
-      role: 'Commercial, Retention & AI Motion',
+      title: 'Achmad Rizky — Event & After-Movie Showreel',
+      category: 'Event Recap',
+      role: 'Video Editor, AI Video & Motion Graphics',
       deliverables: '16:9 Showreel',
       tools: ['Premiere Pro', 'After Effects', 'DaVinci Resolve', 'Remotion'],
       ratio: '16:9',
-      thumbnail: '/assets/showreel-poster.webp',
-      videoUrl: '/assets/showreel.mp4',
+      thumbnail: '/assets/preview-event.webp',
+      videoUrl: '/assets/preview-event.mp4',
     });
   };
 
@@ -207,7 +213,7 @@ export default function App() {
           </div>
 
           <nav aria-label="Primary Navigation" className="hidden md:flex items-center gap-6 text-xs font-semibold tracking-[-0.01em] text-[#4B5563]">
-            {(['manifesto', 'work', 'services', 'contact'] as const).map((sec, i) => (
+            {NAV_SECTIONS.map((sec, i) => (
               <React.Fragment key={sec}>
                 {i > 0 && <span className="text-black/20" aria-hidden="true">·</span>}
                 <a
@@ -269,7 +275,7 @@ export default function App() {
                 <span className="w-2 h-2 rounded-full bg-emerald-500" aria-hidden="true" />
                 Open for freelance
               </div>
-              {(['manifesto', 'work', 'services', 'contact'] as const).map((sec) => (
+              {NAV_SECTIONS.map((sec) => (
                 <a
                   key={sec}
                   href={`#${sec}`}
@@ -288,7 +294,7 @@ export default function App() {
       </header>
 
       <main id="top" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-16 space-y-6">
-        {/* 01 / 06 HERO BENTO */}
+        {/* 01 / 06 HERO COPY */}
         <section className="pt-2 pb-1">
           <motion.span
             initial={{ opacity: 0, y: 12 }}
@@ -302,34 +308,59 @@ export default function App() {
             initial={{ opacity: 0.99, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.05, ease: APPLE_EASE }}
-            className="font-extrabold text-4xl sm:text-6xl lg:text-[66px] leading-[0.98] tracking-[-0.035em] text-[#111827] max-w-4xl"
+            className="font-extrabold text-4xl sm:text-6xl lg:text-[62px] leading-[0.98] tracking-[-0.035em] text-[#111827] max-w-4xl"
           >
-            Video Editor &amp; Motion Creator.
+            Video Editor, AI Video &amp; Motion Graphics.
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.12, ease: APPLE_EASE }}
-            className="mt-3.5 max-w-2xl text-base sm:text-lg font-normal text-[#4B5563] leading-[1.6]"
+            className="mt-3.5 max-w-3xl text-base sm:text-lg font-normal text-[#4B5563] leading-[1.6]"
           >
-            Based in Jakarta. Crafting commercial, event, and short-form edits for brands and creators.
+            4+ years of experience based in South Tangerang, Indonesia. Crafting commercial videos, UGC-style ads, event recaps, and short-form content for brands and creators.
           </motion.p>
         </section>
 
+        {/* HERO BENTO GRID: DOODLE PORTRAIT (LEFT) + 16:9 SHOWREEL (CENTER) + WORKED WITH 8 LOGOS (RIGHT) */}
         <section
-          id="about"
           ref={heroSectionRef}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch scroll-mt-20"
+          className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch"
         >
-          {/* Left Bento Card: 16:9 Interactive Showreel with Scroll Scale */}
+          {/* Left Card: Doodle Portrait */}
+          <motion.figure
+            ref={doodleRef}
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.08, ease: APPLE_EASE }}
+            whileHover={{ y: -3 }}
+            className="lg:col-span-3 rounded-3xl bg-white/75 backdrop-blur-xl border border-black/[0.08] p-3 shadow-[0_8px_30px_rgba(0,0,0,0.03)] hover:shadow-[0_18px_40px_rgba(17,24,39,0.08)] transition-shadow duration-300 flex flex-col justify-between overflow-hidden"
+          >
+            <div className="relative aspect-[3/4] lg:aspect-auto lg:flex-1 w-full rounded-2xl overflow-hidden bg-[#111827]">
+              <motion.img
+                src="/assets/about-doodle.jpg"
+                alt="Achmad Rizky — South Tangerang, ID"
+                width={600}
+                height={800}
+                decoding="async"
+                style={{ y: doodleY }}
+                className="w-full h-full object-cover object-top scale-[1.06] hover:scale-[1.09] transition-transform duration-500 will-change-transform"
+              />
+            </div>
+            <figcaption className="px-1.5 pt-2.5 pb-1 text-xs font-medium text-[#4B5563]">
+              Achmad Rizky — South Tangerang, ID
+            </figcaption>
+          </motion.figure>
+
+          {/* Center Card: 16:9 Interactive Showreel */}
           <motion.div
             style={{ scale: showreelScale }}
             whileHover={{ y: -3 }}
             transition={{ duration: 0.35, ease: APPLE_EASE }}
-            className="lg:col-span-8 relative aspect-video rounded-3xl overflow-hidden bg-[#0A1128] border border-black/[0.08] shadow-[0_12px_36px_rgba(17,24,39,0.08)] group will-change-transform"
+            className="lg:col-span-5 relative aspect-video lg:aspect-auto lg:min-h-[340px] rounded-3xl overflow-hidden bg-[#0A1128] border border-black/[0.08] shadow-[0_12px_36px_rgba(17,24,39,0.08)] group will-change-transform"
           >
             <img
-              src="/assets/showreel-poster.webp"
+              src="/assets/preview-event.webp"
               alt="Achmad Rizky Showreel"
               width={960}
               height={540}
@@ -338,7 +369,7 @@ export default function App() {
             />
             {inlineShowreelActive && (
               <video
-                src="/assets/showreel.mp4"
+                src="/assets/preview-event.mp4"
                 autoPlay
                 muted
                 loop
@@ -347,10 +378,10 @@ export default function App() {
               />
             )}
 
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-black/30" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-black/30" />
 
             <div className="pointer-events-none absolute top-4 left-4 right-4 flex items-center justify-between gap-2 z-10">
-              <span className="inline-flex items-center gap-2 rounded-full bg-white/15 backdrop-blur-md border border-white/25 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-white">
+              <span className="inline-flex items-center gap-2 rounded-full bg-white/15 backdrop-blur-md border border-white/25 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-white">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#CCFF00]" />
                 Showreel · 16:9
               </span>
@@ -363,18 +394,15 @@ export default function App() {
                 whileTap={{ scale: 0.95 }}
                 onClick={() => setInlineShowreelActive(true)}
                 aria-label="Play inline showreel preview"
-                className="absolute inset-0 m-auto w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-xl border border-white/40 text-white flex items-center justify-center shadow-2xl z-10"
+                className="absolute inset-0 m-auto w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-xl border border-white/40 text-white flex items-center justify-center shadow-2xl z-10"
               >
-                <svg className="w-7 h-7 sm:w-8 sm:h-8 translate-x-0.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <svg className="w-6 h-6 sm:w-7 sm:h-7 translate-x-0.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M8 5v14l11-7z" />
                 </svg>
               </motion.button>
             )}
 
             <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-3 z-10">
-              <div className="hidden sm:block text-xs font-normal text-white/85">
-                Click to preview or open full screen with audio
-              </div>
               <motion.button
                 type="button"
                 whileTap={{ scale: 0.97 }}
@@ -387,7 +415,7 @@ export default function App() {
             </div>
           </motion.div>
 
-          {/* Right Bento Card: WORKED WITH (Full-Color Client Logos) */}
+          {/* Right Card: WORKED WITH (8 Full-Color Client Logos) */}
           <SpotlightCard
             delay={0.14}
             className="lg:col-span-4 rounded-3xl bg-white/75 backdrop-blur-xl border border-black/[0.08] p-6 sm:p-7 shadow-[0_8px_30px_rgba(0,0,0,0.03)]"
@@ -396,7 +424,7 @@ export default function App() {
               <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#4B5563]">
                 WORKED WITH
               </span>
-              <div className="mt-5 grid grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-6 items-center justify-items-center">
+              <div className="mt-5 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 gap-x-4 gap-y-5 items-center justify-items-center">
                 {CLIENT_LOGOS.map((logo) => (
                   <img
                     key={logo.alt}
@@ -410,9 +438,9 @@ export default function App() {
               </div>
             </div>
 
-            <div className="pt-5 border-t border-black/[0.07] space-y-4">
+            <div className="pt-5 border-t border-black/[0.07] space-y-3">
               <p className="text-sm font-normal text-[#4B5563] leading-[1.6]">
-                Full-time editor at Flimgroup. Available for select commercial &amp; freelance projects.
+                4+ yrs editing · Currently at Flimgroup &amp; Djarum (KOL).
               </p>
               <motion.a
                 href={BEHANCE_PROFILE_URL}
@@ -421,17 +449,17 @@ export default function App() {
                 whileTap={{ scale: 0.97 }}
                 className="arrow-nudge inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-[#1A4BFF] hover:text-[#111827] transition-colors"
               >
-                <span>Behance Portfolio</span>
+                <span>BEHANCE PORTFOLIO</span>
                 <span className="arrow-icon" aria-hidden="true">↗</span>
               </motion.a>
             </div>
           </SpotlightCard>
         </section>
 
-        {/* 02 / 06 MANIFESTO + DOODLE PORTRAIT */}
+        {/* 02 / 06 MANIFESTO */}
         <ManifestoSection />
 
-        {/* 03 / 06 SERVICES, PIPELINE & TOOLKIT */}
+        {/* 03 / 06 SERVICES, PIPELINE & TOOLKIT (3-COLUMN BENTO ROW) */}
         <section id="services" className="grid grid-cols-1 lg:grid-cols-12 gap-5 scroll-mt-20">
           {/* Column 1: What I Shape */}
           <SpotlightCard
@@ -448,10 +476,10 @@ export default function App() {
 
               <ul className="mt-5 space-y-2.5">
                 {[
-                  ['Commercial Editing', '16:9 Master + 9:16 Social Cutdowns · 3–5 Days'],
-                  ['Event & After-Movie', 'Highlight Aftermovie + Same-Day Reels · 2–4 Days'],
-                  ['AI Video & Avatar', 'AI Commercial Spot + Lip-Sync Avatar · 5–7 Days'],
-                  ['Programmatic Motion', 'Kinetic Templates + 60fps Renders · 3–6 Days'],
+                  ['Commercial & UGC-Style Ads', 'High-converting brand & paid social spots'],
+                  ['Event & After-Movies', 'Multi-city recaps & same-day social cuts'],
+                  ['AI Video & Lip-Sync Avatars', 'Generative look-dev & multilingual avatars'],
+                  ['Programmatic Motion', 'Code-driven templates (Remotion / HyperFrames)'],
                 ].map(([title, desc]) => (
                   <li key={title} className="p-3.5 rounded-2xl bg-[#F5F5F7]/85 border border-black/[0.05]">
                     <div className="font-semibold text-sm tracking-[-0.01em] text-[#111827]">{title}</div>
@@ -460,6 +488,10 @@ export default function App() {
                 ))}
               </ul>
             </div>
+
+            <p className="mt-5 text-xs font-normal text-[#4B5563] leading-[1.5]">
+              Typical short-form turnaround: 2–3 days, delivered in 16:9 &amp; 9:16.
+            </p>
           </SpotlightCard>
 
           {/* Column 2: Pipeline */}
@@ -476,10 +508,10 @@ export default function App() {
 
               <div className="mt-5 grid grid-cols-2 gap-3">
                 {[
-                  ['01', 'Shoot & Color', 'Sony a7 IV S-Log3 & DaVinci grade.', false],
+                  ['01', 'Brief & Assets', 'Goals, references & raw clip intake.', false],
                   ['02', 'Edit & Pacing', 'Story rhythm & retention structure.', false],
-                  ['03', 'Motion & AI', 'After Effects, Remotion & AI Studio.', false],
-                  ['04', 'Final Export', '16:9 & 9:16 platform-ready masters.', true],
+                  ['03', 'Motion & AI', 'After Effects, Remotion & AI tools.', false],
+                  ['04', 'Color & Sound', 'Final grade, mix & master exports.', true],
                 ].map(([num, title, desc, isFinal]) => (
                   <div key={String(num)} className="rounded-2xl bg-[#F5F5F7]/90 border border-black/[0.05] p-3.5">
                     <span className={`text-[11px] font-semibold uppercase tracking-[0.08em] ${isFinal ? 'text-emerald-700' : 'text-[#1A4BFF]'}`}>
@@ -493,11 +525,11 @@ export default function App() {
             </div>
 
             <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#4B5563]">
-              01 Shoot &amp; Color → 02 Edit &amp; Pacing → 03 Motion &amp; AI → 04 Final Export
+              01 Brief &amp; Assets → 02 Edit &amp; Pacing → 03 Motion &amp; AI → 04 Color &amp; Sound
             </p>
           </SpotlightCard>
 
-          {/* Column 3: Toolkit */}
+          {/* Column 3: Toolkit & AI Stack */}
           <SpotlightCard
             delay={0.16}
             className="lg:col-span-4 rounded-3xl bg-white/75 backdrop-blur-xl border border-black/[0.08] p-6 sm:p-7 shadow-[0_8px_30px_rgba(0,0,0,0.03)]"
@@ -505,63 +537,74 @@ export default function App() {
             <div>
               <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#4B5563]">Stack</span>
               <h2 className="mt-1.5 font-semibold text-xl sm:text-2xl tracking-[-0.01em] text-[#111827]">
-                Toolkit
+                Toolkit &amp; AI Stack
               </h2>
 
-              <div className="mt-5 grid grid-cols-2 gap-2.5">
-                <div className="flex items-center gap-2.5 p-3 rounded-2xl bg-[#F5F5F7]/90 border border-black/[0.05]" title="Adobe Premiere Pro">
-                  <div className="w-9 h-9 rounded-xl bg-[#00005B] border border-[#9999FF]/50 flex items-center justify-center font-extrabold text-xs text-[#9999FF] shrink-0">Pr</div>
-                  <span className="text-xs font-semibold tracking-[-0.01em] text-[#111827]">Premiere Pro</span>
-                </div>
-
-                <div className="flex items-center gap-2.5 p-3 rounded-2xl bg-[#F5F5F7]/90 border border-black/[0.05]" title="DaVinci Resolve">
-                  <div className="w-9 h-9 rounded-xl bg-[#121622] flex items-center justify-center shrink-0">
-                    <svg className="w-5 h-5" viewBox="0 0 24 24" aria-hidden="true">
-                      <circle cx="12" cy="7.5" r="3.5" fill="#FF4D4D" />
-                      <circle cx="8" cy="15" r="3.5" fill="#2EE59D" />
-                      <circle cx="16" cy="15" r="3.5" fill="#3898FF" />
-                    </svg>
+              <div className="mt-5 grid grid-cols-2 gap-2">
+                {[
+                  { label: 'Premiere Pro', badge: 'Pr', bg: 'bg-[#00005B] border border-[#9999FF]/50 text-[#9999FF]' },
+                  { label: 'After Effects', badge: 'Ae', bg: 'bg-[#00005B] border border-[#D291FF]/50 text-[#D291FF]' },
+                  { label: 'DaVinci Resolve', badge: 'DR', bg: 'bg-[#121622] text-[#3898FF]' },
+                  { label: 'CapCut', badge: 'CC', bg: 'bg-[#111827] text-white' },
+                  { label: 'Remotion', badge: '▶', bg: 'bg-[#0B1020] text-[#0B84F3]' },
+                  { label: 'HyperFrames', badge: 'HF', bg: 'bg-[#0A1128] text-[#CCFF00]' },
+                  { label: 'Photoshop', badge: 'Ps', bg: 'bg-[#001E36] border border-[#31A8FF]/50 text-[#31A8FF]' },
+                  { label: 'Claude', badge: 'C', bg: 'bg-[#D97757] text-white' },
+                  { label: 'Gemini', badge: '✦', bg: 'bg-gradient-to-br from-[#1A4BFF] to-[#06B6D4] text-white' },
+                  { label: 'Antigravity', badge: 'AG', bg: 'bg-[#111827] text-[#CCFF00]' },
+                ].map((tool) => (
+                  <div
+                    key={tool.label}
+                    className="flex items-center gap-2 p-2.5 rounded-xl bg-[#F5F5F7]/90 border border-black/[0.05]"
+                  >
+                    <div className={`w-7 h-7 rounded-lg flex items-center justify-center font-extrabold text-[11px] shrink-0 ${tool.bg}`}>
+                      {tool.badge}
+                    </div>
+                    <span className="text-xs font-semibold tracking-[-0.01em] text-[#111827] truncate">
+                      {tool.label}
+                    </span>
                   </div>
-                  <span className="text-xs font-semibold tracking-[-0.01em] text-[#111827]">DaVinci Resolve</span>
-                </div>
-
-                <div className="flex items-center gap-2.5 p-3 rounded-2xl bg-[#F5F5F7]/90 border border-black/[0.05]" title="CapCut">
-                  <div className="w-9 h-9 rounded-xl bg-[#111827] flex items-center justify-center text-white shrink-0">
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M4 7l8 5-8 5V7zm16 0l-8 5 8 5V7z" />
-                    </svg>
-                  </div>
-                  <span className="text-xs font-semibold tracking-[-0.01em] text-[#111827]">CapCut</span>
-                </div>
-
-                <div className="flex items-center gap-2.5 p-3 rounded-2xl bg-[#F5F5F7]/90 border border-black/[0.05]" title="Remotion">
-                  <div className="w-9 h-9 rounded-xl bg-[#0B1020] flex items-center justify-center text-[#0B84F3] shrink-0">
-                    <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M8 5.14v14l11-7-11-7z" />
-                    </svg>
-                  </div>
-                  <span className="text-xs font-semibold tracking-[-0.01em] text-[#111827]">Remotion</span>
-                </div>
-
-                <div className="flex items-center gap-2.5 p-3 rounded-2xl bg-[#F5F5F7]/90 border border-black/[0.05]" title="HyperFrames">
-                  <div className="w-9 h-9 rounded-xl bg-[#0A1128] flex flex-col items-start justify-center gap-1 px-2 shrink-0">
-                    <span className="w-4 h-0.5 rounded-full bg-[#CCFF00]" />
-                    <span className="w-5 h-0.5 rounded-full bg-[#F45D3D]" />
-                    <span className="w-3 h-0.5 rounded-full bg-white" />
-                  </div>
-                  <span className="text-xs font-semibold tracking-[-0.01em] text-[#111827]">HyperFrames</span>
-                </div>
-
-                <div className="flex items-center gap-2.5 p-3 rounded-2xl bg-[#F5F5F7]/90 border border-black/[0.05]" title="Adobe After Effects">
-                  <div className="w-9 h-9 rounded-xl bg-[#00005B] border border-[#D291FF]/50 flex items-center justify-center font-extrabold text-xs text-[#D291FF] shrink-0">Ae</div>
-                  <span className="text-xs font-semibold tracking-[-0.01em] text-[#111827]">After Effects</span>
-                </div>
+                ))}
               </div>
             </div>
+          </SpotlightCard>
+        </section>
 
-            <p className="mt-5 text-xs font-normal text-[#4B5563] leading-[1.6]">
-              Built for speed, delivered in high-spec formats.
-            </p>
+        {/* EXPERIENCE BENTO (ALIGNED WITH CV) */}
+        <section id="experience" className="pt-2 scroll-mt-20">
+          <SpotlightCard className="rounded-3xl bg-white/75 backdrop-blur-xl border border-black/[0.08] p-6 sm:p-8 shadow-[0_8px_30px_rgba(0,0,0,0.03)]">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+              <div>
+                <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#1A4BFF]">
+                  Experience
+                </span>
+                <h2 className="mt-1 font-bold text-2xl sm:text-3xl tracking-[-0.02em] text-[#111827]">
+                  Career Timeline
+                </h2>
+              </div>
+              <p className="text-xs font-normal text-[#4B5563]">
+                4+ years across agencies, FMCG brands &amp; government media.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {EXPERIENCE_ITEMS.map((exp) => (
+                <div
+                  key={exp.company}
+                  className="rounded-2xl bg-[#F5F5F7]/90 border border-black/[0.05] p-4 flex flex-col justify-between gap-3"
+                >
+                  <div>
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#1A4BFF]">
+                      {exp.period}
+                    </span>
+                    <h3 className="mt-1 font-bold text-base tracking-[-0.01em] text-[#111827]">
+                      {exp.company}
+                    </h3>
+                  </div>
+                  <p className="text-xs font-medium text-[#4B5563]">{exp.role}</p>
+                </div>
+              ))}
+            </div>
           </SpotlightCard>
         </section>
 
@@ -577,7 +620,6 @@ export default function App() {
               </h2>
             </div>
 
-            {/* Shared-Element layoutId Spring Sliding Filter Pill */}
             <div
               className="flex flex-wrap gap-1.5 p-1 rounded-full bg-white/70 backdrop-blur-md border border-black/[0.06]"
               role="group"
@@ -645,7 +687,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* 05 / 06 QUICK FAQ BENTO CARD (AnimatePresence Spring Accordion) */}
+        {/* 05 / 06 QUICK FAQ BENTO CARD */}
         <section id="faq" className="pt-4 scroll-mt-20">
           <SpotlightCard className="rounded-3xl bg-white/75 backdrop-blur-xl border border-black/[0.08] p-6 sm:p-8 shadow-[0_8px_30px_rgba(0,0,0,0.03)]">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
@@ -855,7 +897,7 @@ export default function App() {
       </main>
 
       <footer className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 border-t border-black/[0.07] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-semibold uppercase tracking-[0.08em] text-[#4B5563]">
-        <p>&copy; 2026 Achmad Rizky. Jakarta, Indonesia.</p>
+        <p>&copy; 2026 Achmad Rizky. South Tangerang, Indonesia.</p>
         <div className="flex flex-wrap items-center gap-6">
           <a href={BEHANCE_PROFILE_URL} target="_blank" rel="noopener noreferrer" className="hover:text-[#111827] transition-colors">
             Behance

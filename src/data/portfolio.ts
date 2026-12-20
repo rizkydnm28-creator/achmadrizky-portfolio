@@ -52,6 +52,31 @@ export const CLIENT_LOGOS = [
   { src: '/logos/persija.png', alt: 'Persija Jakarta', tall: true },
   { src: '/logos/garudamiles.svg', alt: 'GarudaMiles', tall: false },
   { src: '/logos/roseallday.png', alt: 'Rosé All Day Cosmetics', tall: false },
+  { src: '/logos/pln.svg', alt: 'PLN', tall: true },
+  { src: '/logos/cariva.svg', alt: 'CARIVA', tall: false },
+];
+
+export const EXPERIENCE_ITEMS = [
+  {
+    company: 'Djarum',
+    role: 'Social Media Specialist (KOL Content)',
+    period: '2026 – Present',
+  },
+  {
+    company: 'Flimgroup (Flimty)',
+    role: 'Video Editor',
+    period: '2024 – Present',
+  },
+  {
+    company: 'Ant Tour and Travel',
+    role: 'Video Editor',
+    period: '2022 – 2023',
+  },
+  {
+    company: 'Kementerian Pariwisata',
+    role: 'Video Editor',
+    period: '2018 – 2019',
+  },
 ];
 
 export const CURATED_WORKS: CaseStudy[] = [
@@ -81,9 +106,9 @@ export const CURATED_WORKS: CaseStudy[] = [
     id: 'gens-djarum-2026',
     title: 'Gens Djarum 2026 Multi-City Recap',
     category: 'Event Recap',
-    role: 'Videography & Lead Edit',
+    role: 'Event Recap • Lead Editor',
     deliverables: 'Landscape Aftermovie + Same-Day Reels',
-    tools: ['Sony a7 IV', 'S-Log3', 'Premiere Pro'],
+    tools: ['Premiere Pro', 'DaVinci Resolve', 'After Effects'],
     ratio: '16:9',
     thumbnail: '/assets/preview-event.webp',
     videoUrl: '/assets/preview-event.mp4',
@@ -134,7 +159,7 @@ export const FAQ_ITEMS = [
   },
   {
     q: 'How do you handle raw footage?',
-    a: 'Send raw clips via Google Drive or Frame.io. Need production too? On-location Sony a7 IV shoots are available in Jakarta.',
+    a: 'Send raw clips via Google Drive or Frame.io with your brief and references—ready for offline edit, motion polish, and color grade.',
   },
   {
     q: 'What is the typical turnaround?',
