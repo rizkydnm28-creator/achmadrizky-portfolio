@@ -115,7 +115,7 @@ export const CURATED_WORKS: CaseStudy[] = [
     tools: ['Premiere Pro', 'Sound Design'],
     ratio: '16:9',
     thumbnail: '/assets/case-event-2.webp',
-    videoUrl: '/assets/showreel.mp4',
+    videoUrl: '/assets/preview-event.mp4',
   },
   {
     id: 'gens-djarum-2026',
