@@ -9,7 +9,6 @@ import {
 import Lenis from 'lenis';
 import {
   BEHANCE_PROFILE_URL,
-  BEHANCE_RSS_ENDPOINT,
   BUDGET_OPTIONS,
   CATEGORIES,
   CLIENT_LOGOS,
@@ -23,7 +22,6 @@ import {
   HASH_TO_FILTER,
   TOOLKIT_ITEMS,
   WHATSAPP_NUMBER,
-  mapBehanceItem,
 } from './data/portfolio';
 import { SpotlightCard } from './components/SpotlightCard';
 import { ManifestoSection } from './components/ManifestoSection';
@@ -41,7 +39,7 @@ export default function App() {
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [inlineShowreelActive, setInlineShowreelActive] = useState(false);
-  const [works, setWorks] = useState<CaseStudy[]>(CURATED_WORKS);
+  const [works] = useState<CaseStudy[]>(CURATED_WORKS);
   const [activeCategory, setActiveCategory] = useState<Category>('All');
   const [visibleCount, setVisibleCount] = useState(WORKS_PAGE_SIZE);
   const [modalWork, setModalWork] = useState<CaseStudy | null>(null);
@@ -120,30 +118,6 @@ export default function App() {
     const onHashChange = () => applyHash(true);
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
-  }, []);
-
-  // Fetch live Behance additions in background
-  useEffect(() => {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 5000);
-    fetch(BEHANCE_RSS_ENDPOINT, { signal: controller.signal })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data) => {
-        if (!data || data.status !== 'ok' || !Array.isArray(data.items)) return;
-        const existingTitles = new Set(CURATED_WORKS.map((w) => w.title.toLowerCase()));
-        const extras = data.items
-          .map(mapBehanceItem)
-          .filter((item: CaseStudy) => !existingTitles.has(item.title.toLowerCase()));
-        if (extras.length > 0) {
-          setWorks([...CURATED_WORKS, ...extras]);
-        }
-      })
-      .catch(() => {})
-      .finally(() => clearTimeout(timer));
-    return () => {
-      clearTimeout(timer);
-      controller.abort();
-    };
   }, []);
 
   const handleFilterClick = (category: Category) => {

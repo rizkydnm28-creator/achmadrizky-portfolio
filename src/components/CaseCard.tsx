@@ -133,10 +133,8 @@ export const CaseCard: React.FC<CaseCardProps> = ({ work, index, onOpenModal }) 
 
         <div className="pt-3.5 border-t border-black/[0.06] flex items-center justify-between text-xs font-semibold">
           <span className="arrow-nudge inline-flex items-center gap-1 text-[#111827] group-hover:text-[#1A4BFF] transition-colors">
-            <span>{isExternal ? 'View on Behance' : 'Watch Case'}</span>
-            <span className="arrow-icon" aria-hidden="true">
-              {isExternal ? '↗' : '→'}
-            </span>
+            <span>Watch Case</span>
+            <span className="arrow-icon" aria-hidden="true">→</span>
           </span>
           <span className="text-[#4B5563]">{work.ratio || '16:9'}</span>
         </div>
