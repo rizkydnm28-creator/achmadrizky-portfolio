@@ -135,48 +135,51 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
         </AnimatePresence>
       </header>
 
-      {/* 1. HERO SECTION (DEPTH OCCLUSION) */}
+      {/* 1. HERO SECTION (DEPTH OCCLUSION — 3-COLUMN DESKTOP + CLEAN MOBILE) */}
       <section
         id="top"
         ref={heroRef}
-        className="relative flex flex-col justify-between max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-8 pb-8 sm:pb-12 overflow-hidden"
+        className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 overflow-hidden"
       >
-        {/* Center Depth-Occluded Stage: Giant PORTFOLIO behind Half-Body Cutout */}
+        {/* Main Hero Stage (Anchored bottom border) */}
         <div
           id="about"
-          className="relative flex items-center justify-center min-h-[290px] sm:min-h-[410px] lg:min-h-[500px] overflow-hidden scroll-mt-20"
+          className="relative md:min-h-[540px] lg:min-h-[610px] flex flex-col justify-between border-b border-black/[0.08] overflow-hidden scroll-mt-20"
         >
-          {/* Giant Letter-Roll Typography (Behind Portrait, z-10) */}
-          <motion.h1
-            style={{ y: textY }}
-            aria-label="PORTFOLIO"
-            className="relative z-10 select-none flex items-center justify-center font-extrabold uppercase text-[17.5vw] sm:text-[16vw] lg:text-[185px] xl:text-[215px] leading-[0.86] tracking-[-0.045em] text-[#0A0A0A] whitespace-nowrap -mt-6 sm:-mt-10"
-          >
-            {PORTFOLIO_LETTERS.map((char, idx) => (
-              <span key={`${char}-${idx}`} className="inline-block overflow-hidden py-1">
-                <motion.span
-                  initial={{ y: '105%', opacity: 0 }}
-                  animate={{ y: '0%', opacity: 1 }}
-                  transition={{
-                    duration: 0.72,
-                    delay: idx * 0.045,
-                    ease: APPLE_EASE,
-                  }}
-                  className="inline-block"
-                >
-                  {char}
-                </motion.span>
-              </span>
-            ))}
-          </motion.h1>
+          {/* Giant Letter-Roll Typography (Higher position so T & F stay legible behind head/shoulders, z-10) */}
+          <div className="pt-2 sm:pt-4 lg:pt-6 flex justify-center">
+            <motion.h1
+              style={{ y: textY }}
+              aria-label="PORTFOLIO"
+              className="relative z-10 select-none flex items-center justify-center font-extrabold uppercase text-[17.5vw] sm:text-[16vw] lg:text-[185px] xl:text-[215px] leading-[0.86] tracking-[-0.045em] text-[#0A0A0A] whitespace-nowrap"
+            >
+              {PORTFOLIO_LETTERS.map((char, idx) => (
+                <span key={`${char}-${idx}`} className="inline-block overflow-hidden py-1">
+                  <motion.span
+                    initial={{ y: '105%', opacity: 0 }}
+                    animate={{ y: '0%', opacity: 1 }}
+                    transition={{
+                      duration: 0.72,
+                      delay: idx * 0.045,
+                      ease: APPLE_EASE,
+                    }}
+                    className="inline-block"
+                  >
+                    {char}
+                  </motion.span>
+                </span>
+              ))}
+            </motion.h1>
+          </div>
 
-          {/* Denim Cutout Portrait: Centered Horizontally & Half-Body Crop (z-20) */}
-          <div className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-0 z-20 flex justify-center">
+          {/* Half-Body Denim Cutout Portrait: Anchored flush to bottom-0, centered horizontally (z-20) */}
+          <div className="pointer-events-none relative md:absolute md:left-1/2 md:-translate-x-1/2 md:bottom-0 z-20 flex justify-center -mt-8 sm:-mt-14 md:mt-0">
             <motion.div
               style={{ y: portraitY, scale: portraitScale }}
               initial={{ y: 20 }}
               animate={{ y: 0 }}
               transition={{ duration: 0.75, delay: 0.15, ease: APPLE_EASE }}
+              className="w-[250px] h-[270px] sm:w-[330px] sm:h-[360px] lg:w-[410px] lg:h-[460px] overflow-hidden"
             >
               <img
                 src="/assets/hero-portrait.png"
@@ -184,40 +187,70 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
                 width={720}
                 height={960}
                 decoding="async"
-                className="h-[280px] sm:h-[395px] lg:h-[480px] w-[250px] sm:w-[350px] lg:w-[430px] object-cover object-top scale-[1.22] origin-top mix-blend-multiply drop-shadow-[0_18px_36px_rgba(10,10,10,0.12)]"
+                className="w-full h-full object-cover object-top scale-[1.48] origin-top mix-blend-multiply drop-shadow-[0_18px_36px_rgba(10,10,10,0.12)]"
               />
             </motion.div>
           </div>
+
+          {/* Desktop Flanking Left & Right Columns (Sejajar di samping foto pada md+) */}
+          <div className="hidden md:flex relative z-30 items-end justify-between pb-8 pointer-events-none">
+            {/* Bottom Left */}
+            <div className="max-w-[260px] lg:max-w-[320px] space-y-2.5 pointer-events-auto">
+              <div className="inline-flex items-center gap-2 rounded-full bg-white border border-black/[0.08] px-3.5 py-1.5 text-xs font-medium text-[#0A0A0A] shadow-sm">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true" />
+                Available for freelance &amp; full-time
+              </div>
+              <p className="text-xl lg:text-2xl font-bold tracking-[-0.02em] text-[#0A0A0A] leading-snug">
+                Video Editor, AI Video &amp; Motion Creator
+              </p>
+            </div>
+
+            {/* Bottom Right: Vertical Right-Aligned Stats */}
+            <div className="text-right space-y-4 pointer-events-auto">
+              <div>
+                <div className="text-2xl lg:text-3xl font-extrabold tracking-[-0.03em] text-[#0A0A0A]">04+</div>
+                <div className="text-xs font-medium text-[#666666]">Years Experience</div>
+              </div>
+              <div>
+                <div className="text-2xl lg:text-3xl font-extrabold tracking-[-0.03em] text-[#0A0A0A]">25+</div>
+                <div className="text-xs font-medium text-[#666666]">Commercial &amp; Event Projects</div>
+              </div>
+              <div>
+                <div className="text-xl lg:text-2xl font-extrabold tracking-[-0.02em] text-[#0A0A0A]">
+                  South Tangerang
+                </div>
+                <div className="text-xs font-medium text-[#666666]">Based</div>
+              </div>
+            </div>
+          </div>
         </div>
 
-        {/* Bottom Editorial Metadata Bar */}
-        <div className="relative z-30 pt-4 sm:pt-5 border-t border-black/[0.08] flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6">
-          {/* Bottom Left: Role & Availability Badge */}
-          <div className="space-y-2.5">
+        {/* Mobile Metadata Bar (Compact directly below hero photo) */}
+        <div className="md:hidden pt-4 pb-6 space-y-4">
+          <div className="space-y-2">
             <div className="inline-flex items-center gap-2 rounded-full bg-white border border-black/[0.08] px-3.5 py-1.5 text-xs font-medium text-[#0A0A0A] shadow-sm">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true" />
               Available for freelance &amp; full-time
             </div>
-            <p className="text-base sm:text-2xl font-bold tracking-[-0.02em] text-[#0A0A0A]">
+            <p className="text-lg font-bold tracking-[-0.02em] text-[#0A0A0A] leading-snug">
               Video Editor, AI Video &amp; Motion Creator
             </p>
           </div>
 
-          {/* Bottom Right: 3 Clean Editorial Stats */}
-          <div className="grid grid-cols-3 gap-3 sm:gap-8 items-start">
+          <div className="grid grid-cols-3 gap-3 pt-2 border-t border-black/[0.06] items-start">
             <div>
-              <div className="text-xl sm:text-3xl font-extrabold tracking-[-0.03em] text-[#0A0A0A]">04+</div>
-              <div className="mt-0.5 text-[11px] sm:text-xs font-medium text-[#666666] leading-snug">Years Experience</div>
+              <div className="text-xl font-extrabold tracking-[-0.03em] text-[#0A0A0A]">04+</div>
+              <div className="mt-0.5 text-[11px] font-medium text-[#666666] leading-snug">Years Experience</div>
             </div>
             <div>
-              <div className="text-xl sm:text-3xl font-extrabold tracking-[-0.03em] text-[#0A0A0A]">25+</div>
-              <div className="mt-0.5 text-[11px] sm:text-xs font-medium text-[#666666] leading-snug">Commercial &amp; Event Projects</div>
+              <div className="text-xl font-extrabold tracking-[-0.03em] text-[#0A0A0A]">25+</div>
+              <div className="mt-0.5 text-[11px] font-medium text-[#666666] leading-snug">Commercial &amp; Event Projects</div>
             </div>
             <div>
-              <div className="text-sm sm:text-2xl font-extrabold tracking-[-0.02em] text-[#0A0A0A] leading-tight">
+              <div className="text-sm font-extrabold tracking-[-0.02em] text-[#0A0A0A] leading-tight">
                 South Tangerang
               </div>
-              <div className="mt-0.5 text-[11px] sm:text-xs font-medium text-[#666666] leading-snug">Based</div>
+              <div className="mt-0.5 text-[11px] font-medium text-[#666666] leading-snug">Based</div>
             </div>
           </div>
         </div>
