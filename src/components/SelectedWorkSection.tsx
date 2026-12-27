@@ -187,6 +187,16 @@ export const SelectedWorkSection: React.FC<SelectedWorkSectionProps> = ({ onOpen
 
   return (
     <section id="work" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 scroll-mt-16">
+      {/* About / Profile Summary */}
+      <div className="mb-12 rounded-3xl bg-white border border-black/[0.08] p-6 sm:p-8 shadow-[0_8px_30px_rgba(10,10,10,0.03)]">
+        <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#666666]">
+          About · Profile Summary
+        </span>
+        <p className="mt-3 text-base sm:text-lg font-normal text-[#0A0A0A] leading-[1.65] max-w-5xl">
+          Video editor with 4+ years of experience in commercial videos, UGC-style ads, event videos, and short-form content (Reels, TikTok, YouTube Shorts), who also creates AI video and motion graphics using After Effects, Remotion, HyperFrames, Claude, and Gemini. Has worked with brands like Flimty, Djarum, Persija Jakarta, and GarudaMiles, and also handles videography, color grading, and KOL content management.
+        </p>
+      </div>
+
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
         <div>
           <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#666666]">

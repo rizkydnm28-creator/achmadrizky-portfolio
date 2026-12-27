@@ -52,6 +52,13 @@ export const DarkFooter: React.FC = () => {
               <span className="arrow-icon" aria-hidden="true">→</span>
             </motion.a>
             <motion.a
+              href={`mailto:${CONTACT_EMAIL}`}
+              whileTap={{ scale: 0.97 }}
+              className="inline-flex items-center gap-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs sm:text-sm font-semibold px-5 py-4 transition-colors"
+            >
+              Email ↗
+            </motion.a>
+            <motion.a
               href={INSTAGRAM_URL}
               target="_blank"
               rel="noopener noreferrer"
@@ -74,7 +81,7 @@ export const DarkFooter: React.FC = () => {
 
         {/* Meta Row */}
         <div className="py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-medium uppercase tracking-[0.1em] text-white/60">
-          <p>&copy; 2026 Achmad Rizky · Jakarta / Tangerang, Indonesia</p>
+          <p>&copy; 2026 Achmad Rizky · South Tangerang, Indonesia</p>
           <button
             type="button"
             onClick={handleCopy}

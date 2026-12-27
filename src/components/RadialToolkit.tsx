@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ORBIT_INNER_TOOLS, ORBIT_OUTER_TOOLS } from '../data/portfolio';
+import { ORBIT_INNER_TOOLS, ORBIT_OUTER_TOOLS, SKILL_GROUPS } from '../data/portfolio';
 
 export const RadialToolkit: React.FC = () => {
   const [hoveredTool, setHoveredTool] = useState<string | null>(null);
@@ -135,6 +135,27 @@ export const RadialToolkit: React.FC = () => {
               </div>
               <span className="text-xs font-semibold text-[#0A0A0A] truncate">{tool.name}</span>
             </motion.div>
+          ))}
+        </div>
+
+        {/* Structured CV Skill Groups */}
+        <div className="mt-10 pt-8 border-t border-black/[0.08] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {SKILL_GROUPS.map((group) => (
+            <div key={group.label}>
+              <h3 className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#666666] mb-2.5">
+                {group.label}
+              </h3>
+              <div className="flex flex-wrap gap-1.5">
+                {group.items.map((skill) => (
+                  <span
+                    key={skill}
+                    className="rounded-full bg-[#F5F5F3] border border-black/[0.06] px-2.5 py-1 text-xs font-medium text-[#0A0A0A]"
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </div>
           ))}
         </div>
       </div>

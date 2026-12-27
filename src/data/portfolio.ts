@@ -154,30 +154,82 @@ export const SELECTED_WORKS: CaseStudy[] = [
   },
 ];
 
-export const EXPERIENCE_TIMELINE = [
+export interface ExperienceItem {
+  period: string;
+  role: string;
+  company: string;
+  brands: string;
+  logo?: string;
+  bullets: string[];
+}
+
+export const EXPERIENCE_TIMELINE: ExperienceItem[] = [
   {
-    period: '2024 – Present',
-    role: 'Full-time Video Editor & Videographer',
-    company: 'Flimgroup',
-    brands: 'Flimty · Flimrice · Stevibe · Flimtrack · Flimnoodle',
-    logo: '/logos/flimgroup.png',
-    summary: 'Leading commercial edits, UGC-style ads, UI app launch teasers, and AI-assisted video campaigns across the Flimgroup brand portfolio.',
-  },
-  {
-    period: '2026 – Present',
-    role: 'Remote Social Media Specialist (KOL Campaign)',
+    period: '2026 - Present',
+    role: 'Social Media Specialist (KOL Content)',
     company: 'Djarum',
     brands: 'Djarum Black Matcha & Teen Mild Cool Berry',
     logo: '/logos/djarum.png',
-    summary: 'Managing remote KOL content workflows, pacing short-form retention edits, and aligning campaign deliverables for youth-focused product launches.',
+    bullets: [
+      'Manage KOL content from brief to publishing, including review and approval.',
+      'Work with KOLs and creators to keep content on brand and in line with campaign goals.',
+      'Review KOL content (visuals, caption, tone) and give feedback before it goes live.',
+      'Track content performance (reach, views, engagement) and suggest improvements.',
+    ],
   },
   {
-    period: '2021 – Present',
-    role: 'Freelance Video Editor, AI Video & Motion Creator',
-    company: '@rizkydenim',
-    brands: 'PLN · CARIVA · Vindes · GarudaMiles · Persija · Rosé All Day',
-    logo: '/logos/vindes.png',
-    summary: 'Delivering high-impact event documentation, commercial edits, generative AI spots, and programmatic motion graphics for Indonesian and global brands.',
+    period: '2024 - Present',
+    role: 'Video Editor',
+    company: 'Flimgroup (Flimty)',
+    brands: 'Flimty · Flimrice · Stevibe · Flimtrack · Flimnoodle',
+    logo: '/logos/flimgroup.png',
+    bullets: [
+      'Edit commercial videos, UGC-style ads, and short-form content (Reels, TikTok, YouTube Shorts) using Premiere Pro, After Effects, DaVinci Resolve, and CapCut.',
+      'Create AI video and AI avatar (lip-sync) content for commercial projects.',
+      'Build motion templates and animations with After Effects, Remotion, and HyperFrames, using Claude and Gemini to help write the code.',
+      'Deliver each project in 16:9 and 9:16, usually within 2–3 days for short-form content.',
+      'Color grade, mix audio, and add voiceover, music, and sound effects.',
+      'Work with directors, producers, and graphic designers on commercial and event projects.',
+    ],
+  },
+  {
+    period: '2022 - 2023',
+    role: 'Video Editor',
+    company: 'Ant Tour and Travel',
+    brands: 'Travel & Promo Campaigns',
+    bullets: [
+      'Edited travel and promo videos using footage, graphics, effects, voiceover, and music.',
+      'Kept videos consistent with brand guidelines and delivered projects on deadline.',
+    ],
+  },
+  {
+    period: '2018 - 2019',
+    role: 'Video Editor',
+    company: 'Kementerian Pariwisata',
+    brands: 'Tourism & Cultural Media',
+    bullets: [
+      'Cut, trimmed, and sequenced footage into finished videos with graphics, effects, and music.',
+      'Delivered projects on time and followed brand guidelines.',
+    ],
+  },
+];
+
+export const SKILL_GROUPS = [
+  {
+    label: 'Video Editing',
+    items: ['Adobe Premiere Pro', 'Adobe After Effects', 'DaVinci Resolve', 'CapCut', 'Adobe Photoshop'],
+  },
+  {
+    label: 'Motion Graphics',
+    items: ['After Effects', 'Remotion', 'HyperFrames'],
+  },
+  {
+    label: 'AI Tools',
+    items: ['Claude', 'Gemini', 'Google Antigravity', 'Google AI Studio', 'Google Veo', 'AI Avatar & Lip-sync tools'],
+  },
+  {
+    label: 'Production & Content',
+    items: ['Color Grading', 'Sound Design', 'Voiceover', 'Short-form Video', 'UGC Ads', 'KOL Management', 'Performance Reporting'],
   },
 ];
 

@@ -215,7 +215,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
             </div>
             <div>
               <div className="text-sm sm:text-2xl font-extrabold tracking-[-0.02em] text-[#0A0A0A] leading-tight">
-                Jakarta / Tangerang
+                South Tangerang
               </div>
               <div className="mt-0.5 text-[11px] sm:text-xs font-medium text-[#666666] leading-snug">Based</div>
             </div>
