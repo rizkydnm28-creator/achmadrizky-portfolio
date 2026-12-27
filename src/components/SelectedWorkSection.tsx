@@ -104,21 +104,11 @@ const LargeCaseCard: React.FC<LargeCaseCardProps> = ({ work, index, onOpenModal 
           />
         )}
 
-        {/* Top Row: Category Pill + Full-Color Brand Logo Badge */}
-        <div className="absolute top-4 left-4 right-4 z-10 flex items-center justify-between gap-2">
+        {/* Top-Left Category Pill */}
+        <div className="absolute top-4 left-4 z-10">
           <span className="rounded-full bg-white/90 backdrop-blur-md text-[#0A0A0A] text-[10px] font-bold uppercase tracking-[0.08em] px-3 py-1 border border-black/[0.08]">
             {work.category}
           </span>
-
-          <div className="rounded-xl bg-white/95 backdrop-blur-md px-2.5 py-1.5 border border-black/[0.08] shadow-sm">
-            <img
-              src={work.clientLogo}
-              alt={work.client}
-              loading="lazy"
-              decoding="async"
-              className="h-5 sm:h-6 w-auto max-w-[92px] object-contain"
-            />
-          </div>
         </div>
 
         {/* Bottom Preview Badge */}
