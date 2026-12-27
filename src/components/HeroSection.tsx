@@ -172,14 +172,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
             </motion.h1>
           </div>
 
-          {/* Half-Body Denim Cutout Portrait: Anchored flush to bottom-0, centered horizontally (z-20) */}
-          <div className="pointer-events-none relative md:absolute md:left-1/2 md:-translate-x-1/2 md:bottom-0 z-20 flex justify-center -mt-8 sm:-mt-14 md:mt-0">
+          {/* Half-Body Denim Cutout Portrait: Overlapping T/F letters, seamless blend (z-20) */}
+          <div className="pointer-events-none relative md:absolute md:left-1/2 md:-translate-x-1/2 md:bottom-0 z-20 flex justify-center -mt-12 sm:-mt-16 md:mt-0 mix-blend-multiply">
             <motion.div
               style={{ y: portraitY, scale: portraitScale }}
               initial={{ y: 20 }}
               animate={{ y: 0 }}
               transition={{ duration: 0.75, delay: 0.15, ease: APPLE_EASE }}
-              className="w-[250px] h-[270px] sm:w-[330px] sm:h-[360px] lg:w-[410px] lg:h-[460px] overflow-hidden"
+              className="w-[250px] h-[270px] sm:w-[340px] sm:h-[370px] lg:w-[420px] lg:h-[485px] overflow-hidden"
             >
               <img
                 src="/assets/hero-portrait.png"
@@ -187,7 +187,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
                 width={720}
                 height={960}
                 decoding="async"
-                className="w-full h-full object-cover object-top scale-[1.48] origin-top mix-blend-multiply drop-shadow-[0_18px_36px_rgba(10,10,10,0.12)]"
+                className="w-full h-full object-cover object-top scale-[1.48] origin-top"
               />
             </motion.div>
           </div>
