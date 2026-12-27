@@ -67,11 +67,7 @@ const LargeCaseCard: React.FC<LargeCaseCardProps> = ({ work, index, onOpenModal 
         if (!isTouchDevice()) setHovered(false);
       }}
       onClick={() => {
-        if (hasVideo) {
-          onOpenModal(work);
-        } else {
-          window.open(work.externalUrl, '_blank', 'noopener,noreferrer');
-        }
+        window.open(work.externalUrl, '_blank', 'noopener,noreferrer');
       }}
       className={`group rounded-3xl bg-white border border-black/[0.08] overflow-hidden shadow-[0_8px_30px_rgba(10,10,10,0.04)] hover:shadow-[0_22px_50px_rgba(10,10,10,0.09)] transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col justify-between ${
         work.featured ? 'md:col-span-1' : ''
@@ -147,20 +143,31 @@ const LargeCaseCard: React.FC<LargeCaseCardProps> = ({ work, index, onOpenModal 
         </div>
 
         <div className="pt-4 border-t border-black/[0.06] flex items-center justify-between text-xs font-semibold">
-          <span className="arrow-nudge inline-flex items-center gap-1.5 text-[#0A0A0A]">
-            <span>{hasVideo ? 'Watch Preview' : 'Watch Case'}</span>
-            <span className="arrow-icon" aria-hidden="true">→</span>
-          </span>
-
           <a
             href={work.externalUrl}
             target="_blank"
             rel="noopener noreferrer"
             onClick={(e) => e.stopPropagation()}
-            className="text-[#666666] hover:text-[#0A0A0A] transition-colors"
+            className="arrow-nudge inline-flex items-center gap-1.5 text-[#0A0A0A] hover:underline"
           >
-            Behance ↗
+            <span>Watch Case</span>
+            <span className="arrow-icon" aria-hidden="true">→</span>
           </a>
+
+          {hasVideo ? (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onOpenModal(work);
+              }}
+              className="text-[#666666] hover:text-[#0A0A0A] transition-colors"
+            >
+              Play Modal ↗
+            </button>
+          ) : (
+            <span className="text-[#666666]">{work.ratio}</span>
+          )}
         </div>
       </div>
     </motion.article>
