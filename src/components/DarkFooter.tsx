@@ -23,7 +23,7 @@ export const DarkFooter: React.FC = () => {
   return (
     <footer
       id="contact"
-      className="mt-12 bg-[#0A0A0A] text-white pt-20 sm:pt-28 pb-10 px-4 sm:px-6 lg:px-8 overflow-hidden scroll-mt-16"
+      className="mt-12 bg-[#0A0A0A] text-white pt-20 sm:pt-24 pb-8 px-4 sm:px-6 lg:px-8 overflow-hidden scroll-mt-16"
     >
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end pb-16 border-b border-white/15">
@@ -80,7 +80,7 @@ export const DarkFooter: React.FC = () => {
         </div>
 
         {/* Meta Row */}
-        <div className="py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-medium uppercase tracking-[0.1em] text-white/60">
+        <div className="pt-6 pb-2 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-medium uppercase tracking-[0.1em] text-white/60">
           <p>&copy; 2026 Achmad Rizky · South Tangerang, Indonesia</p>
           <button
             type="button"
@@ -89,13 +89,6 @@ export const DarkFooter: React.FC = () => {
           >
             {copied ? 'Email Copied!' : CONTACT_EMAIL}
           </button>
-        </div>
-
-        {/* Giant Bottom Typography */}
-        <div className="pt-6 select-none overflow-hidden">
-          <div className="font-extrabold uppercase text-[13vw] sm:text-[11.5vw] lg:text-[148px] leading-[0.85] tracking-[-0.045em] text-white text-center whitespace-nowrap">
-            ACHMAD RIZKY
-          </div>
         </div>
       </div>
     </footer>
