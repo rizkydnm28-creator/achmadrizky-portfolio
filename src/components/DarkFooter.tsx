@@ -65,7 +65,7 @@ export const DarkFooter: React.FC = () => {
               whileTap={{ scale: 0.97 }}
               className="inline-flex items-center gap-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs sm:text-sm font-semibold px-5 py-4 transition-colors"
             >
-              @rizkydenim ↗
+              @rizkydenim_ ↗
             </motion.a>
             <motion.a
               href={BEHANCE_PROFILE_URL}

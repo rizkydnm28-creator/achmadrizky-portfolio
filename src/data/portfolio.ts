@@ -18,7 +18,7 @@ export interface CaseStudy {
 export const WHATSAPP_NUMBER = '6281296986101';
 export const CONTACT_EMAIL = 'rizkydnm28@gmail.com';
 export const BEHANCE_PROFILE_URL = 'https://www.behance.net/rizkydnm';
-export const INSTAGRAM_URL = 'https://www.instagram.com/rizkydenim';
+export const INSTAGRAM_URL = 'https://www.instagram.com/rizkydenim_?knvt=Y2hhbWg2Z3I4bnly';
 
 export const CATEGORIES: Category[] = [
   'All',
