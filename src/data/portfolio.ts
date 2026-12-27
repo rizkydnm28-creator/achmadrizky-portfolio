@@ -3,6 +3,8 @@ export type Category = 'All' | 'Commercial' | 'Event Recap' | 'AI Video' | 'Reel
 export interface CaseStudy {
   id: string;
   title: string;
+  client: string;
+  clientLogo: string;
   category: Exclude<Category, 'All'>;
   role: string;
   deliverables: string;
@@ -10,32 +12,14 @@ export interface CaseStudy {
   ratio: '16:9' | '9:16';
   thumbnail: string;
   videoUrl?: string;
-  externalUrl?: string;
+  externalUrl: string;
+  featured?: boolean;
 }
 
 export const WHATSAPP_NUMBER = '6281296986101';
 export const CONTACT_EMAIL = 'rizkydnm28@gmail.com';
 export const BEHANCE_PROFILE_URL = 'https://www.behance.net/rizkydnm';
-
-export const BEHANCE_RSS_ENDPOINT =
-  'https://api.rss2json.com/v1/api.json?rss_url=' +
-  encodeURIComponent('https://www.behance.net/feeds/user?username=rizkydnm');
-
-export const HASH_TO_FILTER: Record<string, Category> = {
-  '#all': 'All',
-  '#ads': 'Commercial',
-  '#events': 'Event Recap',
-  '#ai-video': 'AI Video',
-  '#retention': 'Reels/TikTok',
-};
-
-export const FILTER_TO_HASH: Record<Category, string> = {
-  All: '#all',
-  Commercial: '#ads',
-  'Event Recap': '#events',
-  'AI Video': '#ai-video',
-  'Reels/TikTok': '#retention',
-};
+export const INSTAGRAM_URL = 'https://www.instagram.com/rizkydenim';
 
 export const CATEGORIES: Category[] = [
   'All',
@@ -56,246 +40,247 @@ export const CLIENT_LOGOS = [
   { src: '/logos/cariva.png', alt: 'CARIVA', tall: true },
 ];
 
-export const EXPERIENCE_ITEMS = [
+export const SELECTED_WORKS: CaseStudy[] = [
   {
-    company: 'Djarum',
-    role: 'Social Media Specialist (KOL Content)',
-    period: '2026 – Present',
+    id: 'flimgroup-ecosystem',
+    title: 'Flimgroup Brand Ecosystem — Flimty, Flimrice, Stevibe, Flimtrack & Flimnoodle',
+    client: 'Flimgroup',
+    clientLogo: '/logos/flimgroup.png',
+    category: 'Commercial',
+    role: 'Full-Time Video Editor & Motion',
+    deliverables: 'TVC, UGC Ads, UI App Launch & Social Cutdowns',
+    tools: ['Premiere Pro', 'After Effects', 'DaVinci Resolve', 'HyperFrames'],
+    ratio: '16:9',
+    thumbnail: '/cases/flimty-family-edu-commercial-campaign.png',
+    videoUrl: '/assets/preview-commercial.mp4',
+    externalUrl: 'https://www.behance.net/gallery/252127055/Flimty-Family-Edu-Commercial-Campaign',
+    featured: true,
   },
   {
-    company: 'Flimgroup (Flimty)',
-    role: 'Video Editor',
-    period: '2024 – Present',
+    id: 'tiba-tiba-tenis-vindes',
+    title: 'Tiba-Tiba Tenis by Vindes — Event Documentation & BTS',
+    client: 'Vindes',
+    clientLogo: '/logos/vindes.png',
+    category: 'Event Recap',
+    role: 'Event Editor & BTS Documentation',
+    deliverables: 'High-Energy Highlight Cut & Backstage Reels',
+    tools: ['Premiere Pro', 'DaVinci Resolve', 'After Effects'],
+    ratio: '16:9',
+    thumbnail: '/cases/setujuan-reggae-berpesta-official-afterparty-fil.png',
+    videoUrl: '/assets/preview-event.mp4',
+    externalUrl: 'https://www.behance.net/rizkydnm',
+    featured: true,
   },
   {
-    company: 'Ant Tour and Travel',
-    role: 'Video Editor',
-    period: '2022 – 2023',
-  },
-  {
-    company: 'Kementerian Pariwisata',
-    role: 'Video Editor',
-    period: '2018 – 2019',
-  },
-];
-
-export const TOOLKIT_ITEMS = [
-  { name: 'Premiere Pro', icon: '/logos/tools/premiere.svg' },
-  { name: 'After Effects', icon: '/logos/tools/aftereffects.svg' },
-  { name: 'DaVinci Resolve', icon: '/logos/tools/davinci.png' },
-  { name: 'CapCut', icon: '/logos/tools/capcut.svg' },
-  { name: 'Remotion', icon: '/logos/tools/remotion.png' },
-  { name: 'HyperFrames', icon: '/logos/tools/hyperframes.svg' },
-  { name: 'Photoshop', icon: '/logos/tools/photoshop.svg' },
-  { name: 'Claude', icon: '/logos/tools/claude.svg' },
-  { name: 'Gemini', icon: '/logos/tools/gemini.svg' },
-  { name: 'Antigravity', icon: '/logos/tools/antigravity.svg' },
-  { name: 'Google AI Studio', icon: '/logos/tools/aistudio.svg' },
-  { name: 'Google Veo', icon: '/logos/tools/veo.svg' },
-];
-
-export const CURATED_WORKS: CaseStudy[] = [
-  {
-    id: 'ai-podcast-commercial-medical-3d',
+    id: 'ai-podcast-commercial',
     title: 'AI Podcast Commercial & Medical 3D B-Roll',
+    client: 'Flimgroup',
+    clientLogo: '/logos/flimgroup.png',
     category: 'AI Video',
-    role: 'AI Video • Veo & 3D B-Roll',
-    deliverables: 'AI Podcast Spot + 3D Medical B-Roll',
-    tools: ['Google Veo', 'AI Studio', 'After Effects'],
+    role: 'AI Video & Motion Creator',
+    deliverables: 'Generative AI Spot + 3D Medical B-Roll',
+    tools: ['Google Veo', 'Google AI Studio', 'After Effects'],
     ratio: '9:16',
     thumbnail: '/cases/ai-podcast-commercial-medical-3d-b-roll.jpg',
+    videoUrl: '/assets/preview-ai.mp4',
     externalUrl: 'https://www.behance.net/gallery/259296265/AI-Podcast-Commercial-Medical-3D-B-Roll',
   },
   {
-    id: 'vertical-app-launch-promo',
-    title: 'Vertical App Launch Promo & Dark UI Motion Graphics',
-    category: 'Reels/TikTok',
-    role: 'Motion & Vertical Promo',
-    deliverables: '9:16 App Launch Promo + Dark UI Motion',
-    tools: ['After Effects', 'Remotion', 'Premiere Pro'],
-    ratio: '9:16',
-    thumbnail: '/cases/vertical-app-launch-promo-dark-ui-motion-graphic.png',
-    externalUrl: 'https://www.behance.net/gallery/259278559/Vertical-App-Launch-Promo-Dark-UI-Motion-Graphics',
+    id: 'pln-campaign',
+    title: 'PLN — Corporate & Public Campaign Visuals',
+    client: 'PLN',
+    clientLogo: '/logos/pln.svg',
+    category: 'Commercial',
+    role: 'Commercial Video Editor',
+    deliverables: 'Corporate Campaign Master + Motion Graphics',
+    tools: ['Premiere Pro', 'After Effects', 'DaVinci Resolve'],
+    ratio: '16:9',
+    thumbnail: '/cases/expert-podcast-explainer-product-commercial.png',
+    externalUrl: 'https://www.behance.net/rizkydnm',
   },
   {
-    id: 'myflimty-app-launch-teaser',
-    title: 'MyFlimty — App Launch Teaser & UI Motion Graphics',
+    id: 'cariva-wellness-ads',
+    title: 'CARIVA — Wellness & Retention Social Campaign',
+    client: 'CARIVA',
+    clientLogo: '/logos/cariva.png',
+    category: 'Reels/TikTok',
+    role: 'Short-Form & UGC Ad Editor',
+    deliverables: '9:16 Hook Variations + Kinetic Captions',
+    tools: ['Premiere Pro', 'CapCut', 'After Effects'],
+    ratio: '9:16',
+    thumbnail: '/cases/educational-talking-head-motion-graphics.png',
+    externalUrl: 'https://www.behance.net/rizkydnm',
+  },
+  {
+    id: 'garudamiles-kitabisa-monolog-persija',
+    title: 'GarudaMiles x Kitabisa, Monolog & Persija Visuals',
+    client: 'GarudaMiles · Persija',
+    clientLogo: '/logos/garudamiles.svg',
+    category: 'Event Recap',
+    role: 'Freelance Video & Motion Editor',
+    deliverables: 'Brand Activations, Event Recaps & Social Edits',
+    tools: ['Premiere Pro', 'After Effects', 'Remotion'],
+    ratio: '16:9',
+    thumbnail: '/cases/flimty-met-gala-integrated-brand-activation.jpg',
+    videoUrl: '/assets/showreel.mp4',
+    externalUrl: 'https://www.behance.net/gallery/244114193/Flimty-Met-Gala-Integrated-Brand-Activation',
+  },
+  {
+    id: 'myflimty-programmatic-motion',
+    title: 'MyFlimty — App Launch Teaser & Dark UI Motion',
+    client: 'Flimty',
+    clientLogo: '/logos/flimgroup.png',
     category: 'AI Video',
-    role: 'Programmatic Motion • UI Teaser',
-    deliverables: 'App Launch Teaser + Kinetic UI Motion',
-    tools: ['After Effects', 'HyperFrames', 'Premiere Pro'],
+    role: 'Programmatic Motion Designer',
+    deliverables: 'App Launch Teaser + 60fps UI Motion',
+    tools: ['Remotion', 'HyperFrames', 'After Effects'],
     ratio: '16:9',
     thumbnail: '/cases/myflimty-app-launch-teaser-ui-motion-graphics.png',
+    videoUrl: '/assets/preview-motion.mp4',
     externalUrl: 'https://www.behance.net/gallery/259278505/MyFlimty-App-Launch-Teaser-UI-Motion-Graphics',
   },
   {
-    id: 'expert-podcast-explainer',
-    title: 'Expert Podcast Explainer & Product Commercial',
+    id: 'stevibe-roseallday-social',
+    title: 'Stevibe & Rosé All Day — Digital Commercials',
+    client: 'Rosé All Day',
+    clientLogo: '/logos/roseallday.png',
     category: 'Commercial',
-    role: 'Commercial • Editorial & Sound',
-    deliverables: 'Podcast Explainer + Product Integration',
-    tools: ['Premiere Pro', 'DaVinci Resolve', 'After Effects'],
-    ratio: '16:9',
-    thumbnail: '/cases/expert-podcast-explainer-product-commercial.png',
-    externalUrl: 'https://www.behance.net/gallery/259278363/Expert-Podcast-Explainer-Product-Commercial',
-  },
-  {
-    id: 'educational-talking-head',
-    title: 'Educational Talking-Head & Motion Graphics',
-    category: 'Reels/TikTok',
-    role: 'Retention Edit • Talking-Head',
-    deliverables: 'Paced Talking-Head + Motion Overlays',
-    tools: ['Premiere Pro', 'After Effects', 'CapCut'],
-    ratio: '9:16',
-    thumbnail: '/cases/educational-talking-head-motion-graphics.png',
-    externalUrl: 'https://www.behance.net/gallery/259278287/Educational-Talking-Head-Motion-Graphics',
-  },
-  {
-    id: 'flimrice-dance-challenge',
-    title: 'Flimrice Dance Challenge — C-Drama Parody Commercial',
-    category: 'Commercial',
-    role: 'Commercial • Brand Campaign',
-    deliverables: 'Parody Commercial + Social Cutdowns',
-    tools: ['Premiere Pro', 'DaVinci Resolve', 'After Effects'],
-    ratio: '9:16',
-    thumbnail: '/cases/flimrice-dance-challenge-c-drama-parody-commerci.png',
-    externalUrl: 'https://www.behance.net/gallery/259278159/Flimrice-Dance-Challenge-C-Drama-Parody-Commercial',
-  },
-  {
-    id: 'flimty-family-edu-commercial',
-    title: 'Flimty Family Edu-Commercial Campaign',
-    category: 'Commercial',
-    role: 'Commercial • Lead Editor',
-    deliverables: 'Campaign Master + Social Variations',
-    tools: ['Premiere Pro', 'DaVinci Resolve'],
-    ratio: '16:9',
-    thumbnail: '/cases/flimty-family-edu-commercial-campaign.png',
-    externalUrl: 'https://www.behance.net/gallery/252127055/Flimty-Family-Edu-Commercial-Campaign',
-  },
-  {
-    id: 'stevibe-digital-ad',
-    title: 'Stevibe Digital Ad: Office Coffee Routine Reimagined',
-    category: 'Commercial',
-    role: 'Commercial • Digital Ad',
-    deliverables: 'Paid Social Ad + Color Grade',
+    role: 'Commercial Editor & Colorist',
+    deliverables: 'Paid Social Commercials + Color Grade',
     tools: ['Premiere Pro', 'DaVinci Resolve', 'After Effects'],
     ratio: '9:16',
     thumbnail: '/cases/stevibe-digital-ad-office-coffee-routine-reimagi.jpg',
     externalUrl: 'https://www.behance.net/gallery/252126669/Stevibe-Digital-Ad-Office-Coffee-Routine-Reimagined',
   },
+];
+
+export const EXPERIENCE_TIMELINE = [
   {
-    id: 'setujuan-reggae-berpesta',
-    title: 'Setujuan Reggae Berpesta — Official Afterparty Film',
-    category: 'Event Recap',
-    role: 'Event Recap • Afterparty Film',
-    deliverables: 'High-Energy Aftermovie + Crowd SFX',
-    tools: ['Premiere Pro', 'DaVinci Resolve'],
-    ratio: '16:9',
-    thumbnail: '/cases/setujuan-reggae-berpesta-official-afterparty-fil.png',
-    externalUrl: 'https://www.behance.net/gallery/249829219/Setujuan-Reggae-Berpesta-Official-Afterparty-Film',
+    period: '2024 – Present',
+    role: 'Full-time Video Editor & Videographer',
+    company: 'Flimgroup',
+    brands: 'Flimty · Flimrice · Stevibe · Flimtrack · Flimnoodle',
+    logo: '/logos/flimgroup.png',
+    summary: 'Leading commercial edits, UGC-style ads, UI app launch teasers, and AI-assisted video campaigns across the Flimgroup brand portfolio.',
   },
   {
-    id: 'flimty-met-gala',
-    title: 'Flimty Met Gala — Integrated Brand Activation',
-    category: 'Event Recap',
-    role: 'Event Recap • Brand Activation',
-    deliverables: 'Event Highlight + Same-Day Reels',
-    tools: ['Premiere Pro', 'After Effects', 'DaVinci Resolve'],
-    ratio: '16:9',
-    thumbnail: '/cases/flimty-met-gala-integrated-brand-activation.jpg',
-    externalUrl: 'https://www.behance.net/gallery/244114193/Flimty-Met-Gala-Integrated-Brand-Activation',
+    period: '2026 – Present',
+    role: 'Remote Social Media Specialist (KOL Campaign)',
+    company: 'Djarum',
+    brands: 'Djarum Black Matcha & Teen Mild Cool Berry',
+    logo: '/logos/djarum.png',
+    summary: 'Managing remote KOL content workflows, pacing short-form retention edits, and aligning campaign deliverables for youth-focused product launches.',
+  },
+  {
+    period: '2021 – Present',
+    role: 'Freelance Video Editor, AI Video & Motion Creator',
+    company: '@rizkydenim',
+    brands: 'PLN · CARIVA · Vindes · GarudaMiles · Persija · Rosé All Day',
+    logo: '/logos/vindes.png',
+    summary: 'Delivering high-impact event documentation, commercial edits, generative AI spots, and programmatic motion graphics for Indonesian and global brands.',
   },
 ];
 
-export const FAQ_ITEMS = [
-  {
-    q: 'How do revisions work?',
-    a: 'Every project includes 2–3 structured revision rounds across rough cut, pacing, and final color/motion polish.',
-  },
-  {
-    q: 'What is the payment & DP flow?',
-    a: '50% deposit upfront to lock production dates, and 50% upon final master approval. Accepted via bank transfer, Wise, or Payoneer.',
-  },
-  {
-    q: 'How do you handle raw footage?',
-    a: 'Send raw clips via Google Drive or Frame.io with your brief and references—ready for offline edit, motion polish, and color grade.',
-  },
-  {
-    q: 'What is the typical turnaround?',
-    a: 'Short-form reels take 2–3 business days. Commercials, event recaps, and AI/motion projects take 3–7 business days.',
-  },
+export const ORBIT_OUTER_TOOLS = [
+  { name: 'Adobe Premiere Pro', icon: '/logos/tools/premiere.svg' },
+  { name: 'After Effects', icon: '/logos/tools/aftereffects.svg' },
+  { name: 'DaVinci Resolve', icon: '/logos/tools/davinci.png' },
+  { name: 'CapCut', icon: '/logos/tools/capcut.svg' },
+  { name: 'Remotion', icon: '/logos/tools/remotion.png' },
+  { name: 'HyperFrames', icon: '/logos/tools/hyperframes.svg' },
+  { name: 'Envato Elements', icon: '/logos/tools/envato.svg' },
+  { name: 'Photoshop', icon: '/logos/tools/photoshop.svg' },
 ];
 
-export const BUDGET_OPTIONS = [
-  'Under $300',
-  '$300 – $800',
-  '$800 – $1,500+',
-  'Retainer / Custom',
+export const ORBIT_INNER_TOOLS = [
+  { name: 'Google Antigravity', icon: '/logos/tools/antigravity.svg' },
+  { name: 'Google AI Studio', icon: '/logos/tools/aistudio.svg' },
+  { name: 'Google Veo', icon: '/logos/tools/veo.svg' },
+  { name: 'Gemini', icon: '/logos/tools/gemini.svg' },
+  { name: 'Claude', icon: '/logos/tools/claude.svg' },
 ];
 
-export function decodeHtmlEntities(str: string): string {
-  let result = str || '';
-  if (typeof document === 'undefined') return result;
-  const textarea = document.createElement('textarea');
-  for (let i = 0; i < 3; i++) {
-    textarea.innerHTML = result;
-    const decoded = textarea.value;
-    if (decoded === result) break;
-    result = decoded;
-  }
-  return result.replace(/\s+\?\s+/g, ' — ').replace(/\uFFFD/g, ' — ');
+export interface MapPin {
+  id: string;
+  brand: string;
+  logo: string;
+  location: string;
+  project: string;
+  x: number; // percentage on world map SVG
+  y: number;
 }
 
-interface BehanceRssItem {
-  guid?: string;
-  title?: string;
-  pubDate?: string;
-  link?: string;
-  thumbnail?: string;
-  enclosure?: { link?: string };
-  description?: string;
-  content?: string;
-  categories?: string[];
-}
-
-export function mapBehanceItem(item: BehanceRssItem, index: number): CaseStudy {
-  const text = `${item.title || ''} ${(item.categories || []).join(' ')} ${item.description || ''}`.toLowerCase();
-  let category: Exclude<Category, 'All'> = 'Commercial';
-  if (/\bai\b/.test(text) || ['avatar', 'veo', 'generative', 'hedra', 'remotion', 'motion'].some((kw) => text.includes(kw))) {
-    category = 'AI Video';
-  } else if (['event', 'recap', 'fest', 'aftermovie', 'afterparty', 'gala', 'tenis'].some((kw) => text.includes(kw))) {
-    category = 'Event Recap';
-  } else if (['reel', 'tiktok', 'vertical', '9:16', 'retention'].some((kw) => text.includes(kw))) {
-    category = 'Reels/TikTok';
-  }
-
-  let dateLabel = 'Behance';
-  if (item.pubDate) {
-    const d = new Date(item.pubDate.replace(' ', 'T'));
-    if (!Number.isNaN(d.getTime())) {
-      dateLabel = d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
-    }
-  }
-
-  let thumb = '/assets/case-ads.webp';
-  if (item.thumbnail?.startsWith('http')) thumb = item.thumbnail;
-  else if (item.enclosure?.link?.startsWith('http')) thumb = item.enclosure.link;
-  else {
-    const match = (item.description || item.content || '').match(/<img[^>]+src=["']([^"']+)["']/i);
-    if (match?.[1]) thumb = match[1];
-  }
-
-  return {
-    id: item.guid || `behance-${index}`,
-    title: decodeHtmlEntities(item.title || '') || 'Untitled Project',
-    category,
-    role: `${category} • ${dateLabel}`,
-    deliverables: 'Full Case Study on Behance',
-    tools: Array.isArray(item.categories) && item.categories.length > 0
-      ? item.categories.slice(0, 3).map((t) => decodeHtmlEntities(t))
-      : ['Behance', dateLabel],
-    ratio: category === 'Reels/TikTok' ? '9:16' : '16:9',
-    thumbnail: thumb,
-    externalUrl: item.link || BEHANCE_PROFILE_URL,
-  };
-}
+export const WORLD_MAP_PINS: MapPin[] = [
+  {
+    id: 'flimgroup-pin',
+    brand: 'Flimgroup (Flimty)',
+    logo: '/logos/flimgroup.png',
+    location: 'Jakarta, Indonesia',
+    project: 'Full-time commercial ads, Flimrice, Stevibe & MyFlimty app launch motion.',
+    x: 78,
+    y: 59,
+  },
+  {
+    id: 'djarum-pin',
+    brand: 'Djarum (KOL Campaign)',
+    logo: '/logos/djarum.png',
+    location: 'Central Java & Jakarta, ID',
+    project: 'Remote Social Media Specialist for Black Matcha & Teen Mild Cool Berry.',
+    x: 80.5,
+    y: 61,
+  },
+  {
+    id: 'vindes-pin',
+    brand: 'Vindes (Tiba-Tiba Tenis)',
+    logo: '/logos/vindes.png',
+    location: 'South Tangerang, ID',
+    project: 'Event documentation, BTS reels & high-energy highlight editing.',
+    x: 75.5,
+    y: 60.5,
+  },
+  {
+    id: 'pln-pin',
+    brand: 'PLN Indonesia',
+    logo: '/logos/pln.svg',
+    location: 'Indonesia Nationwide',
+    project: 'Corporate campaign storytelling & clean motion graphics.',
+    x: 82,
+    y: 57,
+  },
+  {
+    id: 'garuda-pin',
+    brand: 'GarudaMiles x Kitabisa',
+    logo: '/logos/garudamiles.svg',
+    location: 'APAC & Global Routes',
+    project: 'Loyalty & social impact campaign editing for regional audiences.',
+    x: 85,
+    y: 48,
+  },
+  {
+    id: 'rose-pin',
+    brand: 'Rosé All Day Cosmetics',
+    logo: '/logos/roseallday.png',
+    location: 'Southeast Asia',
+    project: 'Beauty commercial spots, color grading & paid social cutdowns.',
+    x: 73,
+    y: 55,
+  },
+  {
+    id: 'cariva-pin',
+    brand: 'CARIVA Indonesia',
+    logo: '/logos/cariva.png',
+    location: 'Jakarta, Indonesia',
+    project: 'Wellness product UGC ads & retention-focused TikTok/Reels.',
+    x: 77,
+    y: 63.5,
+  },
+  {
+    id: 'persija-pin',
+    brand: 'Persija Jakarta',
+    logo: '/logos/persija.png',
+    location: 'Jakarta, Indonesia',
+    project: 'Matchday energy edits, stadium atmosphere & club social visuals.',
+    x: 74,
+    y: 58,
+  },
+];

@@ -24,7 +24,53 @@ html.lenis body {
   overflow: hidden;
 }
 
-/* Arrow glide on hover */
+/* Radial Orbit Smooth GPU Rotation (Pauses on Hover) */
+@keyframes orbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitCounterSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.orbit-ring {
+  animation: orbitSpin var(--orbit-duration, 38s) linear infinite;
+  will-change: transform;
+}
+
+.orbit-ring-reverse {
+  animation: orbitSpin var(--orbit-duration, 28s) linear infinite reverse;
+  will-change: transform;
+}
+
+.orbit-item-upright {
+  animation: orbitCounterSpin var(--orbit-duration, 38s) linear infinite;
+  will-change: transform;
+}
+
+.orbit-item-upright-reverse {
+  animation: orbitCounterSpin var(--orbit-duration, 28s) linear infinite reverse;
+  will-change: transform;
+}
+
+.orbit-stage:hover .orbit-ring,
+.orbit-stage:hover .orbit-ring-reverse,
+.orbit-stage:hover .orbit-item-upright,
+.orbit-stage:hover .orbit-item-upright-reverse {
+  animation-play-state: paused;
+}
+
+/* Arrow glide */
 .arrow-icon {
   display: inline-block;
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -35,6 +81,12 @@ html.lenis body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .orbit-ring,
+  .orbit-ring-reverse,
+  .orbit-item-upright,
+  .orbit-item-upright-reverse {
+    animation: none !important;
+  }
   .arrow-icon {
     transition: none !important;
   }
